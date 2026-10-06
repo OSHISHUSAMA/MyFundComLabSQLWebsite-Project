@@ -377,31 +377,58 @@
                 <span class="lang-th">ปรับแต่ง Liquid Glass</span>
                 <span class="lang-en">Liquid Glass Control</span>
               </div>
-              <span class="glass-val-badge" id="glassValBadge">75%</span>
+              <span class="glass-val-badge" id="glassValBadge">68%</span>
             </div>
             <div class="glass-popover-body">
-              <label for="glassSlider" class="glass-slider-label">
-                <span class="lang-th">ความโปร่งแสง (Opacity)</span>
-                <span class="lang-en">Glass Opacity</span>
-              </label>
-              <input type="range" id="glassSlider" min="30" max="95" value="75" step="1" class="glass-range-slider">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                <label for="glassSlider" class="glass-slider-label" style="margin-bottom: 0;">
+                  <span class="lang-th">ความโปร่งแสง (Opacity)</span>
+                  <span class="lang-en">Glass Opacity</span>
+                </label>
+                <span id="glassOpacityVal" style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--accent-primary);">68%</span>
+              </div>
+              <input type="range" id="glassSlider" min="25" max="95" value="68" step="1" class="glass-range-slider">
               <div class="glass-slider-hints">
-                <span>30% Translucent</span>
+                <span>25% Liquid</span>
                 <span>95% Solid</span>
               </div>
-              <div class="glass-presets-label">
+
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.6rem; margin-bottom: 0.35rem;">
+                <label for="glassBlurSlider" class="glass-slider-label" style="margin-bottom: 0;">
+                  <span class="lang-th">ความเบลอ (Blur)</span>
+                  <span class="lang-en">Glass Blur</span>
+                </label>
+                <span id="glassBlurVal" style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--accent-primary);">20px</span>
+              </div>
+              <input type="range" id="glassBlurSlider" min="8" max="32" value="20" step="1" class="glass-range-slider">
+              <div class="glass-slider-hints">
+                <span>8px Sharp</span>
+                <span>32px Heavy</span>
+              </div>
+
+              <div class="glass-presets-label" style="margin-top: 0.75rem;">
                 <span class="lang-th">โหมดสำเร็จรูป (Presets)</span>
                 <span class="lang-en">Presets</span>
               </div>
               <div class="glass-presets">
-                <button type="button" class="glass-preset-btn" data-opacity="0.45" data-blur="20px">
-                  💧 <span>Liquid</span>
+                <button type="button" class="glass-preset-btn" data-opacity="0.35" data-blur="24px">
+                  💧 <span>Liquid 35%</span>
                 </button>
-                <button type="button" class="glass-preset-btn active" data-opacity="0.75" data-blur="16px">
-                  🧊 <span>Frosted</span>
+                <button type="button" class="glass-preset-btn active" data-opacity="0.68" data-blur="20px">
+                  🧊 <span>Frosted 68%</span>
                 </button>
-                <button type="button" class="glass-preset-btn" data-opacity="0.95" data-blur="10px">
-                  🛡️ <span>Solid</span>
+                <button type="button" class="glass-preset-btn" data-opacity="0.95" data-blur="12px">
+                  🛡️ <span>Solid 95%</span>
+                </button>
+              </div>
+
+              <div style="margin-top: 0.85rem; padding-top: 0.65rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500;">
+                  <span class="lang-th">แสงเรือง Aurora</span>
+                  <span class="lang-en">Aurora Glow</span>
+                </span>
+                <button type="button" id="toggleAuroraBtn" class="btn btn-secondary btn-sm" style="padding: 3px 9px; font-size: 0.72rem; border-radius: 6px;">
+                  🌈 <span id="auroraStatusText">เปิด (ON)</span>
                 </button>
               </div>
             </div>

@@ -39,11 +39,14 @@
   // ตั้งค่าทันทีเพื่อป้องกันการกระพริบของเนื้อหา
   document.documentElement.setAttribute('lang', savedLang);
 
-  // Liquid Glass Opacity & Blur State
-  var savedGlassOpacity = localStorage.getItem('cs_glass_opacity') || '0.75';
-  var savedGlassBlur = localStorage.getItem('cs_glass_blur') || '16px';
+  // Liquid Glass Opacity, Blur & Aurora Glow State
+  var savedGlassOpacity = localStorage.getItem('cs_glass_opacity') || '0.68';
+  var savedGlassBlur = localStorage.getItem('cs_glass_blur') || '20px';
+  var savedAuroraGlow = localStorage.getItem('cs_aurora_glow') !== '0' ? '1' : '0';
+
   document.documentElement.style.setProperty('--glass-opacity', savedGlassOpacity);
   document.documentElement.style.setProperty('--glass-blur', savedGlassBlur);
+  document.documentElement.style.setProperty('--ambient-aurora-opacity', savedAuroraGlow === '1' ? '0.9' : '0');
 
   function applyGlassEffect(opacity, blur) {
     document.documentElement.style.setProperty('--glass-opacity', opacity);
@@ -60,9 +63,22 @@
       badge.textContent = Math.round(parseFloat(opacity) * 100) + '%';
     }
 
+    var opText = document.getElementById('glassOpacityVal');
+    if (opText) {
+      opText.textContent = Math.round(parseFloat(opacity) * 100) + '%';
+    }
+
     var slider = document.getElementById('glassSlider');
     if (slider) {
       slider.value = Math.round(parseFloat(opacity) * 100);
+    }
+
+    var blurSlider = document.getElementById('glassBlurSlider');
+    var blurText = document.getElementById('glassBlurVal');
+    if (blur) {
+      var numBlur = parseInt(blur, 10);
+      if (blurSlider) blurSlider.value = numBlur;
+      if (blurText) blurText.textContent = numBlur + 'px';
     }
 
     var presetBtns = document.querySelectorAll('.glass-preset-btn');
@@ -88,7 +104,11 @@
     var glassBtn = document.getElementById('glassControlBtn');
     var glassPopover = document.getElementById('glassPopover');
     var glassSlider = document.getElementById('glassSlider');
+    var blurSlider = document.getElementById('glassBlurSlider');
+    var blurText = document.getElementById('glassBlurVal');
     var presetBtns = document.querySelectorAll('.glass-preset-btn');
+    var auroraBtn = document.getElementById('toggleAuroraBtn');
+    var auroraText = document.getElementById('auroraStatusText');
 
     if (glassBtn && glassPopover) {
       glassBtn.addEventListener('click', function(e) {
@@ -111,6 +131,15 @@
         });
       }
 
+      if (blurSlider) {
+        blurSlider.addEventListener('input', function(e) {
+          var bVal = e.target.value + 'px';
+          document.documentElement.style.setProperty('--glass-blur', bVal);
+          localStorage.setItem('cs_glass_blur', bVal);
+          if (blurText) blurText.textContent = bVal;
+        });
+      }
+
       presetBtns.forEach(function(btn) {
         btn.addEventListener('click', function() {
           var op = btn.getAttribute('data-opacity');
@@ -118,6 +147,22 @@
           applyGlassEffect(op, blur);
         });
       });
+
+      function updateAuroraUI(enabled) {
+        document.documentElement.style.setProperty('--ambient-aurora-opacity', enabled ? '0.9' : '0');
+        localStorage.setItem('cs_aurora_glow', enabled ? '1' : '0');
+        if (auroraText) {
+          auroraText.textContent = enabled ? 'เปิด (ON)' : 'ปิด (OFF)';
+        }
+      }
+
+      if (auroraBtn) {
+        auroraBtn.addEventListener('click', function() {
+          var isNowOn = (localStorage.getItem('cs_aurora_glow') !== '1');
+          updateAuroraUI(isNowOn);
+        });
+        updateAuroraUI(savedAuroraGlow === '1');
+      }
     }
 
     // Universal Theme Toggle Support for all pages (including PHP labs)

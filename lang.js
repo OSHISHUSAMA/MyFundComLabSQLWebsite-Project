@@ -36,8 +36,39 @@
     applyLanguage(lang);
   };
 
-  // ตั้งค่าทันทีเพื่อป้องกันการกระพริบของเนื้อหา
+  // Universal Theme Logic (Light / Dark / System Sync)
+  // ข้อกำหนด: ซิงค์กับอุปกรณ์จริง (ตามอุปกรณ์) หากระบุตามอุปกรณ์ไม่ได้ ให้ใช้ธีมขาว
+  function getSystemTheme() {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        return 'dark';
+      }
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        return 'light';
+      }
+    } catch (e) {}
+    // หากระบุตามอุปกรณ์ไม่ได้ ให้ใช้ธีมขาว (Light Theme)
+    return 'light';
+  }
+
+  function resolveEffectiveTheme(mode) {
+    if (mode === 'dark') return 'dark';
+    if (mode === 'light') return 'light';
+    return getSystemTheme(); // mode === 'system'
+  }
+
+  var savedThemeMode = localStorage.getItem('cs_theme_mode');
+  if (!savedThemeMode || (savedThemeMode !== 'light' && savedThemeMode !== 'dark' && savedThemeMode !== 'system')) {
+    savedThemeMode = 'system';
+    localStorage.setItem('cs_theme_mode', 'system');
+  }
+
+  // ป้องกันการกระพริบของธีมและภาษา
+  var initialEffectiveTheme = resolveEffectiveTheme(savedThemeMode);
   document.documentElement.setAttribute('lang', savedLang);
+  document.documentElement.setAttribute('data-theme', initialEffectiveTheme);
+  document.documentElement.setAttribute('data-theme-mode', savedThemeMode);
+  localStorage.setItem('cs_theme', initialEffectiveTheme);
 
   // Reflex Glass Opacity State (Range 25% – 100%, Default 60%)
   var savedGlassOpacity = localStorage.getItem('cs_glass_opacity');
@@ -79,6 +110,73 @@
     applyGlassEffect(val);
   };
 
+  function applyThemeMode(mode) {
+    if (mode !== 'light' && mode !== 'dark' && mode !== 'system') {
+      mode = 'system';
+    }
+    savedThemeMode = mode;
+    localStorage.setItem('cs_theme_mode', mode);
+
+    var effectiveTheme = resolveEffectiveTheme(mode);
+    localStorage.setItem('cs_theme', effectiveTheme);
+    document.documentElement.setAttribute('data-theme', effectiveTheme);
+    document.documentElement.setAttribute('data-theme-mode', mode);
+
+    // อัปเดตป้ายสถานะใน Popover
+    var tag = document.getElementById('themeActiveTag');
+    if (tag) {
+      if (mode === 'system') {
+        tag.textContent = effectiveTheme === 'dark' ? 'ระบบ (มืด)' : 'ระบบ (ขาว)';
+      } else if (mode === 'light') {
+        tag.textContent = 'ขาว (สว่าง)';
+      } else {
+        tag.textContent = 'ดำ (มืด)';
+      }
+    }
+
+    // อัปเดตปุ่มในตัวเลือก
+    var optBtns = document.querySelectorAll('.theme-option-btn');
+    optBtns.forEach(function(btn) {
+      if (btn.getAttribute('data-theme-val') === mode) {
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+      } else {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-selected', 'false');
+      }
+    });
+
+    // อัปเดตไอคอนของปุ่ม Theme
+    var themeIcon = document.getElementById('themeIcon');
+    if (themeIcon) {
+      if (mode === 'system') {
+        // ไอคอนจอภาพ/ระบบ (System / Auto Device)
+        themeIcon.innerHTML = '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>';
+      } else if (effectiveTheme === 'light') {
+        // ไอคอนพระอาทิตย์ (Sun)
+        themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      } else {
+        // ไอคอนพระจันทร์ (Moon)
+        themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      }
+    }
+
+    var themeBtn = document.getElementById('themeBtn');
+    if (themeBtn) {
+      var desc = (mode === 'system') ? ('ตามอุปกรณ์ (กำลังใช้: ' + (effectiveTheme === 'dark' ? 'มืด' : 'ขาว') + ')') : (mode === 'dark' ? 'ดำ' : 'ขาว');
+      themeBtn.setAttribute('title', 'ตั้งค่าธีม: ' + desc + ' (คลิกเพื่อเปลี่ยน ขาว/ดำ/ตามอุปกรณ์)');
+    }
+  }
+
+  window.setThemeMode = function(mode) {
+    applyThemeMode(mode);
+  };
+
+  window.toggleMenu = function() {
+    var menu = document.getElementById('navMenu');
+    if (menu) menu.classList.toggle('show');
+  };
+
   function initApp() {
     applyLanguage(savedLang);
     applyGlassEffect(savedGlassOpacity);
@@ -94,6 +192,13 @@
 
       glassBtn.addEventListener('click', function(e) {
         e.stopPropagation();
+        var themePopover = document.getElementById('themePopover');
+        if (themePopover && themePopover.classList.contains('show')) {
+          themePopover.classList.remove('show');
+          var tb = document.getElementById('themeBtn');
+          if (tb) tb.setAttribute('aria-expanded', 'false');
+        }
+
         var isOpen = glassPopover.classList.toggle('show');
         glassBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         glassPopover.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
@@ -148,31 +253,76 @@
       });
     }
 
-    // Universal Theme Toggle Support for all pages (including PHP labs)
+    // Initializing Universal Theme Selector (ขาว / ดำ / ตามอุปกรณ์)
     var themeBtn = document.getElementById('themeBtn');
-    var themeIcon = document.getElementById('themeIcon');
-    if (themeBtn && !themeBtn.getAttribute('data-bound')) {
-      themeBtn.setAttribute('data-bound', 'true');
-      var currentTheme = localStorage.getItem('cs_theme') || 'dark';
+    var themePopover = document.getElementById('themePopover');
 
-      function updateThemeUI(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('cs_theme', theme);
-        if (themeIcon) {
-          if (theme === 'light') {
-            themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>';
-          } else {
-            themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>';
-          }
+    if (themeBtn && themePopover) {
+      themeBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (glassPopover && glassPopover.classList.contains('show')) {
+          glassPopover.classList.remove('show');
+          if (glassBtn) glassBtn.setAttribute('aria-expanded', 'false');
         }
-      }
-      updateThemeUI(currentTheme);
 
-      themeBtn.addEventListener('click', function() {
-        currentTheme = (document.documentElement.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
-        updateThemeUI(currentTheme);
+        var isOpen = themePopover.classList.toggle('show');
+        themeBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        themePopover.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+      });
+
+      themePopover.addEventListener('click', function(e) {
+        e.stopPropagation();
+      });
+
+      var optionBtns = themePopover.querySelectorAll('.theme-option-btn');
+      optionBtns.forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          var val = btn.getAttribute('data-theme-val');
+          applyThemeMode(val);
+          themePopover.classList.remove('show');
+          themeBtn.setAttribute('aria-expanded', 'false');
+          themePopover.setAttribute('aria-hidden', 'true');
+        });
+      });
+
+      document.addEventListener('click', function(e) {
+        if (themePopover.classList.contains('show') && !themePopover.contains(e.target) && !themeBtn.contains(e.target)) {
+          themePopover.classList.remove('show');
+          themeBtn.setAttribute('aria-expanded', 'false');
+          themePopover.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && themePopover.classList.contains('show')) {
+          themePopover.classList.remove('show');
+          themeBtn.setAttribute('aria-expanded', 'false');
+          themePopover.setAttribute('aria-hidden', 'true');
+        }
       });
     }
+
+    // ตรวจจับการเปลี่ยนธีมระดับ OS ของอุปกรณ์จริงแบบเรียลไทม์
+    try {
+      if (window.matchMedia) {
+        var deviceMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        var onDeviceThemeChange = function() {
+          var curMode = localStorage.getItem('cs_theme_mode') || 'system';
+          if (curMode === 'system') {
+            applyThemeMode('system');
+          }
+        };
+        if (deviceMediaQuery.addEventListener) {
+          deviceMediaQuery.addEventListener('change', onDeviceThemeChange);
+        } else if (deviceMediaQuery.addListener) {
+          deviceMediaQuery.addListener(onDeviceThemeChange);
+        }
+      }
+    } catch (e) {}
+
+    // เรียกใช้อัปเดต UI ธีมทันที
+    applyThemeMode(savedThemeMode);
 
     // Initializing Back to Top Button
     var bttBtn = document.querySelector('.back-to-top');

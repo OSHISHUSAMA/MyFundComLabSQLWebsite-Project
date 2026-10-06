@@ -39,8 +39,112 @@
   // ตั้งค่าทันทีเพื่อป้องกันการกระพริบของเนื้อหา
   document.documentElement.setAttribute('lang', savedLang);
 
+  // Liquid Glass Opacity & Blur State
+  var savedGlassOpacity = localStorage.getItem('cs_glass_opacity') || '0.75';
+  var savedGlassBlur = localStorage.getItem('cs_glass_blur') || '16px';
+  document.documentElement.style.setProperty('--glass-opacity', savedGlassOpacity);
+  document.documentElement.style.setProperty('--glass-blur', savedGlassBlur);
+
+  function applyGlassEffect(opacity, blur) {
+    document.documentElement.style.setProperty('--glass-opacity', opacity);
+    if (blur) {
+      document.documentElement.style.setProperty('--glass-blur', blur);
+    }
+    localStorage.setItem('cs_glass_opacity', opacity);
+    if (blur) {
+      localStorage.setItem('cs_glass_blur', blur);
+    }
+
+    var badge = document.getElementById('glassValBadge');
+    if (badge) {
+      badge.textContent = Math.round(parseFloat(opacity) * 100) + '%';
+    }
+
+    var slider = document.getElementById('glassSlider');
+    if (slider) {
+      slider.value = Math.round(parseFloat(opacity) * 100);
+    }
+
+    var presetBtns = document.querySelectorAll('.glass-preset-btn');
+    presetBtns.forEach(function(btn) {
+      var btnOp = btn.getAttribute('data-opacity');
+      if (Math.abs(parseFloat(btnOp) - parseFloat(opacity)) < 0.05) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  window.setGlassOpacity = function(val, blur) {
+    applyGlassEffect(val, blur);
+  };
+
   document.addEventListener('DOMContentLoaded', function() {
     applyLanguage(savedLang);
+    applyGlassEffect(savedGlassOpacity, savedGlassBlur);
+
+    // Initializing Glass Opacity Controller
+    var glassBtn = document.getElementById('glassControlBtn');
+    var glassPopover = document.getElementById('glassPopover');
+    var glassSlider = document.getElementById('glassSlider');
+    var presetBtns = document.querySelectorAll('.glass-preset-btn');
+
+    if (glassBtn && glassPopover) {
+      glassBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var isOpen = glassPopover.classList.toggle('show');
+        glassBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!glassPopover.contains(e.target) && e.target !== glassBtn && !glassBtn.contains(e.target)) {
+          glassPopover.classList.remove('show');
+          glassBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      if (glassSlider) {
+        glassSlider.addEventListener('input', function(e) {
+          var val = (e.target.value / 100).toFixed(2);
+          applyGlassEffect(val);
+        });
+      }
+
+      presetBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var op = btn.getAttribute('data-opacity');
+          var blur = btn.getAttribute('data-blur');
+          applyGlassEffect(op, blur);
+        });
+      });
+    }
+
+    // Universal Theme Toggle Support for all pages (including PHP labs)
+    var themeBtn = document.getElementById('themeBtn');
+    var themeIcon = document.getElementById('themeIcon');
+    if (themeBtn && !themeBtn.getAttribute('data-bound')) {
+      themeBtn.setAttribute('data-bound', 'true');
+      var currentTheme = localStorage.getItem('cs_theme') || 'dark';
+
+      function updateThemeUI(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('cs_theme', theme);
+        if (themeIcon) {
+          if (theme === 'light') {
+            themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>';
+          } else {
+            themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>';
+          }
+        }
+      }
+      updateThemeUI(currentTheme);
+
+      themeBtn.addEventListener('click', function() {
+        currentTheme = (document.documentElement.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+        updateThemeUI(currentTheme);
+      });
+    }
 
     // Initializing Back to Top Button
     var bttBtn = document.querySelector('.back-to-top');

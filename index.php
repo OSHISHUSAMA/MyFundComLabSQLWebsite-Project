@@ -15,28 +15,43 @@ page_start('แบบฝึกปฏิบัติ SQL จำนวน 5 ข้
   <p>แก้ไขข้อมูลเชื่อมต่อฐานข้อมูลใน <code>db.php</code> จากนั้นเปิด Lab แต่ละข้อและแก้เฉพาะข้อความ SQL ในตัวแปร <code>$sql</code> แล้วบันทึกไฟล์และรีเฟรชหน้าเว็บ</p>
 </section>
 
-<!-- Connection Status Info Box (แถบสถานะการเชื่อมต่อฐานข้อมูล MariaDB) -->
-<div style="background: var(--bg-surface-elevated, #f8fafc); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
-  <div>
-    <div style="font-size: 0.725rem; color: var(--text-dim, #64748b); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; font-family: var(--font-mono, monospace);">
-      DATABASE CONNECTION PROFILE &bull; MARIADB
+<!-- Connection Status Info Box (macOS Window + Liquid Glass) -->
+<div class="macos-window liquid-glass" style="margin-bottom: 1.5rem;">
+  <div class="macos-titlebar" style="padding: 0.5rem 0.9rem;">
+    <div class="macos-traffic-lights" aria-label="macOS Window Controls">
+      <span class="macos-dot macos-dot-close" title="Close"></span>
+      <span class="macos-dot macos-dot-minimize" title="Minimize"></span>
+      <span class="macos-dot macos-dot-maximize" title="Zoom"></span>
     </div>
-    <div style="font-size: 0.925rem; font-weight: 600; color: var(--text-main, #0f172a); margin-top: 0.2rem;">
-      Host: <code><?php echo htmlspecialchars($servername); ?></code> &bull; 
-      Database: <code><?php echo htmlspecialchars($dbname); ?></code> &bull; 
-      User: <code><?php echo htmlspecialchars($username); ?></code>
+    <div class="macos-title" style="font-size: 0.72rem;">
+      <span>mariadb@project.cs.kmutnb.ac.th (port 3306)</span>
+    </div>
+    <div style="font-size: 0.7rem; font-family: var(--font-mono); color: var(--text-dim);">
+      UTF8MB4
     </div>
   </div>
-  <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-    <?php if ($db_connected): ?>
-      <span class="summary" style="margin-bottom: 0;">● เชื่อมต่อ MariaDB สำเร็จ</span>
-    <?php else: ?>
-      <span class="summary" style="margin-bottom: 0; background: #fef3c7; color: #92400e;">○ โหมดจำลอง / รออัปโหลดขึ้นเซิร์ฟเวอร์จริง</span>
-    <?php endif; ?>
-    
-    <a href="health_check.php" class="btn btn-secondary btn-sm" style="padding: 6px 12px; font-size: 0.825rem; text-decoration: none; border-radius: 8px;">
-      🔍 ตรวจสอบความพร้อมระบบ (Health Check) →
-    </a>
+  <div style="padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; position: relative; z-index: 2;">
+    <div>
+      <div style="font-size: 0.725rem; color: var(--text-dim, #64748b); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; font-family: var(--font-mono, monospace);">
+        DATABASE CONNECTION PROFILE &bull; MARIADB
+      </div>
+      <div style="font-size: 0.925rem; font-weight: 600; color: var(--text-main, #0f172a); margin-top: 0.2rem;">
+        Host: <code><?php echo htmlspecialchars($servername); ?></code> &bull; 
+        Database: <code><?php echo htmlspecialchars($dbname); ?></code> &bull; 
+        User: <code><?php echo htmlspecialchars($username); ?></code>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+      <?php if ($db_connected): ?>
+        <span class="summary" style="margin-bottom: 0;">● เชื่อมต่อ MariaDB สำเร็จ</span>
+      <?php else: ?>
+        <span class="summary" style="margin-bottom: 0; background: #fef3c7; color: #92400e;">○ โหมดจำลอง / รออัปโหลดขึ้นเซิร์ฟเวอร์จริง</span>
+      <?php endif; ?>
+      
+      <a href="health_check.php" class="btn btn-secondary btn-sm" style="padding: 6px 12px; font-size: 0.825rem; text-decoration: none; border-radius: 8px;">
+        🔍 ตรวจสอบความพร้อมระบบ (Health Check) →
+      </a>
+    </div>
   </div>
 </div>
 

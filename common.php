@@ -113,6 +113,51 @@ function page_start(string $title): void {
           <span class="lang-option" id="opt-en">EN</span>
         </div>
 
+        <!-- Liquid Glass Opacity Controller -->
+        <div class="glass-control-wrapper">
+          <button class="icon-btn" id="glassControlBtn" title="ปรับความโปร่งแสง / Glass Opacity &amp; Liquid Effect" aria-label="Liquid Glass Controller" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+          </button>
+          <div class="glass-popover" id="glassPopover" aria-hidden="true">
+            <div class="glass-popover-header">
+              <div class="glass-popover-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                <span class="lang-th">ปรับแต่ง Liquid Glass</span>
+                <span class="lang-en">Liquid Glass Control</span>
+              </div>
+              <span class="glass-val-badge" id="glassValBadge">75%</span>
+            </div>
+            <div class="glass-popover-body">
+              <label for="glassSlider" class="glass-slider-label">
+                <span class="lang-th">ความโปร่งแสง (Opacity)</span>
+                <span class="lang-en">Glass Opacity</span>
+              </label>
+              <input type="range" id="glassSlider" min="30" max="95" value="75" step="1" class="glass-range-slider">
+              <div class="glass-slider-hints">
+                <span>30% Translucent</span>
+                <span>95% Solid</span>
+              </div>
+              <div class="glass-presets-label">
+                <span class="lang-th">โหมดสำเร็จรูป (Presets)</span>
+                <span class="lang-en">Presets</span>
+              </div>
+              <div class="glass-presets">
+                <button type="button" class="glass-preset-btn" data-opacity="0.45" data-blur="20px">
+                  💧 <span>Liquid</span>
+                </button>
+                <button type="button" class="glass-preset-btn active" data-opacity="0.75" data-blur="16px">
+                  🧊 <span>Frosted</span>
+                </button>
+                <button type="button" class="glass-preset-btn" data-opacity="0.95" data-blur="10px">
+                  🛡️ <span>Solid</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Toggle Theme -->
         <button class="icon-btn" id="themeBtn" title="สลับธีม สว่าง/มืด (Toggle Theme)" aria-label="Toggle Theme">
           <svg id="themeIcon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">

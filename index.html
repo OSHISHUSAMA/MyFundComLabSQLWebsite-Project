@@ -308,6 +308,51 @@
           <span class="lang-en">KMUTNB</span>
         </span>
 
+        <!-- Liquid Glass Opacity Controller -->
+        <div class="glass-control-wrapper">
+          <button class="icon-btn" id="glassControlBtn" title="ปรับความโปร่งแสง / Glass Opacity &amp; Liquid Effect" aria-label="Liquid Glass Controller" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+          </button>
+          <div class="glass-popover" id="glassPopover" aria-hidden="true">
+            <div class="glass-popover-header">
+              <div class="glass-popover-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                <span class="lang-th">ปรับแต่ง Liquid Glass</span>
+                <span class="lang-en">Liquid Glass Control</span>
+              </div>
+              <span class="glass-val-badge" id="glassValBadge">75%</span>
+            </div>
+            <div class="glass-popover-body">
+              <label for="glassSlider" class="glass-slider-label">
+                <span class="lang-th">ความโปร่งแสง (Opacity)</span>
+                <span class="lang-en">Glass Opacity</span>
+              </label>
+              <input type="range" id="glassSlider" min="30" max="95" value="75" step="1" class="glass-range-slider">
+              <div class="glass-slider-hints">
+                <span>30% Translucent</span>
+                <span>95% Solid</span>
+              </div>
+              <div class="glass-presets-label">
+                <span class="lang-th">โหมดสำเร็จรูป (Presets)</span>
+                <span class="lang-en">Presets</span>
+              </div>
+              <div class="glass-presets">
+                <button type="button" class="glass-preset-btn" data-opacity="0.45" data-blur="20px">
+                  💧 <span>Liquid</span>
+                </button>
+                <button type="button" class="glass-preset-btn active" data-opacity="0.75" data-blur="16px">
+                  🧊 <span>Frosted</span>
+                </button>
+                <button type="button" class="glass-preset-btn" data-opacity="0.95" data-blur="10px">
+                  🛡️ <span>Solid</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Theme Toggle -->
         <button class="icon-btn" id="themeBtn" title="สลับธีม สว่าง/มืด (Toggle Theme)" aria-label="Toggle Theme">
           <svg id="themeIcon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -321,50 +366,66 @@
   <!-- Main Content Container -->
   <main class="main-container">
 
-    <!-- Hero Section (Linear / Vercel Aesthetic) -->
-    <section class="hero-section" id="about">
-      <div class="hero-top-row">
-        <!-- Live Status Pill -->
-        <div class="status-indicator">
-          <span class="status-dot"></span>
-          <span class="lang-th">project.cs.kmutnb.ac.th &bull; MariaDB ออนไลน์</span>
-          <span class="lang-en">project.cs.kmutnb.ac.th &bull; MariaDB Online</span>
+    <!-- macOS Window with Liquid Glass Sheen -->
+    <section class="macos-window liquid-glass hero-window" id="about">
+      <!-- Authentic macOS Titlebar & Traffic Lights -->
+      <div class="macos-titlebar">
+        <div class="macos-traffic-lights" aria-label="macOS Window Controls">
+          <span class="macos-dot macos-dot-close" title="Close (ปิด)"></span>
+          <span class="macos-dot macos-dot-minimize" title="Minimize (ย่อ)"></span>
+          <span class="macos-dot macos-dot-maximize" title="Zoom (ขยาย)"></span>
         </div>
-        <span style="font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono);">
-          PHP 8.0 &bull; CentOS Stream 9
-        </span>
-      </div>
-      
-      <h2 class="hero-title lang-th">สวัสดีครับ, ผมปฏิภาณ อินมูล</h2>
-      <h2 class="hero-title lang-en">Hello, I'm Patipan Inmool</h2>
-
-      <div class="hero-subtitle lang-th">
-        นักศึกษาภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ คณะวิทยาศาสตร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ
-      </div>
-      <div class="hero-subtitle lang-en">
-        Undergraduate student in Computer and Information Science at King Mongkut's University of Technology North Bangkok.
+        <div class="macos-title">
+          <span>patipan@kmutnb-macbook: ~ / public_html (zsh)</span>
+        </div>
+        <div class="status-indicator" style="font-size: 0.7rem; padding: 0.15rem 0.55rem;">
+          <span class="status-dot"></span>
+          <span class="lang-th">MariaDB ออนไลน์</span>
+          <span class="lang-en">MariaDB Online</span>
+        </div>
       </div>
 
-      <p class="hero-desc lang-th">
-        เว็บไซต์พอร์ทัลรวบรวมประวัติส่วนตัว สรุปบทเรียนคอมพิวเตอร์สำคัญ 4 หมวดวิชา 
-        เอกสารเครื่องมือพัฒนาที่ใช้งานจริง และระบบทดสอบคำสั่งฐานข้อมูล MariaDB แบบ Dynamic ด้วย PHP
-      </p>
-      <p class="hero-desc lang-en">
-        Personal developer portfolio and lab workbench featuring personal profile, 4-subject course notes, 
-        practical development toolchain documentation, and a live MariaDB relational database system.
-      </p>
+      <div class="macos-window-body hero-body">
+        <div class="hero-top-row">
+          <span class="bento-tag" style="color: var(--accent-kmutnb); font-size: 0.78rem;">
+            PORTFOLIO &bull; CS KMUTNB
+          </span>
+          <span style="font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono);">
+            PHP 8.0 &bull; CentOS Stream 9
+          </span>
+        </div>
+        
+        <h2 class="hero-title lang-th">สวัสดีครับ, ผมปฏิภาณ อินมูล</h2>
+        <h2 class="hero-title lang-en">Hello, I'm Patipan Inmool</h2>
 
-      <div class="hero-actions">
-        <a href="profile.html" class="btn btn-primary">
-          <span class="lang-th">ดูประวัติส่วนตัว</span>
-          <span class="lang-en">View Profile</span>
-          <span class="card-link-arrow">→</span>
-        </a>
-        <a href="index.php" class="btn btn-secondary">
-          <span class="lang-th">ระบบแสดงผล Lab SQL</span>
-          <span class="lang-en">Open SQL Lab</span>
-          <span class="card-link-arrow">→</span>
-        </a>
+        <div class="hero-subtitle lang-th">
+          นักศึกษาภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ คณะวิทยาศาสตร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ
+        </div>
+        <div class="hero-subtitle lang-en">
+          Undergraduate student in Computer and Information Science at King Mongkut's University of Technology North Bangkok.
+        </div>
+
+        <p class="hero-desc lang-th">
+          เว็บไซต์พอร์ทัลรวบรวมประวัติส่วนตัว สรุปบทเรียนคอมพิวเตอร์สำคัญ 4 หมวดวิชา 
+          เอกสารเครื่องมือพัฒนาที่ใช้งานจริง และระบบทดสอบคำสั่งฐานข้อมูล MariaDB แบบ Dynamic ด้วย PHP
+        </p>
+        <p class="hero-desc lang-en">
+          Personal developer portfolio and lab workbench featuring personal profile, 4-subject course notes, 
+          practical development toolchain documentation, and a live MariaDB relational database system.
+        </p>
+
+        <div class="hero-actions">
+          <a href="profile.html" class="btn btn-primary">
+            <span class="lang-th">ดูประวัติส่วนตัว</span>
+            <span class="lang-en">View Profile</span>
+            <span class="card-link-arrow">→</span>
+          </a>
+          <a href="index.php" class="btn btn-secondary">
+            <span class="lang-th">ระบบแสดงผล Lab SQL</span>
+            <span class="lang-en">Open SQL Lab</span>
+            <span class="card-link-arrow">→</span>
+          </a>
+        </div>
       </div>
     </section>
 

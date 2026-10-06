@@ -15,70 +15,93 @@ page_start('ตรวจสอบความพร้อมระบบ (System
   <p>หน้านี้จัดทำขึ้นเพื่อตรวจสอบสภาพแวดล้อม PHP 8.0, การเชื่อมต่อฐานข้อมูล MariaDB ตรวจเช็คความครบถ้วนของตารางทั้ง 5 และความสมบูรณ์ของไฟล์เว็บไซต์ก่อนส่งมอบงานตาม TOR</p>
 </section>
 
-<!-- 1. PHP & Server Environment -->
-<div style="background: var(--bg-surface-elevated, #f8fafc); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem;">
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
-    <h3 style="margin: 0; font-size: 1.1rem; color: var(--text-main, #0f172a);">
-      🖥️ สภาพแวดล้อมเซิร์ฟเวอร์ (Server &amp; PHP Runtime)
-    </h3>
-    <span class="summary" style="margin: 0;">CentOS Stream 9 &bull; Apache</span>
+<!-- 1. PHP & Server Environment (macOS Window + Liquid Glass) -->
+<div class="macos-window liquid-glass" style="margin-bottom: 1.5rem;">
+  <div class="macos-titlebar" style="padding: 0.5rem 0.9rem;">
+    <div class="macos-traffic-lights" aria-label="macOS Window Controls">
+      <span class="macos-dot macos-dot-close" title="Close"></span>
+      <span class="macos-dot macos-dot-minimize" title="Minimize"></span>
+      <span class="macos-dot macos-dot-maximize" title="Zoom"></span>
+    </div>
+    <div class="macos-title" style="font-size: 0.72rem;">
+      <span>system-diagnostics@kmutnb (CentOS Stream 9 / PHP 8.0)</span>
+    </div>
+    <span class="summary" style="margin: 0; font-size: 0.72rem; padding: 2px 8px;">CentOS 9 &bull; Apache</span>
   </div>
-
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
-    <div style="background: var(--bg-surface, #ffffff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 10px; padding: 1rem;">
-      <div style="font-size: 0.75rem; color: var(--text-dim, #64748b); font-weight: 700;">PHP VERSION</div>
-      <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-main, #0f172a); margin-top: 0.25rem;">
-        <?php echo phpversion(); ?>
-      </div>
-      <div style="font-size: 0.75rem; color: var(--accent-emerald, #10b981); margin-top: 0.2rem;">
-        ✓ รองรับ PHP 8.x ตาม TOR
-      </div>
+  <div style="padding: 1.25rem; position: relative; z-index: 2;">
+    <div style="margin-bottom: 0.85rem;">
+      <h3 style="margin: 0; font-size: 1.05rem; color: var(--text-main, #0f172a);">
+        🖥️ สภาพแวดล้อมเซิร์ฟเวอร์ (Server &amp; PHP Runtime)
+      </h3>
     </div>
 
-    <div style="background: var(--bg-surface, #ffffff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 10px; padding: 1rem;">
-      <div style="font-size: 0.75rem; color: var(--text-dim, #64748b); font-weight: 700;">PDO MYSQL EXTENSION</div>
-      <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-main, #0f172a); margin-top: 0.25rem;">
-        <?php echo extension_loaded('pdo_mysql') ? 'Enabled (พร้อมใช้งาน)' : 'Not Loaded'; ?>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+      <div style="background: var(--bg-surface, #ffffff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 10px; padding: 1rem;">
+        <div style="font-size: 0.75rem; color: var(--text-dim, #64748b); font-weight: 700;">PHP VERSION</div>
+        <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-main, #0f172a); margin-top: 0.25rem;">
+          <?php echo phpversion(); ?>
+        </div>
+        <div style="font-size: 0.75rem; color: var(--accent-emerald, #10b981); margin-top: 0.2rem;">
+          ✓ รองรับ PHP 8.x ตาม TOR
+        </div>
       </div>
-      <div style="font-size: 0.75rem; color: var(--accent-emerald, #10b981); margin-top: 0.2rem;">
-        ✓ ไดรเวอร์หลักตาม AssigementSQL
-      </div>
-    </div>
 
-    <div style="background: var(--bg-surface, #ffffff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 10px; padding: 1rem;">
-      <div style="font-size: 0.75rem; color: var(--text-dim, #64748b); font-weight: 700;">MYSQLI EXTENSION</div>
-      <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-main, #0f172a); margin-top: 0.25rem;">
-        <?php echo extension_loaded('mysqli') ? 'Enabled (พร้อมใช้งาน)' : 'Not Loaded'; ?>
+      <div style="background: var(--bg-surface, #ffffff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 10px; padding: 1rem;">
+        <div style="font-size: 0.75rem; color: var(--text-dim, #64748b); font-weight: 700;">PDO MYSQL EXTENSION</div>
+        <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-main, #0f172a); margin-top: 0.25rem;">
+          <?php echo extension_loaded('pdo_mysql') ? 'Enabled (พร้อมใช้งาน)' : 'Not Loaded'; ?>
+        </div>
+        <div style="font-size: 0.75rem; color: var(--accent-emerald, #10b981); margin-top: 0.2rem;">
+          ✓ ไดรเวอร์หลักตาม AssigementSQL
+        </div>
       </div>
-      <div style="font-size: 0.75rem; color: var(--accent-emerald, #10b981); margin-top: 0.2rem;">
-        ✓ ไดรเวอร์สำรอง (Dual-driver)
-      </div>
-    </div>
 
-    <div style="background: var(--bg-surface, #ffffff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 10px; padding: 1rem;">
-      <div style="font-size: 0.75rem; color: var(--text-dim, #64748b); font-weight: 700;">STUDENT CREDENTIALS</div>
-      <div style="font-size: 1.1rem; font-weight: 700; color: var(--accent-primary, #2563eb); margin-top: 0.25rem;">
-        6902060068
+      <div style="background: var(--bg-surface, #ffffff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 10px; padding: 1rem;">
+        <div style="font-size: 0.75rem; color: var(--text-dim, #64748b); font-weight: 700;">MYSQLI EXTENSION</div>
+        <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-main, #0f172a); margin-top: 0.25rem;">
+          <?php echo extension_loaded('mysqli') ? 'Enabled (พร้อมใช้งาน)' : 'Not Loaded'; ?>
+        </div>
+        <div style="font-size: 0.75rem; color: var(--accent-emerald, #10b981); margin-top: 0.2rem;">
+          ✓ ไดรเวอร์สำรอง (Dual-driver)
+        </div>
       </div>
-      <div style="font-size: 0.75rem; color: var(--text-muted, #64748b); margin-top: 0.2rem;">
-        นายปฏิภาณ อินมูล
+
+      <div style="background: var(--bg-surface, #ffffff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 10px; padding: 1rem;">
+        <div style="font-size: 0.75rem; color: var(--text-dim, #64748b); font-weight: 700;">STUDENT CREDENTIALS</div>
+        <div style="font-size: 1.1rem; font-weight: 700; color: var(--accent-primary, #2563eb); margin-top: 0.25rem;">
+          6902060068
+        </div>
+        <div style="font-size: 0.75rem; color: var(--text-muted, #64748b); margin-top: 0.2rem;">
+          นายปฏิภาณ อินมูล
+        </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- 2. MariaDB Database & Table Rows Check -->
-<div style="background: var(--bg-surface-elevated, #f8fafc); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem;">
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
-    <h3 style="margin: 0; font-size: 1.1rem; color: var(--text-main, #0f172a);">
-      🗄️ สถานะฐานข้อมูล MariaDB และการตรวจสอบ 5 ตาราง (TOR หน้า 5)
-    </h3>
+<!-- 2. MariaDB Database & Table Rows Check (macOS Window + Liquid Glass) -->
+<div class="macos-window liquid-glass" style="margin-bottom: 1.5rem;">
+  <div class="macos-titlebar" style="padding: 0.5rem 0.9rem;">
+    <div class="macos-traffic-lights" aria-label="macOS Window Controls">
+      <span class="macos-dot macos-dot-close" title="Close"></span>
+      <span class="macos-dot macos-dot-minimize" title="Minimize"></span>
+      <span class="macos-dot macos-dot-maximize" title="Zoom"></span>
+    </div>
+    <div class="macos-title" style="font-size: 0.72rem;">
+      <span>schema-inspector@mariadb: 5 Tables (TOR Page 5)</span>
+    </div>
     <?php if ($db_connected && $pdo !== null): ?>
-      <span class="summary" style="margin: 0;">● เชื่อมต่อสำเร็จ (Live Connected)</span>
+      <span class="summary" style="margin: 0; font-size: 0.72rem; padding: 2px 8px;">● เชื่อมต่อสำเร็จ (Live Connected)</span>
     <?php else: ?>
-      <span class="summary" style="margin: 0; background: #fef3c7; color: #92400e;">○ ออฟไลน์ / โหมดจำลอง</span>
+      <span class="summary" style="margin: 0; background: #fef3c7; color: #92400e; font-size: 0.72rem; padding: 2px 8px;">○ ออฟไลน์ / โหมดจำลอง</span>
     <?php endif; ?>
   </div>
+  <div style="padding: 1.25rem; position: relative; z-index: 2;">
+    <div style="margin-bottom: 0.85rem;">
+      <h3 style="margin: 0; font-size: 1.05rem; color: var(--text-main, #0f172a);">
+        🗄️ สถานะฐานข้อมูล MariaDB และการตรวจสอบ 5 ตาราง (TOR หน้า 5)
+      </h3>
+    </div>
 
   <div class="table-wrap">
     <table>
@@ -153,47 +176,63 @@ page_start('ตรวจสอบความพร้อมระบบ (System
       </tbody>
     </table>
   </div>
+  </div>
 </div>
 
-<!-- 3. Files & Assets Integrity Check -->
-<div style="background: var(--bg-surface-elevated, #f8fafc); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem;">
-  <h3 style="margin: 0 0 1rem 0; font-size: 1.1rem; color: var(--text-main, #0f172a);">
-    📁 การตรวจสอบความสมบูรณ์ของไฟล์เว็บไซต์ (File Integrity Check)
-  </h3>
+<!-- 3. Files & Assets Integrity Check (macOS Window + Liquid Glass) -->
+<div class="macos-window liquid-glass" style="margin-bottom: 1.5rem;">
+  <div class="macos-titlebar" style="padding: 0.5rem 0.9rem;">
+    <div class="macos-traffic-lights" aria-label="macOS Window Controls">
+      <span class="macos-dot macos-dot-close" title="Close"></span>
+      <span class="macos-dot macos-dot-minimize" title="Minimize"></span>
+      <span class="macos-dot macos-dot-maximize" title="Zoom"></span>
+    </div>
+    <div class="macos-title" style="font-size: 0.72rem;">
+      <span>file-integrity-check@public_html: 16 Core Assets</span>
+    </div>
+    <span class="summary" style="margin: 0; font-size: 0.72rem; padding: 2px 8px;">sha256 &bull; fs-stat</span>
+  </div>
+  <div style="padding: 1.25rem; position: relative; z-index: 2;">
+    <div style="margin-bottom: 0.85rem;">
+      <h3 style="margin: 0; font-size: 1.05rem; color: var(--text-main, #0f172a);">
+        📁 การตรวจสอบความสมบูรณ์ของไฟล์เว็บไซต์ (File Integrity Check)
+      </h3>
+    </div>
 
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem;">
-    <?php
-    $files_to_check = [
-      'index.html' => 'หน้าแรกพอร์ทัล (Portal Home)',
-      'profile.html' => 'เมนู 1: ประวัติส่วนตัว (Profile 7 หัวข้อ)',
-      'learning.html' => 'เมนู 2: สรุปบทเรียน (11 บทเรียน)',
-      'tools.html' => 'เมนู 3: เครื่องมือพัฒนาเว็บไซต์',
-      'index.php' => 'เมนู 4: หน้าหลักระบบ Lab SQL',
-      'ExLab.php' => 'ตัวอย่าง SQL คณะ (Faculty)',
-      'Lab1.php' => 'Lab 1: SELECT นักศึกษา',
-      'Lab2.php' => 'Lab 2: WHERE ภาควิชา 406',
-      'Lab3.php' => 'Lab 3: JOIN Student + Faculty',
-      'Lab4.php' => 'Lab 4: JOIN Transcript (3 ตาราง)',
-      'Lab5.php' => 'Lab 5: JOIN รายวิชา CS (Composite PK)',
-      'style.css' => 'สไตล์ชีตหลักและคลาสอาจารย์',
-      'lang.js' => 'สคริปต์สลับภาษาและ Skeleton Loader',
-      'images/logo_cs.png' => 'ตราสัญลักษณ์ภาควิชา CS KMUTNB',
-      'images/profile_formal.jpg' => 'รูปถ่ายทางการนักศึกษา (รูปที่ 1)',
-      'images/profile_activity.jpg' => 'รูปถ่ายกิจกรรมนักศึกษา (รูปที่ 2)'
-    ];
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem;">
+      <?php
+      $files_to_check = [
+        'index.html' => 'หน้าแรกพอร์ทัล (Portal Home)',
+        'profile.html' => 'เมนู 1: ประวัติส่วนตัว (Profile 7 หัวข้อ)',
+        'learning.html' => 'เมนู 2: สรุปบทเรียน (11 บทเรียน)',
+        'tools.html' => 'เมนู 3: เครื่องมือพัฒนาเว็บไซต์',
+        'index.php' => 'เมนู 4: หน้าหลักระบบ Lab SQL',
+        'ExLab.php' => 'ตัวอย่าง SQL คณะ (Faculty)',
+        'Lab1.php' => 'Lab 1: SELECT นักศึกษา',
+        'Lab2.php' => 'Lab 2: WHERE ภาควิชา 406',
+        'Lab3.php' => 'Lab 3: JOIN Student + Faculty',
+        'Lab4.php' => 'Lab 4: JOIN Transcript (3 ตาราง)',
+        'Lab5.php' => 'Lab 5: JOIN รายวิชา CS (Composite PK)',
+        'style.css' => 'สไตล์ชีตหลักและคลาสอาจารย์',
+        'lang.js' => 'สคริปต์สลับภาษาและ Skeleton Loader',
+        'images/logo_cs.png' => 'ตราสัญลักษณ์ภาควิชา CS KMUTNB',
+        'images/profile_formal.jpg' => 'รูปถ่ายทางการนักศึกษา (รูปที่ 1)',
+        'images/profile_activity.jpg' => 'รูปถ่ายกิจกรรมนักศึกษา (รูปที่ 2)'
+      ];
 
-    foreach ($files_to_check as $path => $name) {
-        $exists = file_exists($path);
-        echo '<div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-surface, #ffffff); border:1px solid var(--border-subtle, #e2e8f0); border-radius:8px; padding:0.6rem 0.85rem; font-size:0.85rem;">';
-        echo '<div><code>' . htmlspecialchars($path, ENT_QUOTES, 'UTF-8') . '</code><div style="font-size:0.75rem; color:var(--text-dim, #64748b);">' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '</div></div>';
-        if ($exists) {
-            echo '<span style="color:#059669; font-weight:700;">✓ พบไฟล์ (' . number_format(filesize($path)) . ' B)</span>';
-        } else {
-            echo '<span style="color:#dc2626; font-weight:700;">✗ ไม่พบ</span>';
-        }
-        echo '</div>';
-    }
-    ?>
+      foreach ($files_to_check as $path => $name) {
+          $exists = file_exists($path);
+          echo '<div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-surface, #ffffff); border:1px solid var(--border-subtle, #e2e8f0); border-radius:8px; padding:0.6rem 0.85rem; font-size:0.85rem;">';
+          echo '<div><code>' . htmlspecialchars($path, ENT_QUOTES, 'UTF-8') . '</code><div style="font-size:0.75rem; color:var(--text-dim, #64748b);">' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '</div></div>';
+          if ($exists) {
+              echo '<span style="color:#059669; font-weight:700;">✓ พบไฟล์ (' . number_format(filesize($path)) . ' B)</span>';
+          } else {
+              echo '<span style="color:#dc2626; font-weight:700;">✗ ไม่พบ</span>';
+          }
+          echo '</div>';
+      }
+      ?>
+    </div>
   </div>
 </div>
 

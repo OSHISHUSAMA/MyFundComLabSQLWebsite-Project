@@ -25,6 +25,10 @@
         optTh.classList.remove('active');
       }
     }
+
+    if (typeof updateThemeBtnTooltip === 'function') {
+      updateThemeBtnTooltip();
+    }
   }
 
   window.toggleLanguage = function() {
@@ -122,16 +126,22 @@
     document.documentElement.setAttribute('data-theme', effectiveTheme);
     document.documentElement.setAttribute('data-theme-mode', mode);
 
-    // อัปเดตป้ายสถานะใน Popover
+    // อัปเดตป้ายสถานะใน Popover (รองรับทั้งภาษาไทยและอังกฤษ)
     var tag = document.getElementById('themeActiveTag');
     if (tag) {
+      var thLabel = '';
+      var enLabel = '';
       if (mode === 'system') {
-        tag.textContent = effectiveTheme === 'dark' ? 'ระบบ (มืด)' : 'ระบบ (ขาว)';
+        thLabel = effectiveTheme === 'dark' ? 'ระบบ (มืด)' : 'ระบบ (ขาว)';
+        enLabel = effectiveTheme === 'dark' ? 'Auto (Dark)' : 'Auto (Light)';
       } else if (mode === 'light') {
-        tag.textContent = 'ขาว (สว่าง)';
+        thLabel = 'ขาว (สว่าง)';
+        enLabel = 'Light';
       } else {
-        tag.textContent = 'ดำ (มืด)';
+        thLabel = 'ดำ (มืด)';
+        enLabel = 'Dark';
       }
+      tag.innerHTML = '<span class="lang-th">' + thLabel + '</span><span class="lang-en">' + enLabel + '</span>';
     }
 
     // อัปเดตปุ่มในตัวเลือก
@@ -146,12 +156,12 @@
       }
     });
 
-    // อัปเดตไอคอนของปุ่ม Theme
+    // อัปเดตไอคอนของปุ่ม Theme (โหมด Auto ใช้จอภาพพร้อมตัวอักษร A)
     var themeIcon = document.getElementById('themeIcon');
     if (themeIcon) {
       if (mode === 'system') {
-        // ไอคอนจอภาพ/ระบบ (System / Auto Device)
-        themeIcon.innerHTML = '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>';
+        // ไอคอนจอภาพพร้อมตัวอักษร A (Computer + Letter A) สำหรับ Auto System
+        themeIcon.innerHTML = '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line><path d="M10 13.5l2-6 2 6M10.6 11.5h2.8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>';
       } else if (effectiveTheme === 'light') {
         // ไอคอนพระอาทิตย์ (Sun)
         themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
@@ -161,13 +171,23 @@
       }
     }
 
-    var themeBtn = document.getElementById('themeBtn');
-    if (themeBtn) {
-      var desc = (mode === 'system') ? ('ตามอุปกรณ์ (กำลังใช้: ' + (effectiveTheme === 'dark' ? 'มืด' : 'ขาว') + ')') : (mode === 'dark' ? 'ดำ' : 'ขาว');
-      themeBtn.setAttribute('title', 'ตั้งค่าธีม: ' + desc + ' (คลิกเพื่อเปลี่ยน ขาว/ดำ/ตามอุปกรณ์)');
-    }
+    updateThemeBtnTooltip();
   }
 
+  function updateThemeBtnTooltip() {
+    var themeBtn = document.getElementById('themeBtn');
+    if (!themeBtn) return;
+    var curLang = document.documentElement.getAttribute('lang') || 'th';
+    var curMode = savedThemeMode;
+    var eff = resolveEffectiveTheme(curMode);
+    if (curLang === 'en') {
+      var enDesc = (curMode === 'system') ? ('System Auto (' + (eff === 'dark' ? 'Dark' : 'Light') + ')') : (curMode === 'dark' ? 'Dark' : 'Light');
+      themeBtn.setAttribute('title', 'Theme Settings: ' + enDesc + ' (Click to change Light / Dark / Auto)');
+    } else {
+      var thDesc = (curMode === 'system') ? ('ตามอุปกรณ์ (กำลังใช้: ' + (eff === 'dark' ? 'มืด' : 'ขาว') + ')') : (curMode === 'dark' ? 'ดำ' : 'ขาว');
+      themeBtn.setAttribute('title', 'ตั้งค่าธีม: ' + thDesc + ' (คลิกเพื่อเปลี่ยน ขาว/ดำ/ตามอุปกรณ์)');
+    }
+  }
   window.setThemeMode = function(mode) {
     applyThemeMode(mode);
   };

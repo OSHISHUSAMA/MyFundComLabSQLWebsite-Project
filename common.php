@@ -130,6 +130,11 @@ function page_start(string $title): void {
           <span class="lang-option" id="opt-en">EN</span>
         </div>
 
+        <span class="badge-pill">
+          <span class="lang-th">Lab SQL</span>
+          <span class="lang-en">Lab SQL</span>
+        </span>
+
         <!-- Reflex Glass Opacity Controller -->
         <div class="glass-control-wrapper">
           <button class="icon-btn" id="glassControlBtn" type="button" title="ปรับความโปร่งแสง Reflex Glass (Reflex Glass Control)" aria-label="Reflex Glass Controller" aria-expanded="false">
@@ -197,7 +202,7 @@ function page_start(string $title): void {
                 <span class="lang-th">ธีมการแสดงผล</span>
                 <span class="lang-en">Theme Mode</span>
               </div>
-              <span class="theme-active-tag" id="themeActiveTag">ระบบ</span>
+              <span class="theme-active-tag" id="themeActiveTag"><span class="lang-th">ระบบ</span><span class="lang-en">Auto</span></span>
             </div>
             <div class="theme-options">
               <button type="button" class="theme-option-btn" data-theme-val="light">
@@ -229,7 +234,7 @@ function page_start(string $title): void {
                 <span class="theme-check-mark">✓</span>
               </button>
               <button type="button" class="theme-option-btn" data-theme-val="system">
-                <span class="theme-opt-icon">💻</span>
+                <span class="theme-opt-icon">💻🅰️</span>
                 <span class="theme-opt-text">
                   <span class="theme-opt-title">
                     <span class="lang-th">ตามอุปกรณ์</span>
@@ -328,7 +333,7 @@ function show_table(?PDO $pdo, string $sql): void {
 function page_end(): void {
 ?>
     </main>
-    <footer>จัดทำโดย: นายปฏิภาณ อินมูล / 6902060068 (69-020600-68) &bull; ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ มจพ.</footer>
+    <footer>จัดทำโดย: นายปฏิภาณ อินมูล / 6902060068 (69-020600-68)</footer>
   </div>
 
   <!-- ปุ่มกลับขึ้นบนสุด (Floating Back to Top Button) -->

@@ -324,6 +324,26 @@
     // เรียกใช้อัปเดต UI ธีมทันที
     applyThemeMode(savedThemeMode);
 
+    // Initializing Mobile Navigation Menu (Auto-close on outside tap or link click)
+    var navMenu = document.getElementById('navMenu');
+    var navToggle = document.querySelector('.mobile-nav-toggle');
+
+    if (navMenu) {
+      document.addEventListener('click', function(e) {
+        if (navMenu.classList.contains('show')) {
+          if (!navMenu.contains(e.target) && (!navToggle || !navToggle.contains(e.target))) {
+            navMenu.classList.remove('show');
+          }
+        }
+      });
+
+      navMenu.addEventListener('click', function(e) {
+        if (e.target.closest('a')) {
+          navMenu.classList.remove('show');
+        }
+      });
+    }
+
     // Initializing Back to Top Button
     var bttBtn = document.querySelector('.back-to-top');
     if (!bttBtn) {

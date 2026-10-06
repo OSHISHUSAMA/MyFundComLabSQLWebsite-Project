@@ -39,141 +39,113 @@
   // ตั้งค่าทันทีเพื่อป้องกันการกระพริบของเนื้อหา
   document.documentElement.setAttribute('lang', savedLang);
 
-  // Reflex Glass Opacity, Blur & Aurora Glow State (Default 50% for optimal readability)
+  // Reflex Glass Opacity State (Range 25% – 100%, Default 60%)
   var savedGlassOpacity = localStorage.getItem('cs_glass_opacity');
-  if (!savedGlassOpacity || savedGlassOpacity === '0.68') {
-    savedGlassOpacity = '0.50';
-    localStorage.setItem('cs_glass_opacity', '0.50');
+  if (!savedGlassOpacity || savedGlassOpacity === '0.68' || savedGlassOpacity === '0.50') {
+    savedGlassOpacity = '0.60';
+    localStorage.setItem('cs_glass_opacity', '0.60');
   }
-  var savedGlassBlur = localStorage.getItem('cs_glass_blur') || '20px';
-  var savedAuroraGlow = localStorage.getItem('cs_aurora_glow') !== '0' ? '1' : '0';
 
   document.documentElement.style.setProperty('--glass-opacity', savedGlassOpacity);
-  document.documentElement.style.setProperty('--glass-blur', savedGlassBlur);
-  document.documentElement.style.setProperty('--ambient-aurora-opacity', savedAuroraGlow === '1' ? '0.85' : '0');
 
-  function applyGlassEffect(opacity, blur) {
-    document.documentElement.style.setProperty('--glass-opacity', opacity);
-    if (blur) {
-      document.documentElement.style.setProperty('--glass-blur', blur);
-    }
-    localStorage.setItem('cs_glass_opacity', opacity);
-    if (blur) {
-      localStorage.setItem('cs_glass_blur', blur);
-    }
+  function applyGlassEffect(opacity) {
+    var numVal = Math.round(parseFloat(opacity) * 100);
+    if (isNaN(numVal)) numVal = 60;
+    numVal = Math.max(25, Math.min(100, numVal));
+
+    var cleanOpacity = (numVal / 100).toFixed(2);
+    document.documentElement.style.setProperty('--glass-opacity', cleanOpacity);
+    localStorage.setItem('cs_glass_opacity', cleanOpacity);
 
     var badge = document.getElementById('glassValBadge');
     if (badge) {
-      badge.textContent = Math.round(parseFloat(opacity) * 100) + '%';
+      badge.textContent = numVal + '%';
     }
 
     var opText = document.getElementById('glassOpacityVal');
     if (opText) {
-      opText.textContent = Math.round(parseFloat(opacity) * 100) + '%';
+      opText.textContent = numVal + '%';
     }
 
     var slider = document.getElementById('glassSlider');
     if (slider) {
-      slider.value = Math.round(parseFloat(opacity) * 100);
+      slider.value = numVal;
+      var trackPercent = ((numVal - 25) / (100 - 25)) * 100;
+      slider.style.setProperty('--slider-fill', trackPercent.toFixed(1) + '%');
     }
-
-    var blurSlider = document.getElementById('glassBlurSlider');
-    var blurText = document.getElementById('glassBlurVal');
-    if (blur) {
-      var numBlur = parseInt(blur, 10);
-      if (blurSlider) blurSlider.value = numBlur;
-      if (blurText) blurText.textContent = numBlur + 'px';
-    }
-
-    var presetBtns = document.querySelectorAll('.glass-preset-btn');
-    presetBtns.forEach(function(btn) {
-      var btnOp = btn.getAttribute('data-opacity');
-      if (Math.abs(parseFloat(btnOp) - parseFloat(opacity)) < 0.05) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    });
   }
 
-  window.setGlassOpacity = function(val, blur) {
-    applyGlassEffect(val, blur);
+  window.setGlassOpacity = function(val) {
+    applyGlassEffect(val);
   };
 
-  document.addEventListener('DOMContentLoaded', function() {
+  function initApp() {
     applyLanguage(savedLang);
-    applyGlassEffect(savedGlassOpacity, savedGlassBlur);
+    applyGlassEffect(savedGlassOpacity);
 
-    // Initializing Glass Opacity Controller
+    // Initializing Reflex Glass Opacity Controller (Bug-free & Touch/Drag Safe)
     var glassBtn = document.getElementById('glassControlBtn');
     var glassPopover = document.getElementById('glassPopover');
     var glassSlider = document.getElementById('glassSlider');
-    var blurSlider = document.getElementById('glassBlurSlider');
-    var blurText = document.getElementById('glassBlurVal');
-    var presetBtns = document.querySelectorAll('.glass-preset-btn');
-    var auroraBtn = document.getElementById('toggleAuroraBtn');
-    var auroraText = document.getElementById('auroraStatusText');
+    var resetBtn = document.getElementById('glassResetBtn');
 
     if (glassBtn && glassPopover) {
+      var isDraggingSlider = false;
+
       glassBtn.addEventListener('click', function(e) {
         e.stopPropagation();
         var isOpen = glassPopover.classList.toggle('show');
         glassBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        glassPopover.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
       });
 
-      document.addEventListener('click', function(e) {
-        if (!glassPopover.contains(e.target) && e.target !== glassBtn && !glassBtn.contains(e.target)) {
-          glassPopover.classList.remove('show');
-          glassBtn.setAttribute('aria-expanded', 'false');
-        }
+      // Prevent clicks inside popover from bubbling up to document
+      glassPopover.addEventListener('click', function(e) {
+        e.stopPropagation();
       });
 
       if (glassSlider) {
+        glassSlider.addEventListener('pointerdown', function() {
+          isDraggingSlider = true;
+        });
+
+        window.addEventListener('pointerup', function() {
+          setTimeout(function() {
+            isDraggingSlider = false;
+          }, 80);
+        });
+
         glassSlider.addEventListener('input', function(e) {
-          var val = (e.target.value / 100).toFixed(2);
-          applyGlassEffect(val);
+          var val = parseInt(e.target.value, 10);
+          applyGlassEffect((val / 100).toFixed(2));
         });
       }
 
-      if (blurSlider) {
-        blurSlider.addEventListener('input', function(e) {
-          var bVal = e.target.value + 'px';
-          document.documentElement.style.setProperty('--glass-blur', bVal);
-          localStorage.setItem('cs_glass_blur', bVal);
-          if (blurText) blurText.textContent = bVal;
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          applyGlassEffect('0.60');
         });
       }
 
-      presetBtns.forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var op = btn.getAttribute('data-opacity');
-          var blur = btn.getAttribute('data-blur');
-          applyGlassEffect(op, blur);
-        });
+      // Close popover when clicking outside (safe against dragging)
+      document.addEventListener('click', function(e) {
+        if (isDraggingSlider) return;
+        if (glassPopover.classList.contains('show') && !glassPopover.contains(e.target) && !glassBtn.contains(e.target)) {
+          glassPopover.classList.remove('show');
+          glassBtn.setAttribute('aria-expanded', 'false');
+          glassPopover.setAttribute('aria-hidden', 'true');
+        }
       });
 
-      function updateAuroraUI(enabled) {
-        document.documentElement.style.setProperty('--ambient-aurora-opacity', enabled ? '0.85' : '0');
-        localStorage.setItem('cs_aurora_glow', enabled ? '1' : '0');
-        if (auroraText) {
-          auroraText.textContent = enabled ? 'เปิด (ON)' : 'ปิด (OFF)';
+      // Close on Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && glassPopover.classList.contains('show')) {
+          glassPopover.classList.remove('show');
+          glassBtn.setAttribute('aria-expanded', 'false');
+          glassPopover.setAttribute('aria-hidden', 'true');
         }
-        if (auroraBtn) {
-          if (enabled) {
-            auroraBtn.classList.add('active');
-          } else {
-            auroraBtn.classList.remove('active');
-          }
-        }
-      }
-
-      if (auroraBtn) {
-        auroraBtn.addEventListener('click', function() {
-          var isNowOn = (localStorage.getItem('cs_aurora_glow') !== '1');
-          updateAuroraUI(isNowOn);
-        });
-        updateAuroraUI(savedAuroraGlow === '1');
-      }
+      });
     }
 
     // Universal Theme Toggle Support for all pages (including PHP labs)
@@ -263,5 +235,11 @@
     }
     // Safety fallback so screen never hangs
     setTimeout(dismissSkeleton, 1200);
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
 })();

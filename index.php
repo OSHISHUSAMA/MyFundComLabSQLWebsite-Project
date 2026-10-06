@@ -15,8 +15,8 @@ page_start('แบบฝึกปฏิบัติ SQL จำนวน 5 ข้
   <p>แก้ไขข้อมูลเชื่อมต่อฐานข้อมูลใน <code>db.php</code> จากนั้นเปิด Lab แต่ละข้อและแก้เฉพาะข้อความ SQL ในตัวแปร <code>$sql</code> แล้วบันทึกไฟล์และรีเฟรชหน้าเว็บ</p>
 </section>
 
-<!-- Connection Status Info Box (macOS Window + Liquid Glass) -->
-<div class="macos-window liquid-glass" style="margin-bottom: 1.5rem;">
+<!-- Connection Status Info Box (macOS Window + Reflex Glass) -->
+<div class="macos-window reflex-glass liquid-glass" style="margin-bottom: 1.5rem;">
   <div class="macos-titlebar" style="padding: 0.5rem 0.9rem;">
     <div class="macos-traffic-lights" aria-label="macOS Window Controls">
       <span class="macos-dot macos-dot-close" title="Close"></span>

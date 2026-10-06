@@ -39,14 +39,18 @@
   // ตั้งค่าทันทีเพื่อป้องกันการกระพริบของเนื้อหา
   document.documentElement.setAttribute('lang', savedLang);
 
-  // Liquid Glass Opacity, Blur & Aurora Glow State
-  var savedGlassOpacity = localStorage.getItem('cs_glass_opacity') || '0.68';
+  // Reflex Glass Opacity, Blur & Aurora Glow State (Default 50% for optimal readability)
+  var savedGlassOpacity = localStorage.getItem('cs_glass_opacity');
+  if (!savedGlassOpacity || savedGlassOpacity === '0.68') {
+    savedGlassOpacity = '0.50';
+    localStorage.setItem('cs_glass_opacity', '0.50');
+  }
   var savedGlassBlur = localStorage.getItem('cs_glass_blur') || '20px';
   var savedAuroraGlow = localStorage.getItem('cs_aurora_glow') !== '0' ? '1' : '0';
 
   document.documentElement.style.setProperty('--glass-opacity', savedGlassOpacity);
   document.documentElement.style.setProperty('--glass-blur', savedGlassBlur);
-  document.documentElement.style.setProperty('--ambient-aurora-opacity', savedAuroraGlow === '1' ? '0.9' : '0');
+  document.documentElement.style.setProperty('--ambient-aurora-opacity', savedAuroraGlow === '1' ? '0.85' : '0');
 
   function applyGlassEffect(opacity, blur) {
     document.documentElement.style.setProperty('--glass-opacity', opacity);
@@ -149,10 +153,17 @@
       });
 
       function updateAuroraUI(enabled) {
-        document.documentElement.style.setProperty('--ambient-aurora-opacity', enabled ? '0.9' : '0');
+        document.documentElement.style.setProperty('--ambient-aurora-opacity', enabled ? '0.85' : '0');
         localStorage.setItem('cs_aurora_glow', enabled ? '1' : '0');
         if (auroraText) {
           auroraText.textContent = enabled ? 'เปิด (ON)' : 'ปิด (OFF)';
+        }
+        if (auroraBtn) {
+          if (enabled) {
+            auroraBtn.classList.add('active');
+          } else {
+            auroraBtn.classList.remove('active');
+          }
         }
       }
 

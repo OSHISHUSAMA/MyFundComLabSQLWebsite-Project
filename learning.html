@@ -280,72 +280,114 @@
           <span class="lang-en">11 Course Chapters</span>
         </span>
 
-        <!-- Liquid Glass Opacity Controller -->
+        <!-- Reflex Glass Opacity Controller -->
         <div class="glass-control-wrapper">
-          <button class="icon-btn" id="glassControlBtn" title="ปรับความโปร่งแสง / Glass Opacity &amp; Liquid Effect" aria-label="Liquid Glass Controller" aria-expanded="false">
+          <button class="icon-btn" id="glassControlBtn" title="ปรับความโปร่งแสง Reflex Glass / Reflex Glass Control" aria-label="Reflex Glass Controller" aria-expanded="false">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
             </svg>
           </button>
           <div class="glass-popover" id="glassPopover" aria-hidden="true">
             <div class="glass-popover-header">
-              <div class="glass-popover-title">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
-                <span class="lang-th">ปรับแต่ง Liquid Glass</span>
-                <span class="lang-en">Liquid Glass Control</span>
+              <div class="glass-popover-brand">
+                <div class="glass-popover-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                </div>
+                <div>
+                  <div class="glass-popover-title">Reflex Glass</div>
+                  <div class="glass-popover-subtitle">
+                    <span class="lang-th">ปรับแต่งความโปร่งแสง</span>
+                    <span class="lang-en">Fluid Refraction Control</span>
+                  </div>
+                </div>
               </div>
-              <span class="glass-val-badge" id="glassValBadge">68%</span>
+              <span class="glass-val-badge" id="glassValBadge">50%</span>
             </div>
             <div class="glass-popover-body">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-                <label for="glassSlider" class="glass-slider-label" style="margin-bottom: 0;">
-                  <span class="lang-th">ความโปร่งแสง (Opacity)</span>
-                  <span class="lang-en">Glass Opacity</span>
-                </label>
-                <span id="glassOpacityVal" style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--accent-primary);">68%</span>
-              </div>
-              <input type="range" id="glassSlider" min="25" max="95" value="68" step="1" class="glass-range-slider">
-              <div class="glass-slider-hints">
-                <span>25% Liquid</span>
-                <span>95% Solid</span>
-              </div>
-
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.6rem; margin-bottom: 0.35rem;">
-                <label for="glassBlurSlider" class="glass-slider-label" style="margin-bottom: 0;">
-                  <span class="lang-th">ความเบลอ (Blur)</span>
-                  <span class="lang-en">Glass Blur</span>
-                </label>
-                <span id="glassBlurVal" style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--accent-primary);">20px</span>
-              </div>
-              <input type="range" id="glassBlurSlider" min="8" max="32" value="20" step="1" class="glass-range-slider">
-              <div class="glass-slider-hints">
-                <span>8px Sharp</span>
-                <span>32px Heavy</span>
+              <div class="glass-control-group">
+                <div class="glass-control-row">
+                  <label for="glassSlider" class="glass-slider-label">
+                    <span class="glass-slider-icon">🪞</span>
+                    <span class="lang-th">ความโปร่งแสง (Opacity)</span>
+                    <span class="lang-en">Glass Opacity</span>
+                  </label>
+                  <span id="glassOpacityVal" class="glass-indicator-val">50%</span>
+                </div>
+                <input type="range" id="glassSlider" min="25" max="95" value="50" step="1" class="glass-range-slider">
+                <div class="glass-slider-hints">
+                  <span>25% Reflex</span>
+                  <span class="glass-hint-default">50% Default</span>
+                  <span>95% Solid</span>
+                </div>
               </div>
 
-              <div class="glass-presets-label" style="margin-top: 0.75rem;">
-                <span class="lang-th">โหมดสำเร็จรูป (Presets)</span>
-                <span class="lang-en">Presets</span>
-              </div>
-              <div class="glass-presets">
-                <button type="button" class="glass-preset-btn" data-opacity="0.35" data-blur="24px">
-                  💧 <span>Liquid 35%</span>
-                </button>
-                <button type="button" class="glass-preset-btn active" data-opacity="0.68" data-blur="20px">
-                  🧊 <span>Frosted 68%</span>
-                </button>
-                <button type="button" class="glass-preset-btn" data-opacity="0.95" data-blur="12px">
-                  🛡️ <span>Solid 95%</span>
-                </button>
+              <div class="glass-control-group">
+                <div class="glass-control-row">
+                  <label for="glassBlurSlider" class="glass-slider-label">
+                    <span class="glass-slider-icon">💨</span>
+                    <span class="lang-th">ความเบลอ (Blur)</span>
+                    <span class="lang-en">Backdrop Blur</span>
+                  </label>
+                  <span id="glassBlurVal" class="glass-indicator-val">20px</span>
+                </div>
+                <input type="range" id="glassBlurSlider" min="8" max="32" value="20" step="1" class="glass-range-slider">
+                <div class="glass-slider-hints">
+                  <span>8px Sharp</span>
+                  <span>20px Balanced</span>
+                  <span>32px Heavy</span>
+                </div>
               </div>
 
-              <div style="margin-top: 0.85rem; padding-top: 0.65rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500;">
-                  <span class="lang-th">แสงเรือง Aurora</span>
-                  <span class="lang-en">Aurora Glow</span>
-                </span>
-                <button type="button" id="toggleAuroraBtn" class="btn btn-secondary btn-sm" style="padding: 3px 9px; font-size: 0.72rem; border-radius: 6px;">
-                  🌈 <span id="auroraStatusText">เปิด (ON)</span>
+              <div class="glass-presets-section">
+                <div class="glass-presets-label">
+                  <span class="lang-th">โหมดสำเร็จรูป (Presets)</span>
+                  <span class="lang-en">Quick Presets</span>
+                </div>
+                <div class="glass-presets">
+                  <button type="button" class="glass-preset-btn" data-opacity="0.35" data-blur="24px">
+                    <span class="preset-icon">💧</span>
+                    <span class="preset-title">35%</span>
+                    <span class="preset-tag">
+                      <span class="lang-th">ใสพิเศษ</span>
+                      <span class="lang-en">Crystal</span>
+                    </span>
+                  </button>
+                  <button type="button" class="glass-preset-btn active" data-opacity="0.50" data-blur="20px">
+                    <span class="preset-icon">🪞</span>
+                    <span class="preset-title">50%</span>
+                    <span class="preset-tag">
+                      <span class="lang-th">อ่านง่าย</span>
+                      <span class="lang-en">Default</span>
+                    </span>
+                  </button>
+                  <button type="button" class="glass-preset-btn" data-opacity="0.90" data-blur="12px">
+                    <span class="preset-icon">🛡️</span>
+                    <span class="preset-title">90%</span>
+                    <span class="preset-tag">
+                      <span class="lang-th">ทึบชัดเจน</span>
+                      <span class="lang-en">Solid</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="glass-aurora-row">
+                <div class="glass-aurora-info">
+                  <span class="glass-aurora-icon">🌈</span>
+                  <div>
+                    <div class="glass-aurora-title">
+                      <span class="lang-th">แสงเรือง Aurora</span>
+                      <span class="lang-en">Aurora Glow</span>
+                    </div>
+                    <div class="glass-aurora-desc">
+                      <span class="lang-th">เอฟเฟกต์สะท้อน</span>
+                      <span class="lang-en">Ambient background</span>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" id="toggleAuroraBtn" class="aurora-toggle-btn active" aria-label="Toggle Aurora Glow">
+                  <span class="aurora-dot"></span>
+                  <span id="auroraStatusText">เปิด (ON)</span>
                 </button>
               </div>
             </div>

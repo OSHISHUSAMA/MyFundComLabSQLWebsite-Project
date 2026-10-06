@@ -15,8 +15,8 @@ page_start('ตรวจสอบความพร้อมระบบ (System
   <p>หน้านี้จัดทำขึ้นเพื่อตรวจสอบสภาพแวดล้อม PHP 8.0, การเชื่อมต่อฐานข้อมูล MariaDB ตรวจเช็คความครบถ้วนของตารางทั้ง 5 และความสมบูรณ์ของไฟล์เว็บไซต์ก่อนส่งมอบงานตาม TOR</p>
 </section>
 
-<!-- 1. PHP & Server Environment (macOS Window + Liquid Glass) -->
-<div class="macos-window liquid-glass" style="margin-bottom: 1.5rem;">
+<!-- 1. PHP & Server Environment (macOS Window + Reflex Glass) -->
+<div class="macos-window reflex-glass liquid-glass" style="margin-bottom: 1.5rem;">
   <div class="macos-titlebar" style="padding: 0.5rem 0.9rem;">
     <div class="macos-traffic-lights" aria-label="macOS Window Controls">
       <span class="macos-dot macos-dot-close" title="Close"></span>
@@ -79,8 +79,8 @@ page_start('ตรวจสอบความพร้อมระบบ (System
   </div>
 </div>
 
-<!-- 2. MariaDB Database & Table Rows Check (macOS Window + Liquid Glass) -->
-<div class="macos-window liquid-glass" style="margin-bottom: 1.5rem;">
+<!-- 2. MariaDB Database & Table Rows Check (macOS Window + Reflex Glass) -->
+<div class="macos-window reflex-glass liquid-glass" style="margin-bottom: 1.5rem;">
   <div class="macos-titlebar" style="padding: 0.5rem 0.9rem;">
     <div class="macos-traffic-lights" aria-label="macOS Window Controls">
       <span class="macos-dot macos-dot-close" title="Close"></span>
@@ -179,8 +179,8 @@ page_start('ตรวจสอบความพร้อมระบบ (System
   </div>
 </div>
 
-<!-- 3. Files & Assets Integrity Check (macOS Window + Liquid Glass) -->
-<div class="macos-window liquid-glass" style="margin-bottom: 1.5rem;">
+<!-- 3. Files & Assets Integrity Check (macOS Window + Reflex Glass) -->
+<div class="macos-window reflex-glass liquid-glass" style="margin-bottom: 1.5rem;">
   <div class="macos-titlebar" style="padding: 0.5rem 0.9rem;">
     <div class="macos-traffic-lights" aria-label="macOS Window Controls">
       <span class="macos-dot macos-dot-close" title="Close"></span>

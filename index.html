@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หน้าแรก | พอร์ทัลส่วนตัวและ Lab SQL (KMUTNB CS)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Hero Banner (Linear / Vercel Style) */
+    .hero-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.75rem 2.5rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      max-width: 720px;
+      line-height: 1.6;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      line-height: 1.7;
+      max-width: 760px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    /* Bento Grid Layout */
+    .bento-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+
+    [data-theme="light"] .bento-card:hover {
+      border-color: rgba(0, 0, 0, 0.2);
+    }
+
+    .bento-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .bento-tag {
+      font-size: 0.725rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+    }
+
+    .bento-card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    .bento-card-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+
+    .bento-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1rem;
+      margin-top: auto;
+    }
+
+    /* Terminal Preview Box inside Anchor Card */
+    .terminal-preview {
+      background: #080c14;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #93c5fd;
+      margin: 0.75rem 0 1.25rem 0;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-dim);
+      font-size: 0.7rem;
+    }
+
+    .terminal-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-subtle);
+    }
+
+    /* Micro Avatar Strip in Profile Card */
+    .profile-snapshot {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .profile-avatar-mini {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      border: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 900px) {
+      .hero-section {
+        padding: 1.75rem 1.25rem;
+      }
+      .hero-title {
+        font-size: 1.85rem;
+      }
+    }
+  </style>
+  <script>
+    (function() {
+      var t = localStorage.getItem('cs_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Skeleton Loading Screen -->
+  <div id="skeleton-screen" class="skeleton-screen" aria-hidden="true">
+    <div class="sk-container">
+      <div class="sk-navbar">
+        <div class="sk-brand">
+          <div class="sk-bone sk-circle"></div>
+          <div class="sk-col">
+            <div class="sk-bone sk-bar" style="width: 180px; height: 16px;"></div>
+            <div class="sk-bone sk-bar" style="width: 130px; height: 12px; margin-top: 6px;"></div>
+          </div>
+        </div>
+        <div class="sk-nav-links">
+          <div class="sk-bone sk-pill"></div>
+          <div class="sk-bone sk-pill"></div>
+          <div class="sk-bone sk-pill"></div>
+          <div class="sk-bone sk-pill"></div>
+          <div class="sk-bone sk-pill"></div>
+        </div>
+      </div>
+
+      <div class="sk-hero">
+        <div class="sk-bone sk-bar" style="width: 200px; height: 18px; border-radius: 999px; margin-bottom: 1rem;"></div>
+        <div class="sk-bone sk-bar" style="width: 55%; height: 34px; margin-bottom: 0.75rem;"></div>
+        <div class="sk-bone sk-bar" style="width: 75%; height: 18px; margin-bottom: 0.5rem;"></div>
+        <div class="sk-bone sk-bar" style="width: 65%; height: 18px; margin-bottom: 1.5rem;"></div>
+        <div style="display: flex; gap: 0.75rem;">
+          <div class="sk-bone sk-btn"></div>
+          <div class="sk-bone sk-btn"></div>
+        </div>
+      </div>
+
+      <div class="sk-grid">
+        <div class="sk-card">
+          <div class="sk-bone sk-bar" style="width: 35%; height: 16px; margin-bottom: 12px;"></div>
+          <div class="sk-bone sk-bar" style="width: 70%; height: 22px; margin-bottom: 14px;"></div>
+          <div class="sk-bone sk-bar" style="width: 100%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 90%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 60%; height: 14px;"></div>
+        </div>
+        <div class="sk-card">
+          <div class="sk-bone sk-bar" style="width: 35%; height: 16px; margin-bottom: 12px;"></div>
+          <div class="sk-bone sk-bar" style="width: 70%; height: 22px; margin-bottom: 14px;"></div>
+          <div class="sk-bone sk-bar" style="width: 100%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 90%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 60%; height: 14px;"></div>
+        </div>
+        <div class="sk-card">
+          <div class="sk-bone sk-bar" style="width: 35%; height: 16px; margin-bottom: 12px;"></div>
+          <div class="sk-bone sk-bar" style="width: 70%; height: 22px; margin-bottom: 14px;"></div>
+          <div class="sk-bone sk-bar" style="width: 100%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 90%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 60%; height: 14px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <noscript><style>#skeleton-screen { display: none !important; }</style></noscript>
+
+  <!-- Navigation Bar (Glassmorphic) -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="brand-wrap">
+        <div class="brand-logo" title="คลิกเพื่อรีเฟรชหน้าเว็บ / Click to reload page" onclick="event.preventDefault(); event.stopPropagation(); window.location.reload();" role="button" tabindex="0" aria-label="Refresh page">
+          <img src="images/logo_cs.png" alt="KMUTNB CS Logo">
+        </div>
+        <div class="brand-info">
+          <h1>KMUTNB Student Portfolio</h1>
+          <span class="lang-th">ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ</span>
+          <span class="lang-en">Dept. of Computer &amp; Information Science</span>
+        </div>
+      </a>
+
+      <button class="mobile-nav-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li class="nav-item">
+            <a href="index.html" class="active">
+              <span class="lang-th">หน้าแรก</span>
+              <span class="lang-en">Home</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="profile.html">
+              <span class="lang-th">ประวัติส่วนตัว</span>
+              <span class="lang-en">Profile</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="learning.html">
+              <span class="lang-th">บทเรียน</span>
+              <span class="lang-en">Learning</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="tools.html">
+              <span class="lang-th">เครื่องมือพัฒนา</span>
+              <span class="lang-en">Tools</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="index.php">
+              <span class="lang-th">Lab SQL</span>
+              <span class="lang-en">Lab SQL</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Language Switcher: Defaults to TH, user switches manually -->
+        <div class="lang-btn-group" onclick="toggleLanguage()" title="เปลี่ยนภาษา / Switch Language (TH / EN)">
+          <span class="lang-option active" id="opt-th">TH</span>
+          <span class="lang-option" id="opt-en">EN</span>
+        </div>
+
+        <span class="badge-pill">
+          <span class="lang-th">มจพ. KMUTNB</span>
+          <span class="lang-en">KMUTNB</span>
+        </span>
+
+        <!-- Theme Toggle -->
+        <button class="icon-btn" id="themeBtn" title="สลับธีม สว่าง/มืด (Toggle Theme)" aria-label="Toggle Theme">
+          <svg id="themeIcon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="main-container">
+
+    <!-- Hero Section (Linear / Vercel Aesthetic) -->
+    <section class="hero-section" id="about">
+      <div class="hero-top-row">
+        <!-- Live Status Pill -->
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span class="lang-th">project.cs.kmutnb.ac.th &bull; MariaDB ออนไลน์</span>
+          <span class="lang-en">project.cs.kmutnb.ac.th &bull; MariaDB Online</span>
+        </div>
+        <span style="font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono);">
+          PHP 8.0 &bull; CentOS Stream 9
+        </span>
+      </div>
+      
+      <h2 class="hero-title lang-th">สวัสดีครับ, ผมปฏิภาณ อินมูล</h2>
+      <h2 class="hero-title lang-en">Hello, I'm Patipan Inmool</h2>
+
+      <div class="hero-subtitle lang-th">
+        นักศึกษาภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ คณะวิทยาศาสตร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ
+      </div>
+      <div class="hero-subtitle lang-en">
+        Undergraduate student in Computer and Information Science at King Mongkut's University of Technology North Bangkok.
+      </div>
+
+      <p class="hero-desc lang-th">
+        เว็บไซต์พอร์ทัลรวบรวมประวัติส่วนตัว สรุปบทเรียนคอมพิวเตอร์สำคัญ 4 หมวดวิชา 
+        เอกสารเครื่องมือพัฒนาที่ใช้งานจริง และระบบทดสอบคำสั่งฐานข้อมูล MariaDB แบบ Dynamic ด้วย PHP
+      </p>
+      <p class="hero-desc lang-en">
+        Personal developer portfolio and lab workbench featuring personal profile, 4-subject course notes, 
+        practical development toolchain documentation, and a live MariaDB relational database system.
+      </p>
+
+      <div class="hero-actions">
+        <a href="profile.html" class="btn btn-primary">
+          <span class="lang-th">ดูประวัติส่วนตัว</span>
+          <span class="lang-en">View Profile</span>
+          <span class="card-link-arrow">→</span>
+        </a>
+        <a href="index.php" class="btn btn-secondary">
+          <span class="lang-th">ระบบแสดงผล Lab SQL</span>
+          <span class="lang-en">Open SQL Lab</span>
+          <span class="card-link-arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Bento Grid Showcase (Inspired by Vercel & Linear) -->
+    <section>
+      <div class="bento-grid">
+
+        <!-- Card 1 (Anchor - 7 Columns): MariaDB Lab SQL System -->
+        <article class="bento-card bento-col-7" id="sql">
+          <div>
+            <div class="bento-card-header">
+              <span class="bento-tag" style="color: var(--accent-kmutnb);">Module 04 &bull; Database Workbench</span>
+              <span class="badge-pill">MariaDB &bull; PHP</span>
+            </div>
+            <h3 class="bento-card-title lang-th">ระบบแสดงผลแบบฝึกหัด Lab SQL</h3>
+            <h3 class="bento-card-title lang-en">MariaDB SQL Lab Workbench</h3>
+            
+            <p class="bento-card-desc lang-th">
+              หน้าเว็บเชื่อมต่อฐานข้อมูล MariaDB บนเซิร์ฟเวอร์จริงเพื่อประมวลผลคำสั่ง SQL ทั้ง 5 แบบฝึกหัด 
+              (SELECT นักศึกษา, WHERE กรองภาควิชา, INNER JOIN 2 ตาราง, และ JOIN 3 ตารางสำหรับใบทรานสคริปต์)
+            </p>
+            <p class="bento-card-desc lang-en">
+              Live PHP backend connected to the MariaDB server executing all 5 SQL exercises: 
+              simple projection, conditional filtering, 2-table joins, and 3-table transcript joins.
+            </p>
+
+            <!-- Mini Terminal Code Mockup -->
+            <div class="terminal-preview">
+              <div class="terminal-header">
+                <span class="terminal-dot"></span>
+                <span class="terminal-dot"></span>
+                <span class="terminal-dot"></span>
+                <span>mariadb-client &bull; project.cs.kmutnb.ac.th</span>
+              </div>
+              <div style="color: #64748b;">-- Query Preview (Lab 3: JOIN Student &amp; Faculty)</div>
+              <div><span style="color: #f43f5e;">SELECT</span> s.StdID, s.Fname, f.FacName</div>
+              <div><span style="color: #f43f5e;">FROM</span> Student s <span style="color: #38bdf8;">INNER JOIN</span> Faculty f <span style="color: #38bdf8;">ON</span> s.FacID = f.FacID;</div>
+            </div>
+          </div>
+
+          <div class="bento-card-footer">
+            <span style="font-size: 0.775rem; color: var(--text-dim); font-family: var(--font-mono);">
+              ExLab.php &bull; Lab1–Lab5.php
+            </span>
+            <a href="index.php" class="btn btn-secondary btn-sm">
+              <span class="lang-th">เปิดระบบ Lab SQL</span>
+              <span class="lang-en">Open SQL Lab</span>
+              <span class="card-link-arrow">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2 (5 Columns): Personal Profile -->
+        <article class="bento-card bento-col-5" id="profile">
+          <div>
+            <div class="bento-card-header">
+              <span class="bento-tag" style="color: var(--accent-primary);">Module 01 &bull; Identity</span>
+              <span class="badge-pill">Profile</span>
+            </div>
+            <h3 class="bento-card-title lang-th">ประวัติส่วนตัวนักศึกษา</h3>
+            <h3 class="bento-card-title lang-en">Personal Profile</h3>
+
+            <!-- Mini Avatar Snapshot -->
+            <div class="profile-snapshot">
+              <img src="images/profile_formal.jpg" alt="Patipan Inmool" class="profile-avatar-mini">
+              <div>
+                <div style="font-weight: 700; font-size: 0.95rem;">นายปฏิภาณ อินมูล</div>
+                <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-primary);">6902060068</div>
+                <div style="font-size: 0.75rem; color: var(--text-dim);">วิทยาการคอมพิวเตอร์ มจพ.</div>
+              </div>
+            </div>
+
+            <p class="bento-card-desc lang-th">
+              แนะนำตัวเอง ความสนใจในสาย Full-Stack และ Database Architecture รูปถ่ายนักศึกษา 2 รูปแบบ และเป้าหมายทางวิชาชีพ
+            </p>
+            <p class="bento-card-desc lang-en">
+              Self-introduction, web engineering &amp; database interests, formal and activity photos, and technical skills inventory.
+            </p>
+          </div>
+
+          <div class="bento-card-footer">
+            <span style="font-size: 0.775rem; color: var(--text-dim); font-family: var(--font-mono);">profile.html</span>
+            <a href="profile.html" class="btn btn-secondary btn-sm">
+              <span class="lang-th">ดูประวัติส่วนตัว</span>
+              <span class="lang-en">View Profile</span>
+              <span class="card-link-arrow">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 3 (6 Columns): Course Learning Portfolio -->
+        <article class="bento-card bento-col-6" id="work">
+          <div>
+            <div class="bento-card-header">
+              <span class="bento-tag" style="color: var(--accent-emerald);">Module 02 &bull; Academics</span>
+              <span class="badge-pill">Study Notes</span>
+            </div>
+            <h3 class="bento-card-title lang-th">สรุปบทเรียนคอมพิวเตอร์ (11 บทเรียน)</h3>
+            <h3 class="bento-card-title lang-en">Course Study Notes (11 Chapters)</h3>
+
+            <div class="tags-list" style="margin-bottom: 1rem;">
+              <span class="tag-item">Computer Systems</span>
+              <span class="tag-item">Networks &amp; Web</span>
+              <span class="tag-item">OS &amp; MariaDB</span>
+              <span class="tag-item">Cybersecurity</span>
+              <span class="tag-item">AI &amp; GenAI</span>
+              <span class="tag-item">Computational Thinking</span>
+            </div>
+
+            <p class="bento-card-desc lang-th">
+              สรุปเนื้อหาเข้มข้นครบทั้ง 11 บทเรียนวิชาวิทยาการคอมพิวเตอร์เบื้องต้น ตั้งแต่ระบบจำนวน, สถาปัตยกรรมฮาร์ดแวร์, ระบบเครือข่าย, เว็บและคลาวด์, OS, ฐานข้อมูล, ความปลอดภัยไซเบอร์, SDLC &amp; Agile, AI &amp; Generative AI, จนถึงการคิดเชิงคำนวณ
+            </p>
+            <p class="bento-card-desc lang-en">
+              Structured summaries covering all 11 foundational computer science chapters: Number Systems, Computer Architecture, Networks, Web Tech, OS, RDBMS, Cybersecurity, SDLC &amp; Agile, AI &amp; Generative AI, and Computational Thinking.
+            </p>
+          </div>
+
+          <div class="bento-card-footer">
+            <span style="font-size: 0.775rem; color: var(--text-dim); font-family: var(--font-mono);">learning.html</span>
+            <a href="learning.html" class="btn btn-secondary btn-sm">
+              <span class="lang-th">อ่านสรุปบทเรียน</span>
+              <span class="lang-en">Read Notes</span>
+              <span class="card-link-arrow">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 4 (6 Columns): Developer Toolchain -->
+        <article class="bento-card bento-col-6" id="tools">
+          <div>
+            <div class="bento-card-header">
+              <span class="bento-tag" style="color: var(--accent-amber);">Module 03 &bull; Workflows</span>
+              <span class="badge-pill">Toolchain</span>
+            </div>
+            <h3 class="bento-card-title lang-th">เครื่องมือพัฒนาเว็บไซต์</h3>
+            <h3 class="bento-card-title lang-en">Developer Toolchain</h3>
+
+            <div class="tags-list" style="margin-bottom: 1rem;">
+              <span class="tag-item" style="display: inline-flex; align-items: center; gap: 5px;"><img src="images/logo_vscode.svg" width="13" height="13" alt=""> VS Code</span>
+              <span class="tag-item" style="display: inline-flex; align-items: center; gap: 5px;"><img src="images/logo_antigravity.png" width="13" height="13" alt=""> Antigravity CLI</span>
+              <span class="tag-item" style="display: inline-flex; align-items: center; gap: 5px;"><img src="images/logo_gemini.svg" width="13" height="13" alt=""> Gemini 3.8 Flash</span>
+              <span class="tag-item" style="display: inline-flex; align-items: center; gap: 5px;"><img src="images/logo_winscp.png" width="13" height="13" alt=""> WinSCP</span>
+              <span class="tag-item" style="display: inline-flex; align-items: center; gap: 5px;"><img src="images/logo_putty.svg" width="13" height="13" alt=""> PuTTY</span>
+              <span class="tag-item" style="display: inline-flex; align-items: center; gap: 5px;"><img src="images/logo_mariadb.svg" width="13" height="13" alt=""> MariaDB</span>
+              <span class="tag-item" style="display: inline-flex; align-items: center; gap: 5px;"><img src="images/logo_php.svg" width="16" height="11" alt=""> PHP 8.0</span>
+            </div>
+
+            <p class="bento-card-desc lang-th">
+              บันทึกการใช้งานเครื่องมือพัฒนาจริงในการส่งมอบงาน ทั้งการเขียนโค้ด การอัปโหลดไฟล์ผ่าน SFTP บนพอร์ต 22 เข้าสู่ <code>public_html</code> และการจัดการสิทธิ์ด้วยคำสั่ง Linux บน SSH
+            </p>
+            <p class="bento-card-desc lang-en">
+              Practical guides on developer tools utilized in staging and deployment: code editing, SFTP file synchronization over port 22 to <code>public_html</code>, and SSH shell management.
+            </p>
+          </div>
+
+          <div class="bento-card-footer">
+            <span style="font-size: 0.775rem; color: var(--text-dim); font-family: var(--font-mono);">tools.html</span>
+            <a href="tools.html" class="btn btn-secondary btn-sm">
+              <span class="lang-th">ดูเครื่องมือพัฒนา</span>
+              <span class="lang-en">View Tools</span>
+              <span class="card-link-arrow">→</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="app-footer" id="contact">
+    <div class="app-footer-container">
+      <div>
+        <span class="lang-th"><strong>นายปฏิภาณ อินมูล</strong> &bull; ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ มจพ.</span>
+        <span class="lang-en"><strong>Patipan Inmool</strong> &bull; Dept. of Computer &amp; Information Science, KMUTNB</span>
+      </div>
+      <div>
+        Server: <code>project.cs.kmutnb.ac.th</code> | <span class="lang-th">ไดเรกทอรี:</span><span class="lang-en">Directory:</span> <code>public_html</code>
+      </div>
+    </div>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script>
+    // Theme toggle
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    let currentTheme = localStorage.getItem('cs_theme') || 'dark';
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('cs_theme', theme);
+      if (theme === 'light') {
+        themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>';
+      } else {
+        themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>';
+      }
+    }
+    setTheme(currentTheme);
+
+    themeBtn.addEventListener('click', () => {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      setTheme(currentTheme);
+    });
+
+    function toggleMenu() {
+      const menu = document.getElementById('navMenu');
+      menu.classList.toggle('show');
+    }
+  </script>
+</body>
+</html>

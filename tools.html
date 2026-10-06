@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เครื่องมือพัฒนาเว็บไซต์ (Developer Tools) | KMUTNB CS</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .tools-list-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .tool-detail-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 1.75rem;
+      align-items: flex-start;
+      transition: var(--transition);
+    }
+
+    .tool-detail-card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+
+    [data-theme="light"] .tool-detail-card:hover {
+      border-color: rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 850px) {
+      .tool-detail-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tool-brand-box {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tool-icon-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      letter-spacing: -0.02em;
+    }
+
+    .tool-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .tool-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.6rem;
+    }
+
+    .tool-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .tool-role-tag {
+      font-size: 0.725rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface-elevated);
+      color: var(--text-dim);
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .how-to-use-box {
+      background: var(--bg-surface-elevated);
+      border-left: 3px solid var(--accent-primary);
+      padding: 0.85rem 1rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    .how-to-use-box strong {
+      color: var(--accent-primary);
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  </style>
+  <script>
+    (function() {
+      var t = localStorage.getItem('cs_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Skeleton Loading Screen -->
+  <div id="skeleton-screen" class="skeleton-screen" aria-hidden="true">
+    <div class="sk-container">
+      <div class="sk-navbar">
+        <div class="sk-brand">
+          <div class="sk-bone sk-circle"></div>
+          <div class="sk-col">
+            <div class="sk-bone sk-bar" style="width: 180px; height: 16px;"></div>
+            <div class="sk-bone sk-bar" style="width: 130px; height: 12px; margin-top: 6px;"></div>
+          </div>
+        </div>
+        <div class="sk-nav-links">
+          <div class="sk-bone sk-pill"></div>
+          <div class="sk-bone sk-pill"></div>
+          <div class="sk-bone sk-pill"></div>
+          <div class="sk-bone sk-pill"></div>
+          <div class="sk-bone sk-pill"></div>
+        </div>
+      </div>
+
+      <div class="sk-hero">
+        <div class="sk-bone sk-bar" style="width: 200px; height: 18px; border-radius: 999px; margin-bottom: 1rem;"></div>
+        <div class="sk-bone sk-bar" style="width: 55%; height: 34px; margin-bottom: 0.75rem;"></div>
+        <div class="sk-bone sk-bar" style="width: 75%; height: 18px; margin-bottom: 0.5rem;"></div>
+        <div class="sk-bone sk-bar" style="width: 65%; height: 18px; margin-bottom: 1.5rem;"></div>
+      </div>
+
+      <div class="sk-grid">
+        <div class="sk-card">
+          <div class="sk-bone sk-bar" style="width: 35%; height: 16px; margin-bottom: 12px;"></div>
+          <div class="sk-bone sk-bar" style="width: 70%; height: 22px; margin-bottom: 14px;"></div>
+          <div class="sk-bone sk-bar" style="width: 100%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 90%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 60%; height: 14px;"></div>
+        </div>
+        <div class="sk-card">
+          <div class="sk-bone sk-bar" style="width: 35%; height: 16px; margin-bottom: 12px;"></div>
+          <div class="sk-bone sk-bar" style="width: 70%; height: 22px; margin-bottom: 14px;"></div>
+          <div class="sk-bone sk-bar" style="width: 100%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 90%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 60%; height: 14px;"></div>
+        </div>
+        <div class="sk-card">
+          <div class="sk-bone sk-bar" style="width: 35%; height: 16px; margin-bottom: 12px;"></div>
+          <div class="sk-bone sk-bar" style="width: 70%; height: 22px; margin-bottom: 14px;"></div>
+          <div class="sk-bone sk-bar" style="width: 100%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 90%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 60%; height: 14px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <noscript><style>#skeleton-screen { display: none !important; }</style></noscript>
+
+  <!-- Top Navigation (Glassmorphic) -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="brand-wrap">
+        <div class="brand-logo" title="คลิกเพื่อรีเฟรชหน้าเว็บ / Click to reload page" onclick="event.preventDefault(); event.stopPropagation(); window.location.reload();" role="button" tabindex="0" aria-label="Refresh page">
+          <img src="images/logo_cs.png" alt="KMUTNB CS Logo">
+        </div>
+        <div class="brand-info">
+          <h1>KMUTNB Student Portfolio</h1>
+          <span class="lang-th">ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ</span>
+          <span class="lang-en">Dept. of Computer &amp; Information Science</span>
+        </div>
+      </a>
+
+      <button class="mobile-nav-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li class="nav-item">
+            <a href="index.html">
+              <span class="lang-th">หน้าแรก</span>
+              <span class="lang-en">Home</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="profile.html">
+              <span class="lang-th">ประวัติส่วนตัว</span>
+              <span class="lang-en">Profile</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="learning.html">
+              <span class="lang-th">บทเรียน</span>
+              <span class="lang-en">Learning</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="tools.html" class="active">
+              <span class="lang-th">เครื่องมือพัฒนา</span>
+              <span class="lang-en">Tools</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="index.php">
+              <span class="lang-th">Lab SQL</span>
+              <span class="lang-en">Lab SQL</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Language Switcher: Defaults to TH, user switches manually -->
+        <div class="lang-btn-group" onclick="toggleLanguage()" title="เปลี่ยนภาษา / Switch Language (TH / EN)">
+          <span class="lang-option active" id="opt-th">TH</span>
+          <span class="lang-option" id="opt-en">EN</span>
+        </div>
+
+        <span class="badge-pill">
+          <span class="lang-th">เครื่องมือพัฒนา</span>
+          <span class="lang-en">Toolchain</span>
+        </span>
+
+        <!-- Theme Toggle -->
+        <button class="icon-btn" id="themeBtn" title="สลับธีม สว่าง/มืด (Toggle Theme)" aria-label="Toggle Theme">
+          <svg id="themeIcon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+
+    <div>
+      <h1 style="font-size: 1.75rem;">
+        <span class="lang-th">เครื่องมือพัฒนาเว็บไซต์ (Developer Tools)</span>
+        <span class="lang-en">Developer Toolchain &amp; Workflow</span>
+      </h1>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">
+        <span class="lang-th">บันทึกเครื่องมือ ซอฟต์แวร์ และสภาพแวดล้อมที่ใช้งานจริงในการพัฒนาและติดตั้งเว็บไซต์</span>
+        <span class="lang-en">Overview of development tools and environments utilized across project development and deployment</span>
+      </p>
+    </div>
+
+    <div class="tools-list-layout">
+
+      <!-- Tool 1: Visual Studio Code -->
+      <article class="tool-detail-card">
+        <div class="tool-brand-box">
+          <div class="tool-icon-badge" style="background: rgba(37, 99, 235, 0.12); border: 1px solid rgba(59, 130, 246, 0.25);" title="Visual Studio Code">
+            <img src="images/logo_vscode.svg" alt="Visual Studio Code Logo" width="34" height="34">
+          </div>
+          <strong style="font-size: 0.95rem;">VS Code</strong>
+          <span style="font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono);">Code Editor</span>
+        </div>
+        <div class="tool-content">
+          <div class="tool-title-row">
+            <h2 class="tool-name">Visual Studio Code</h2>
+            <span class="tool-role-tag">IDE / Editor</span>
+          </div>
+          <p class="lang-th" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            Code Editor ยอดนิยมที่พัฒนาโดย Microsoft รองรับการทำงานร่วมกับภาษา HTML5, CSS3, JavaScript, PHP และ SQL มีระบบตรวจจับไวยากรณ์ (Syntax Highlighting) และฟีเจอร์ Terminal ในตัวที่สะดวกต่อการทำงาน
+          </p>
+          <p class="lang-en" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            A lightweight, extensible source code editor from Microsoft. It provides syntax highlighting for HTML5, CSS3, JavaScript, PHP, and SQL, along with an integrated terminal.
+          </p>
+          <div class="how-to-use-box">
+            <strong class="lang-th">การใช้งานในโปรเจกต์นี้</strong>
+            <strong class="lang-en">Project Usage</strong>
+            <span class="lang-th">ใช้เป็นเครื่องมือหลักในการเขียนโค้ดหน้าเว็บทั้งหมด (<code>index.html</code>, <code>profile.html</code>, <code>learning.html</code>, <code>tools.html</code>), โค้ดเชื่อมต่อฐานข้อมูล PHP และไฟล์สไตล์ชีต <code>style.css</code></span>
+            <span class="lang-en">Used as the primary workstation to craft all HTML pages, CSS layouts, client-side scripts, and PHP MariaDB query scripts.</span>
+          </div>
+          <div class="code-block" style="margin: 0; padding: 0.65rem 0.85rem; font-size: 0.8rem;">
+            <span class="code-badge">CLI / RUNTIME</span>
+            code . &amp;&amp; php -S localhost:8000
+          </div>
+        </div>
+      </article>
+
+      <!-- Tool 2: WinSCP -->
+      <article class="tool-detail-card">
+        <div class="tool-brand-box">
+          <div class="tool-icon-badge" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.25);" title="WinSCP">
+            <img src="images/logo_winscp.png" alt="WinSCP Logo" width="34" height="34">
+          </div>
+          <strong style="font-size: 0.95rem;">WinSCP</strong>
+          <span style="font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono);">File Transfer</span>
+        </div>
+        <div class="tool-content">
+          <div class="tool-title-row">
+            <h2 class="tool-name">WinSCP (SSH File Transfer Protocol)</h2>
+            <span class="tool-role-tag">SFTP Client</span>
+          </div>
+          <p class="lang-th" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            โปรแกรม SFTP/FTP Client แบบ Open Source ช่วยให้สามารถเชื่อมต่อไปยังเครื่องเซิร์ฟเวอร์ผ่านโพรโทคอล SSH ที่ปลอดภัยบนพอร์ต 22 เพื่อจัดการโครงสร้างและถ่ายโอนไฟล์ระหว่างเครื่องผู้พัฒนากับเซิร์ฟเวอร์
+          </p>
+          <p class="lang-en" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            An open-source graphical SFTP client for Windows utilizing SSH over port 22, enabling secure remote file staging and transfer.
+          </p>
+          <div class="how-to-use-box">
+            <strong class="lang-th">การใช้งานในโปรเจกต์นี้</strong>
+            <strong class="lang-en">Project Usage</strong>
+            <span class="lang-th">ใช้เชื่อมต่อไปยังเซิร์ฟเวอร์ <code>project.cs.kmutnb.ac.th</code> เพื่ออัปโหลดไฟล์เว็บและรูปภาพจากเครื่องส่วนตัวเข้าไปยังไดเรกทอรี <code>public_html</code> ของบัญชีนักศึกษา</span>
+            <span class="lang-en">Used to connect to <code>project.cs.kmutnb.ac.th</code> on port 22 and upload all project files directly into the student account's <code>public_html</code> folder.</span>
+          </div>
+          <div class="code-block" style="margin: 0; padding: 0.65rem 0.85rem; font-size: 0.8rem;">
+            <span class="code-badge">SFTP ENDPOINT</span>
+            sftp://6902060068@project.cs.kmutnb.ac.th:22/home/6902060068/public_html
+          </div>
+        </div>
+      </article>
+
+      <!-- Tool 3: PuTTY -->
+      <article class="tool-detail-card">
+        <div class="tool-brand-box">
+          <div class="tool-icon-badge" style="background: rgba(14, 165, 233, 0.12); border: 1px solid rgba(14, 165, 233, 0.25);" title="PuTTY">
+            <img src="images/logo_putty.svg" alt="PuTTY Logo" width="34" height="34">
+          </div>
+          <strong style="font-size: 0.95rem;">PuTTY</strong>
+          <span style="font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono);">Terminal Client</span>
+        </div>
+        <div class="tool-content">
+          <div class="tool-title-row">
+            <h2 class="tool-name">PuTTY &amp; SSH Terminal</h2>
+            <span class="tool-role-tag">Terminal Console</span>
+          </div>
+          <p class="lang-th" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            โปรแกรมจำลองเทอร์มินัล (Terminal Emulator) น้ำหนักเบา รองรับการสื่อสารผ่านเครือข่ายด้วยโพรโทคอล SSH เพื่อล็อกอินเข้าใช้งาน Command Line Interface (CLI) ของระบบปฏิบัติการ Linux จากระยะไกล
+          </p>
+          <p class="lang-en" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            A lightweight SSH client delivering remote shell access to interact with the Linux server environment through the bash command line.
+          </p>
+          <div class="how-to-use-box">
+            <strong class="lang-th">การใช้งานในโปรเจกต์นี้</strong>
+            <strong class="lang-en">Project Usage</strong>
+            <span class="lang-th">ใช้ล็อกอินเข้าสู่ Linux Server เพื่อจัดการสิทธิ์ไฟล์ด้วยคำสั่ง <code>chmod</code> และเข้าใช้งานฐานข้อมูล MariaDB ด้วยคำสั่ง <code>mariadb -u รหัสนักศึกษา -p</code> เพื่อทดสอบคำสั่ง SQL ก่อนนำมาใส่ในไฟล์ PHP</span>
+            <span class="lang-en">Used to manage file permissions (<code>chmod</code>), inspect directories, and run interactive MariaDB CLI queries before writing PHP scripts.</span>
+          </div>
+          <div class="code-block" style="margin: 0; padding: 0.65rem 0.85rem; font-size: 0.8rem;">
+            <span class="code-badge">SSH COMMAND</span>
+            ssh 6902060068@project.cs.kmutnb.ac.th -p 22 &amp;&amp; chmod -R 755 public_html/
+          </div>
+        </div>
+      </article>
+
+      <!-- Tool 4: MariaDB & Apache PHP -->
+      <article class="tool-detail-card">
+        <div class="tool-brand-box">
+          <div class="tool-icon-badge" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.25);" title="MariaDB & PHP">
+            <img src="images/logo_mariadb.svg" alt="MariaDB Logo" width="34" height="34">
+          </div>
+          <strong style="font-size: 0.95rem;">MariaDB &amp; PHP</strong>
+          <span style="font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono);">Backend Stack</span>
+        </div>
+        <div class="tool-content">
+          <div class="tool-title-row">
+            <h2 class="tool-name">MariaDB &amp; PHP 8.0 (CentOS Stream 9)</h2>
+            <span class="tool-role-tag" style="display: inline-flex; align-items: center; gap: 6px;"><img src="images/logo_php.svg" width="22" height="13" alt="PHP"> RDBMS &amp; Engine</span>
+          </div>
+          <p class="lang-th" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            สภาพแวดล้อมฝั่งเซิร์ฟเวอร์ของภาควิชา มจพ. โดย MariaDB ทำหน้าที่เก็บและจัดการข้อมูลเชิงสัมพันธ์ ส่วนภาษา PHP 8 ทำหน้าที่เชื่อมต่อฐานข้อมูลผ่านไดรเวอร์ <code>mysqli</code> เพื่อนำข้อมูลมาเรนเดอร์เป็นหน้าเว็บแบบ Dynamic
+          </p>
+          <p class="lang-en" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            The server-side stack hosted on KMUTNB server: MariaDB stores relational course/student entities, while PHP 8 queries data via the <code>mysqli</code> extension and renders responsive tables.
+          </p>
+          <div class="how-to-use-box">
+            <strong class="lang-th">การใช้งานในโปรเจกต์นี้</strong>
+            <strong class="lang-en">Project Usage</strong>
+            <span class="lang-th">ใช้ในการรันระบบแสดงผล Lab SQL ทั้งหมด (<code>db.php</code>, <code>index.php</code>, <code>Lab1.php</code> – <code>Lab5.php</code>) เพื่อดึงข้อมูลจริงจากตาราง <code>Student</code>, <code>Faculty</code>, <code>Course</code>, <code>GradeStd</code> และ <code>Department</code></span>
+            <span class="lang-en">Powers the complete SQL Lab suite (<code>db.php</code>, <code>index.php</code>, <code>Lab1.php</code>–<code>Lab5.php</code>) to fetch real database records from MariaDB into clean tables.</span>
+          </div>
+          <div class="code-block" style="margin: 0; padding: 0.65rem 0.85rem; font-size: 0.8rem;">
+            <span class="code-badge">SQL CLIENT</span>
+            mariadb -u 6902060068 -p --database=db_6902060068
+          </div>
+        </div>
+      </article>
+
+      <!-- Tool 5: Antigravity CLI & Gemini 3.8 Flash -->
+      <article class="tool-detail-card">
+        <div class="tool-brand-box">
+          <div class="tool-icon-badge" style="background: rgba(99, 102, 241, 0.12); border: 1px solid rgba(99, 102, 241, 0.25);" title="Antigravity CLI">
+            <img src="images/logo_antigravity.png" alt="Antigravity CLI Logo" width="34" height="34">
+          </div>
+          <strong style="font-size: 0.95rem;">Antigravity CLI</strong>
+          <span style="font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono);">Gemini 3.8 Flash</span>
+        </div>
+        <div class="tool-content">
+          <div class="tool-title-row">
+            <h2 class="tool-name">Antigravity CLI (Gemini 3.8 Flash)</h2>
+            <span class="tool-role-tag" style="display: inline-flex; align-items: center; gap: 5px;"><img src="images/logo_gemini.svg" width="14" height="14" alt="Gemini"> Agentic AI Engine</span>
+          </div>
+          <p class="lang-th" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            เครื่องมือช่วยพัฒนาระดับ Agentic Coding Assistant พัฒนาโดย Google DeepMind ขับเคลื่อนด้วยโมเดลความเร็วสูงและแม่นยำสูง <strong>Gemini 3.8 Flash</strong> ทำหน้าที่เป็น AI Pair Programmer ช่วยวิเคราะห์สถาปัตยกรรมโปรเจกต์ ตรวจสอบคุณภาพโค้ด และให้คำแนะนำทางเทคนิคอย่างชาญฉลาด
+          </p>
+          <p class="lang-en" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+            Advanced agentic coding assistant developed by Google DeepMind, powered by the high-speed and ultra-capable <strong>Gemini 3.8 Flash</strong> model. Functions as an autonomous pair-programming engine auditing code quality, analyzing project architecture, and validating technical workflows.
+          </p>
+          <div class="how-to-use-box">
+            <strong class="lang-th">การใช้งานในโปรเจกต์นี้</strong>
+            <strong class="lang-en">Project Usage</strong>
+            <span class="lang-th">ใช้ Antigravity CLI ร่วมกับโมเดล Gemini 3.8 Flash ในการตรวจสอบไวยากรณ์ (PHP Syntax Lint, การปิดแท็ก Semantic HTML5, CSS Responsiveness), ช่วยจัดระเบียบโครงสร้างสรุป 11 บทเรียนใน <code>learning.html</code>, ตรวจสอบความถูกต้องของคำสั่ง SQL Relational JOIN ใน Lab 1–5 และขัดเกลา UI/UX หน้าเว็บให้ได้มาตรฐาน Developer Portfolio</span>
+            <span class="lang-en">Utilized Antigravity CLI and Gemini 3.8 Flash to audit source syntax (PHP linting, HTML5 tag validation, CSS responsiveness), structure academic notes across all 11 chapters in <code>learning.html</code>, verify relational SQL join logic across Labs 1–5, and refine UI/UX styling.</span>
+          </div>
+          <div class="code-block" style="margin: 0; padding: 0.65rem 0.85rem; font-size: 0.8rem;">
+            <span class="code-badge">AGENTIC CLI</span>
+            agy --model gemini-3.8-flash "audit project --validate-html --lint-php"
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="app-footer">
+    <div class="app-footer-container">
+      <div>
+        <span class="lang-th"><strong>นายปฏิภาณ อินมูล</strong> &bull; ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ มจพ.</span>
+        <span class="lang-en"><strong>Patipan Inmool</strong> &bull; Dept. of Computer &amp; Information Science, KMUTNB</span>
+      </div>
+      <div>
+        <span class="lang-th">ไฟล์:</span><span class="lang-en">File:</span> <code>tools.html</code> | <span class="lang-th">ไดเรกทอรี:</span><span class="lang-en">Directory:</span> <code>public_html</code>
+      </div>
+    </div>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script>
+    // Theme toggle
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    let currentTheme = localStorage.getItem('cs_theme') || 'dark';
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('cs_theme', theme);
+      if (theme === 'light') {
+        themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>';
+      } else {
+        themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>';
+      }
+    }
+    setTheme(currentTheme);
+
+    themeBtn.addEventListener('click', () => {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      setTheme(currentTheme);
+    });
+
+    function toggleMenu() {
+      const menu = document.getElementById('navMenu');
+      menu.classList.toggle('show');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ประวัติส่วนตัว (Profile) | KMUTNB CS Student Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 960px) {
+      .profile-layout {
+        grid-template-columns: 1fr;
+      }
+      .photo-gallery {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+
+    .profile-sidebar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      text-align: center;
+      height: fit-content;
+    }
+
+    .photo-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .photo-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .photo-frame {
+      width: 100%;
+      max-width: 230px;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .photo-frame img:hover {
+      transform: scale(1.02);
+    }
+
+    .photo-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+
+    .student-badge-wrap {
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem 0;
+    }
+
+    .student-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .student-id {
+      font-family: var(--font-mono);
+      color: var(--accent-primary);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .profile-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    .profile-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      color: var(--text-muted);
+      border-bottom: 1px dashed var(--border-subtle);
+      padding-bottom: 0.35rem;
+    }
+
+    .profile-meta-row .meta-val,
+    .profile-meta-row span:last-child {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Main Profile Sections */
+    .profile-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .section-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.65rem;
+    }
+
+    .interest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .interest-box {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: var(--transition);
+    }
+
+    .interest-box:hover {
+      border-color: var(--border-highlight);
+    }
+
+    .interest-tag {
+      font-size: 0.725rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .interest-title {
+      font-weight: 600;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .interest-desc {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .skill-category {
+      margin-bottom: 1.15rem;
+    }
+
+    .skill-category:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-category-title {
+      font-size: 0.825rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .clean-list {
+      list-style-type: none;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 1rem;
+    }
+
+    .clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-primary);
+    }
+  </style>
+  <script>
+    (function() {
+      var t = localStorage.getItem('cs_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Skeleton Loading Screen -->
+  <div id="skeleton-screen" class="skeleton-screen" aria-hidden="true">
+    <div class="sk-container">
+      <div class="sk-navbar">
+        <div class="sk-brand">
+          <div class="sk-bone sk-circle"></div>
+          <div class="sk-col">
+            <div class="sk-bone sk-bar" style="width: 180px; height: 16px;"></div>
+            <div class="sk-bone sk-bar" style="width: 130px; height: 12px; margin-top: 6px;"></div>
+          </div>
+        </div>
+        <div class="sk-nav-links">
+          <div class="sk-bone sk-pill"></div>
+          <div class="sk-bone sk-pill"></div>
+          <div class="sk-bone sk-pill"></div>
+          <div class="sk-bone sk-pill"></div>
+          <div class="sk-bone sk-pill"></div>
+        </div>
+      </div>
+
+      <div class="sk-hero">
+        <div class="sk-bone sk-bar" style="width: 200px; height: 18px; border-radius: 999px; margin-bottom: 1rem;"></div>
+        <div class="sk-bone sk-bar" style="width: 55%; height: 34px; margin-bottom: 0.75rem;"></div>
+        <div class="sk-bone sk-bar" style="width: 75%; height: 18px; margin-bottom: 0.5rem;"></div>
+        <div class="sk-bone sk-bar" style="width: 65%; height: 18px; margin-bottom: 1.5rem;"></div>
+      </div>
+
+      <div class="sk-grid">
+        <div class="sk-card">
+          <div class="sk-bone sk-bar" style="width: 35%; height: 16px; margin-bottom: 12px;"></div>
+          <div class="sk-bone sk-bar" style="width: 70%; height: 22px; margin-bottom: 14px;"></div>
+          <div class="sk-bone sk-bar" style="width: 100%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 90%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 60%; height: 14px;"></div>
+        </div>
+        <div class="sk-card">
+          <div class="sk-bone sk-bar" style="width: 35%; height: 16px; margin-bottom: 12px;"></div>
+          <div class="sk-bone sk-bar" style="width: 70%; height: 22px; margin-bottom: 14px;"></div>
+          <div class="sk-bone sk-bar" style="width: 100%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 90%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 60%; height: 14px;"></div>
+        </div>
+        <div class="sk-card">
+          <div class="sk-bone sk-bar" style="width: 35%; height: 16px; margin-bottom: 12px;"></div>
+          <div class="sk-bone sk-bar" style="width: 70%; height: 22px; margin-bottom: 14px;"></div>
+          <div class="sk-bone sk-bar" style="width: 100%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 90%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 60%; height: 14px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <noscript><style>#skeleton-screen { display: none !important; }</style></noscript>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="brand-wrap">
+        <div class="brand-logo" title="คลิกเพื่อรีเฟรชหน้าเว็บ / Click to reload page" onclick="event.preventDefault(); event.stopPropagation(); window.location.reload();" role="button" tabindex="0" aria-label="Refresh page">
+          <img src="images/logo_cs.png" alt="KMUTNB CS Logo">
+        </div>
+        <div class="brand-info">
+          <h1>KMUTNB Student Portfolio</h1>
+          <span class="lang-th">ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ</span>
+          <span class="lang-en">Dept. of Computer &amp; Information Science</span>
+        </div>
+      </a>
+
+      <button class="mobile-nav-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li class="nav-item">
+            <a href="index.html">
+              <span class="lang-th">หน้าแรก</span>
+              <span class="lang-en">Home</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="profile.html" class="active">
+              <span class="lang-th">ประวัติส่วนตัว</span>
+              <span class="lang-en">Profile</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="learning.html">
+              <span class="lang-th">บทเรียน</span>
+              <span class="lang-en">Learning</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="tools.html">
+              <span class="lang-th">เครื่องมือพัฒนา</span>
+              <span class="lang-en">Tools</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="index.php">
+              <span class="lang-th">Lab SQL</span>
+              <span class="lang-en">Lab SQL</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Language Switcher: Defaults to TH, user switches manually -->
+        <div class="lang-btn-group" onclick="toggleLanguage()" title="เปลี่ยนภาษา / Switch Language (TH / EN)">
+          <span class="lang-option active" id="opt-th">TH</span>
+          <span class="lang-option" id="opt-en">EN</span>
+        </div>
+
+        <span class="badge-pill">
+          <span class="lang-th">ประวัตินักศึกษา</span>
+          <span class="lang-en">Student Profile</span>
+        </span>
+
+        <!-- Theme Toggle -->
+        <button class="icon-btn" id="themeBtn" title="สลับธีม สว่าง/มืด (Toggle Theme)" aria-label="Toggle Theme">
+          <svg id="themeIcon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+
+    <!-- Header Title -->
+    <div>
+      <h1 style="font-size: 1.75rem;">
+        <span class="lang-th">ประวัติส่วนตัว (Personal Profile)</span>
+        <span class="lang-en">Personal Profile</span>
+      </h1>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">
+        <span class="lang-th">ข้อมูลประวัตินักศึกษา ข้อมูลการศึกษา ความสนใจ ทักษะ และเป้าหมายทางวิชาชีพ</span>
+        <span class="lang-en">Student background, academic info, technical interests, skills, and career goals</span>
+      </p>
+    </div>
+
+    <div class="profile-layout">
+
+      <!-- Left Sidebar: Profile Images & Student Identity -->
+      <aside class="profile-sidebar">
+        <!-- 1. Profile Images (2 Photos) -->
+        <div>
+          <div style="font-size: 0.775rem; color: var(--text-dim); text-transform: uppercase; margin-bottom: 0.75rem; letter-spacing: 0.05em; font-weight: 600;">
+            <span class="lang-th">รูปถ่ายนักศึกษา</span>
+            <span class="lang-en">Student Photos</span>
+          </div>
+          <div class="photo-gallery">
+            <!-- Photo 1: Formal (Blue Suit) -->
+            <div class="photo-card">
+              <div class="photo-frame">
+                <img src="images/profile_formal.jpg" alt="รูปถ่ายทางการ (สูทน้ำเงิน) / Formal Photo" id="imgProfile1">
+              </div>
+              <span class="photo-caption">
+                <span class="lang-th">รูปถ่ายทางการ (สูทน้ำเงิน มจพ.)</span>
+                <span class="lang-en">Formal Attire (KMUTNB Suit)</span>
+              </span>
+            </div>
+
+            <!-- Photo 2: Activity / Hobby (Brown Shirt) -->
+            <div class="photo-card">
+              <div class="photo-frame">
+                <img src="images/profile_activity.jpg" alt="รูปกิจกรรม (เสื้อน้ำตาล) / Activity Photo" id="imgProfile2">
+              </div>
+              <span class="photo-caption">
+                <span class="lang-th">รูปกิจกรรม / ไลฟ์สไตล์ (เสื้อน้ำตาล)</span>
+                <span class="lang-en">Activity &amp; Lifestyle (Brown Shirt)</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Identification -->
+        <div class="student-badge-wrap">
+          <div class="student-name">
+            <span class="lang-th">นายปฏิภาณ อินมูล</span>
+            <span class="lang-en">Mr. Patipan Inmool</span>
+          </div>
+          <div class="student-id">6902060068</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">
+            <span class="lang-th">นักศึกษาภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ</span>
+            <span class="lang-en">Computer &amp; Information Science Student</span>
+          </div>
+        </div>
+
+        <!-- University & Faculty Meta -->
+        <div class="profile-meta-list">
+          <div class="profile-meta-row">
+            <span class="lang-th">ภาควิชา</span>
+            <span class="lang-en">Department</span>
+            <span class="lang-th meta-val">วิทยาการคอมพิวเตอร์และสารสนเทศ</span>
+            <span class="lang-en meta-val">Computer &amp; Info Science</span>
+          </div>
+          <div class="profile-meta-row">
+            <span class="lang-th">คณะ</span>
+            <span class="lang-en">Faculty</span>
+            <span class="lang-th meta-val">วิทยาศาสตร์ประยุกต์</span>
+            <span class="lang-en meta-val">Applied Science</span>
+          </div>
+          <div class="profile-meta-row">
+            <span class="lang-th">สถาบัน</span>
+            <span class="lang-en">University</span>
+            <span class="meta-val">มจพ. (KMUTNB)</span>
+          </div>
+          <div class="profile-meta-row">
+            <span class="lang-th">สถานะ</span>
+            <span class="lang-en">Status</span>
+            <span class="meta-val" style="color: var(--accent-emerald);">
+              <span class="lang-th">กำลังศึกษาอยู่</span>
+              <span class="lang-en">Undergraduate</span>
+            </span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Main Content -->
+      <div class="profile-content">
+
+        <!-- 2. About Me -->
+        <section class="section-card" id="about">
+          <h2 class="section-title">
+            <span class="lang-th">แนะนำตัวเอง (About Me)</span>
+            <span class="lang-en">About Me</span>
+          </h2>
+          <p class="lang-th" style="font-size: 0.95rem; color: var(--text-main); line-height: 1.8;">
+            สวัสดีครับ ผมชื่อปฏิภาณ อินมูล กำลังศึกษาอยู่ในระดับปริญญาตรี ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ คณะวิทยาศาสตร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ (มจพ.) 
+            ผมมีความสนใจและชื่นชอบการพัฒนาเว็บแอปพลิเคชัน การจัดการฐานข้อมูลเชิงสัมพันธ์ และระบบโครงสร้างพื้นฐานคอมพิวเตอร์ 
+            โดยเน้นการเรียนรู้ผ่านการลงมือสร้างสรรค์และแก้ปัญหาจริง เพื่อสร้างระบบซอฟต์แวร์ที่ใช้งานได้เสถียร มีระเบียบ และตอบโจทย์ผู้ใช้งานครับ
+          </p>
+          <p class="lang-en" style="font-size: 0.95rem; color: var(--text-main); line-height: 1.8;">
+            Hello, I'm Patipan Inmool, an undergraduate student majoring in Computer and Information Science at the Faculty of Applied Science, King Mongkut's University of Technology North Bangkok (KMUTNB). 
+            I am passionate about web engineering, relational database design, and systems architecture. 
+            I believe in hands-on learning, clean code, and building practical digital solutions that are reliable and efficient.
+          </p>
+        </section>
+
+        <!-- 3. My Interests -->
+        <section class="section-card" id="interests">
+          <h2 class="section-title">
+            <span class="lang-th">ความสนใจด้านเทคโนโลยี (Interests)</span>
+            <span class="lang-en">Technical Interests</span>
+          </h2>
+          <div class="interest-grid">
+            <div class="interest-box">
+              <span class="interest-tag">Area 01</span>
+              <div class="interest-title">Web Application Development</div>
+              <p class="interest-desc lang-th">
+                การพัฒนาเว็บไซต์ทั้งฝั่ง Frontend (UI/UX ที่ตอบสนองรวดเร็ว) และ Backend (API และการประมวลผลข้อมูลบนเซิร์ฟเวอร์)
+              </p>
+              <p class="interest-desc lang-en">
+                Developing full web applications from responsive client-side interfaces to server-side APIs and business logic.
+              </p>
+            </div>
+
+            <div class="interest-box">
+              <span class="interest-tag">Area 02</span>
+              <div class="interest-title">Relational Database &amp; SQL</div>
+              <p class="interest-desc lang-th">
+                การออกแบบโครงสร้างฐานข้อมูล (ERD, Normalization) และการเขียนคำสั่ง SQL Query ให้ทำงานได้อย่างถูกต้องและมีประสิทธิภาพ
+              </p>
+              <p class="interest-desc lang-en">
+                Designing relational models (ERD, Normalization) and writing performant SQL queries on MariaDB/MySQL.
+              </p>
+            </div>
+
+            <div class="interest-box">
+              <span class="interest-tag">Area 03</span>
+              <div class="interest-title">System Security &amp; Linux</div>
+              <p class="interest-desc lang-th">
+                ความปลอดภัยของเว็บแอปพลิเคชัน การป้องกันช่องโหว่ SQL Injection / XSS และการดูแลระบบบน Linux Server
+              </p>
+              <p class="interest-desc lang-en">
+                Web application security best practices, preventing injection flaws, and managing Linux-based server environments.
+              </p>
+            </div>
+
+            <div class="interest-box">
+              <span class="interest-tag">Area 04</span>
+              <div class="interest-title">Developer Workflows &amp; Tools</div>
+              <p class="interest-desc lang-th">
+                การประยุกต์ใช้เครื่องมือพัฒนาซอฟต์แวร์ เช่น Git, SSH/SFTP และ AI Assistant เพื่อเพิ่มประสิทธิภาพในการเขียนโค้ด
+              </p>
+              <p class="interest-desc lang-en">
+                Leveraging modern developer tools, Git, SSH/SFTP remote workflows, and AI assistants for code productivity.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Computer Skills -->
+        <section class="section-card" id="work">
+          <h2 class="section-title">
+            <span class="lang-th">ทักษะด้านคอมพิวเตอร์ (Technical Skills)</span>
+            <span class="lang-en">Technical Skills</span>
+          </h2>
+
+          <div class="skill-category">
+            <div class="skill-category-title">
+              <span class="lang-th">การเขียนโปรแกรมและการพัฒนาเว็บ (Programming &amp; Web)</span>
+              <span class="lang-en">Programming &amp; Web Technologies</span>
+            </div>
+            <div class="tags-list">
+              <span class="tag-item">HTML5</span>
+              <span class="tag-item">CSS3 (Flexbox &amp; Grid)</span>
+              <span class="tag-item">Responsive Design</span>
+              <span class="tag-item">JavaScript (Vanilla ES6+)</span>
+              <span class="tag-item">PHP 8.0</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <div class="skill-category-title">
+              <span class="lang-th">ระบบฐานข้อมูล (Database Management)</span>
+              <span class="lang-en">Database Management</span>
+            </div>
+            <div class="tags-list">
+              <span class="tag-item">MariaDB / MySQL</span>
+              <span class="tag-item">SQL Queries (SELECT, WHERE, JOIN)</span>
+              <span class="tag-item">Data Normalization</span>
+              <span class="tag-item">Database Modeling (ERD)</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <div class="skill-category-title">
+              <span class="lang-th">ระบบปฏิบัติการและเครื่องมือ (OS &amp; Developer Tools)</span>
+              <span class="lang-en">Operating Systems &amp; Developer Tools</span>
+            </div>
+            <div class="tags-list">
+              <span class="tag-item">CentOS Stream Linux 9</span>
+              <span class="tag-item">SSH &amp; SFTP (PuTTY, WinSCP)</span>
+              <span class="tag-item">VS Code</span>
+              <span class="tag-item">Git &amp; GitHub</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Hobby, 6. Language Skills, 7. Future Goals -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;">
+          
+          <!-- Hobby -->
+          <section class="section-card" id="hobby">
+            <h2 class="section-title" style="font-size: 1.05rem;">
+              <span class="lang-th">งานอดิเรก (Hobbies)</span>
+              <span class="lang-en">Hobbies</span>
+            </h2>
+            <ul class="clean-list lang-th">
+              <li>เล่นดนตรีและฟังเพลงเพื่อผ่อนคลาย</li>
+              <li>สร้างสรรค์โปรเจกต์โค้ดดิ้งและเรียนรู้ภาษาใหม่ๆ</li>
+              <li>อ่านบทความเทคโนโลยีและการออกแบบระบบ</li>
+              <li>ออกกำลังกายและเล่นกีฬา</li>
+            </ul>
+            <ul class="clean-list lang-en">
+              <li>Playing guitar and music listening</li>
+              <li>Building coding projects and exploring new tools</li>
+              <li>Reading tech blogs and system architecture notes</li>
+              <li>Sports and fitness workout</li>
+            </ul>
+          </section>
+
+          <!-- Language Skills -->
+          <section class="section-card" id="languages">
+            <h2 class="section-title" style="font-size: 1.05rem;">
+              <span class="lang-th">ทักษะด้านภาษา (Languages)</span>
+              <span class="lang-en">Languages</span>
+            </h2>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.875rem;">
+              <div>
+                <strong class="lang-th">ภาษาไทย:</strong>
+                <strong class="lang-en">Thai:</strong>
+                <p class="lang-th" style="color: var(--text-muted); font-size: 0.825rem;">ระดับเจ้าของภาษา (Native Speaker) - การฟัง พูด อ่าน เขียน คล่องแคล่ว</p>
+                <p class="lang-en" style="color: var(--text-muted); font-size: 0.825rem;">Native speaker with excellent fluency in communication.</p>
+              </div>
+              <div>
+                <strong class="lang-th">ภาษาอังกฤษ:</strong>
+                <strong class="lang-en">English:</strong>
+                <p class="lang-th" style="color: var(--text-muted); font-size: 0.825rem;">ระดับการทำงานและวิชาการ (Technical Proficiency) - อ่านคู่มือเทคนิคและเขียนโค้ดได้เป็นอย่างดี</p>
+                <p class="lang-en" style="color: var(--text-muted); font-size: 0.825rem;">Proficient in technical documentation reading and development communications.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Future Goals -->
+          <section class="section-card" id="goals">
+            <h2 class="section-title" style="font-size: 1.05rem;">
+              <span class="lang-th">เป้าหมายในอนาคต (Goals)</span>
+              <span class="lang-en">Career Goals</span>
+            </h2>
+            <p class="lang-th" style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.6;">
+              ตั้งเป้าหมายสำเร็จการศึกษาด้วยความรู้ความสามารถที่พร้อมทำงานจริง และพัฒนาตนเองสู่การเป็น <strong>Full-Stack Developer</strong> หรือ <strong>Database Specialist</strong> ที่เชี่ยวชาญการออกแบบระบบและจัดการข้อมูลอย่างมีประสิทธิภาพ
+            </p>
+            <p class="lang-en" style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.6;">
+              Aiming to graduate with solid practical engineering fundamentals and advance toward becoming a skilled <strong>Full-Stack Developer</strong> or <strong>Database Specialist</strong>, delivering robust and scalable software systems.
+            </p>
+          </section>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="app-footer">
+    <div class="app-footer-container">
+      <div>
+        <span class="lang-th"><strong>นายปฏิภาณ อินมูล</strong> &bull; ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ มจพ.</span>
+        <span class="lang-en"><strong>Patipan Inmool</strong> &bull; Dept. of Computer &amp; Information Science, KMUTNB</span>
+      </div>
+      <div>
+        <span class="lang-th">ไฟล์:</span><span class="lang-en">File:</span> <code>profile.html</code> | <span class="lang-th">ไดเรกทอรี:</span><span class="lang-en">Directory:</span> <code>public_html</code>
+      </div>
+    </div>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script>
+    // Theme toggle
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    let currentTheme = localStorage.getItem('cs_theme') || 'dark';
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('cs_theme', theme);
+      if (theme === 'light') {
+        themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>';
+      } else {
+        themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>';
+      }
+    }
+    setTheme(currentTheme);
+
+    themeBtn.addEventListener('click', () => {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      setTheme(currentTheme);
+    });
+
+    function toggleMenu() {
+      const menu = document.getElementById('navMenu');
+      menu.classList.toggle('show');
+    }
+  </script>
+</body>
+</html>

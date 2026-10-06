@@ -1,0 +1,40 @@
+#!/bin/bash
+# ==============================================================================
+# setup_permissions.sh : สคริปต์ตั้งค่าสิทธิ์ไฟล์สำหรับเว็บเซิร์ฟเวอร์ KMUTNB CS
+# เครื่องเซิร์ฟเวอร์: project.cs.kmutnb.ac.th (CentOS Stream Linux 9 + Apache)
+# บัญชีนักศึกษา: นายปฏิภาณ อินมูล / 6902060068
+# ==============================================================================
+
+TARGET_DIR="${1:-$HOME/public_html}"
+
+echo "=========================================================="
+echo "  KMUTNB CS - Web Permission Setup Script"
+echo "  เป้าหมายไดเรกทอรี: $TARGET_DIR"
+echo "=========================================================="
+
+if [ ! -d "$TARGET_DIR" ]; then
+    echo "⚠️ ไม่พบไดเรกทอรี $TARGET_DIR กำลังสร้างโฟลเดอร์ขึ้นใหม่..."
+    mkdir -p "$TARGET_DIR"
+fi
+
+# 1. ตั้งสิทธิ์โฟลเดอร์ public_html และโฟลเดอร์ย่อยทั้งหมด (เช่น images) ให้ Apache อ่านได้ (755)
+chmod 755 "$TARGET_DIR"
+find "$TARGET_DIR" -type d -exec chmod 755 {} +
+echo "✓ ตั้งสิทธิ์โฟลเดอร์ทั้งหมด -> 755 (drwxr-xr-x) เรียบร้อย"
+
+# 2. ตั้งสิทธิ์ไฟล์หน้าเว็บ (.html, .php, .css, .js, รูปภาพ) ให้ Apache อ่านได้ (644)
+find "$TARGET_DIR" -type f -exec chmod 644 {} +
+echo "✓ ตั้งสิทธิ์ไฟล์ทั้งหมด -> 644 (-rw-r--r--) เรียบร้อย"
+
+# 3. คืนสิทธิ์ execute ให้กับสคริปต์นี้เพื่อให้รันซ้ำได้
+chmod 755 "$TARGET_DIR/setup_permissions.sh" 2>/dev/null
+chmod 755 "setup_permissions.sh" 2>/dev/null
+
+echo "----------------------------------------------------------"
+echo "✅ ปรับสิทธิ์ทุกไฟล์บนเซิร์ฟเวอร์เสร็จสมบูรณ์ 100%!"
+echo "   ป้องกันปัญหา HTTP Error 403 Forbidden เรียบร้อยแล้ว"
+echo ""
+echo "   สามารถทดสอบเปิดหน้าเว็บไซต์ได้ที่:"
+echo "   🔗 http://project.cs.kmutnb.ac.th/~6902060068/"
+echo "   🔗 http://project.cs.kmutnb.ac.th/~6902060068/index.php"
+echo "=========================================================="

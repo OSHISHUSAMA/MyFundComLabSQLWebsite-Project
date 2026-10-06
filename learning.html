@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สรุป 11 บทเรียนวิทยาการคอมพิวเตอร์ (Learning Portfolio) | KMUTNB CS</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .learning-nav-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.25rem;
+    }
+
+    .pill-link {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-full);
+      color: var(--text-muted);
+      font-size: 0.825rem;
+      font-weight: 500;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+
+    .pill-link:hover {
+      background: var(--bg-surface-elevated);
+      color: var(--text-main);
+      border-color: var(--border-highlight);
+    }
+
+    .topic-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 5rem;
+      position: relative;
+    }
+
+    .topic-header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1.15rem;
+    }
+
+    .topic-number-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .topic-header h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .topic-header span {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .topic-intro-p {
+      font-size: 0.925rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+    }
+
+    .subtopic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.15rem;
+      margin-top: 1.5rem;
+    }
+
+    .subtopic-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .subtopic-card:hover {
+      border-color: var(--border-highlight);
+    }
+
+    .subtopic-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .subtopic-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .subtopic-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .summary-key-points {
+      background: var(--bg-surface-elevated);
+      padding: 1.15rem 1.35rem;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 1.25rem 0;
+      font-size: 0.875rem;
+    }
+
+    .summary-key-points ul, .summary-key-points ol {
+      margin-left: 1.25rem;
+      margin-top: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .summary-key-points li {
+      margin-bottom: 0.45rem;
+      line-height: 1.6;
+    }
+
+    .summary-key-points code {
+      font-size: 0.825rem;
+    }
+  </style>
+  <script>
+    (function() {
+      var t = localStorage.getItem('cs_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Skeleton Loading Screen -->
+  <div id="skeleton-screen" class="skeleton-screen" aria-hidden="true">
+    <div class="sk-container">
+      <div class="sk-navbar">
+        <div class="sk-brand">
+          <div class="sk-bone sk-circle"></div>
+          <div class="sk-col">
+            <div class="sk-bone sk-bar" style="width: 180px; height: 16px;"></div>
+            <div class="sk-bone sk-bar" style="width: 130px; height: 12px; margin-top: 6px;"></div>
+          </div>
+        </div>
+        <div class="sk-nav-links">
+          <div class="sk-bone sk-pill"></div>
+          <div class="sk-bone sk-pill"></div>
+          <div class="sk-bone sk-pill"></div>
+          <div class="sk-bone sk-pill"></div>
+          <div class="sk-bone sk-pill"></div>
+        </div>
+      </div>
+
+      <div class="sk-hero">
+        <div class="sk-bone sk-bar" style="width: 200px; height: 18px; border-radius: 999px; margin-bottom: 1rem;"></div>
+        <div class="sk-bone sk-bar" style="width: 55%; height: 34px; margin-bottom: 0.75rem;"></div>
+        <div class="sk-bone sk-bar" style="width: 75%; height: 18px; margin-bottom: 0.5rem;"></div>
+        <div class="sk-bone sk-bar" style="width: 65%; height: 18px; margin-bottom: 1.5rem;"></div>
+        <div style="display: flex; gap: 0.75rem;">
+          <div class="sk-bone sk-btn"></div>
+          <div class="sk-bone sk-btn"></div>
+        </div>
+      </div>
+
+      <div class="sk-grid">
+        <div class="sk-card">
+          <div class="sk-bone sk-bar" style="width: 35%; height: 16px; margin-bottom: 12px;"></div>
+          <div class="sk-bone sk-bar" style="width: 70%; height: 22px; margin-bottom: 14px;"></div>
+          <div class="sk-bone sk-bar" style="width: 100%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 90%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 60%; height: 14px;"></div>
+        </div>
+        <div class="sk-card">
+          <div class="sk-bone sk-bar" style="width: 35%; height: 16px; margin-bottom: 12px;"></div>
+          <div class="sk-bone sk-bar" style="width: 70%; height: 22px; margin-bottom: 14px;"></div>
+          <div class="sk-bone sk-bar" style="width: 100%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 90%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 60%; height: 14px;"></div>
+        </div>
+        <div class="sk-card">
+          <div class="sk-bone sk-bar" style="width: 35%; height: 16px; margin-bottom: 12px;"></div>
+          <div class="sk-bone sk-bar" style="width: 70%; height: 22px; margin-bottom: 14px;"></div>
+          <div class="sk-bone sk-bar" style="width: 100%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 90%; height: 14px; margin-bottom: 8px;"></div>
+          <div class="sk-bone sk-bar" style="width: 60%; height: 14px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <noscript><style>#skeleton-screen { display: none !important; }</style></noscript>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="brand-wrap">
+        <div class="brand-logo" title="คลิกเพื่อรีเฟรชหน้าเว็บ / Click to reload page" onclick="event.preventDefault(); event.stopPropagation(); window.location.reload();" role="button" tabindex="0" aria-label="Refresh page">
+          <img src="images/logo_cs.png" alt="KMUTNB CS Logo">
+        </div>
+        <div class="brand-info">
+          <h1>KMUTNB Student Portfolio</h1>
+          <span class="lang-th">ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ</span>
+          <span class="lang-en">Dept. of Computer &amp; Information Science</span>
+        </div>
+      </a>
+
+      <button class="mobile-nav-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li class="nav-item">
+            <a href="index.html">
+              <span class="lang-th">หน้าแรก</span>
+              <span class="lang-en">Home</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="profile.html">
+              <span class="lang-th">ประวัติส่วนตัว</span>
+              <span class="lang-en">Profile</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="learning.html" class="active">
+              <span class="lang-th">บทเรียน</span>
+              <span class="lang-en">Learning</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="tools.html">
+              <span class="lang-th">เครื่องมือพัฒนา</span>
+              <span class="lang-en">Tools</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="index.php">
+              <span class="lang-th">Lab SQL</span>
+              <span class="lang-en">Lab SQL</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Language Switcher: Defaults to TH, user switches manually -->
+        <div class="lang-btn-group" onclick="toggleLanguage()" title="เปลี่ยนภาษา / Switch Language (TH / EN)">
+          <span class="lang-option active" id="opt-th">TH</span>
+          <span class="lang-option" id="opt-en">EN</span>
+        </div>
+
+        <span class="badge-pill">
+          <span class="lang-th">สรุป 11 บทเรียน</span>
+          <span class="lang-en">11 Course Chapters</span>
+        </span>
+
+        <!-- Theme Toggle -->
+        <button class="icon-btn" id="themeBtn" title="สลับธีม สว่าง/มืด (Toggle Theme)" aria-label="Toggle Theme">
+          <svg id="themeIcon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+
+    <div>
+      <h1 style="font-size: 1.75rem;">
+        <span class="lang-th">สรุปบทเรียนวิทยาการคอมพิวเตอร์ (Learning Portfolio)</span>
+        <span class="lang-en">Computer Science Academic Portfolio</span>
+      </h1>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">
+        <span class="lang-th">บันทึกสรุปสาระสำคัญและองค์ความรู้ครอบคลุมทั้ง 11 บทเรียน รายวิชาวิทยาการคอมพิวเตอร์เบื้องต้น (Fundamental of Computer Science) มจพ.</span>
+        <span class="lang-en">Structured study notes across all 11 foundational computer science chapters at KMUTNB</span>
+      </p>
+    </div>
+
+    <!-- Quick Navigation Pills -->
+    <div class="learning-nav-pills">
+      <a href="#ch1" class="pill-link">01. Intro to CS</a>
+      <a href="#ch2" class="pill-link">02. Number Systems</a>
+      <a href="#ch3" class="pill-link">03. Architecture</a>
+      <a href="#ch4" class="pill-link">04. Networks</a>
+      <a href="#ch5" class="pill-link">05. Internet &amp; Web</a>
+      <a href="#ch6" class="pill-link">06. Operating System</a>
+      <a href="#ch7" class="pill-link">07. Databases &amp; SQL</a>
+      <a href="#ch8" class="pill-link">08. Cyber Security</a>
+      <a href="#ch9" class="pill-link">09. SDLC &amp; Agile</a>
+      <a href="#ch10" class="pill-link">10. AI &amp; Generative AI</a>
+      <a href="#ch11" class="pill-link">11. Computational Thinking</a>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- CHAPTER 1: Introduction to Computer Science -->
+    <!-- ============================================== -->
+    <section class="topic-section" id="ch1">
+      <div class="topic-header">
+        <div class="topic-number-badge" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">01</div>
+        <div>
+          <h2>
+            <span class="lang-th">บทที่ 1 : วิทยาการคอมพิวเตอร์เบื้องต้น (Introduction to Computer Science)</span>
+            <span class="lang-en">Chapter 1: Introduction to Computer Science &amp; Data Hierarchy</span>
+          </h2>
+          <span class="lang-th">ข้อมูล สารสนเทศ ลำดับชั้นการจัดเก็บข้อมูล และคุณลักษณะ Big Data ยุคใหม่</span>
+          <span class="lang-en">Data vs. information, structural classification, Big Data 5Vs, and processing paradigms</span>
+        </div>
+      </div>
+
+      <p class="topic-intro-p lang-th">
+        <strong>วิทยาการคอมพิวเตอร์ (Computer Science)</strong> เริ่มต้นจากการทำความเข้าใจความแตกต่างระหว่าง <strong>ข้อมูล (Data)</strong> ซึ่งเป็นข้อเท็จจริงดิบที่ยังไม่ผ่านการประมวลผล กับ <strong>สารสนเทศ (Information)</strong> ซึ่งเป็นผลลัพธ์ที่มีความหมายและพร้อมนำไปตัดสินใจ ผ่านกระบวนการประมวลผล (Processing) พร้อมทั้งทำความเข้าใจการจัดหมวดหมู่ข้อมูล และปรากฏการณ์ <strong>Big Data</strong> ที่ขับเคลื่อนแพลตฟอร์มยุคดิจิทัลอย่าง TikTok, Shopee และ Netflix
+      </p>
+      <p class="topic-intro-p lang-en">
+        <strong>Computer Science</strong> begins with distinguishing between raw <strong>Data</strong> (unprocessed facts) and <strong>Information</strong> (structured output with contextual meaning) generated through systematic compute pipelines. It categorizes data topologies and examines modern <strong>Big Data</strong> architectures powering applications like TikTok, Shopee, and Netflix.
+      </p>
+
+      <div class="summary-key-points" style="border-left: 3px solid #3b82f6;">
+        <strong class="lang-th">สาระสำคัญและหลักการในบทที่ 1:</strong>
+        <strong class="lang-en">Core Principles &amp; Takeaways in Chapter 1:</strong>
+        <ul class="lang-th">
+          <li><strong>กระบวนการพื้นฐาน:</strong> ข้อมูลดิบ (Data) &rarr; กระบวนการประมวลผล (Process) &rarr; สารสนเทศ (Information)</li>
+          <li><strong>การจำแนกประเภทข้อมูลตามโครงสร้าง:</strong>
+            <ul>
+              <li><em>Structured Data (ข้อมูลมีโครงสร้าง):</em> ข้อมูลในตารางฐานข้อมูล Relational Database, สเปรดชีต Excel</li>
+              <li><em>Semi-Structured Data (ข้อมูลกึ่งโครงสร้าง):</em> ข้อมูลที่มีแท็กหรือ Schema กำกับ เช่น JSON, XML, Server Log Files ซึ่งใช้เป็นมาตรฐานหลักใน Web API ยุคปัจจุบัน</li>
+              <li><em>Unstructured Data (ข้อมูลไม่มีโครงสร้าง):</em> ข้อมูลที่ไม่มีฟอร์แมตตายตัว เช่น รูปภาพ วิดีโอ เสียง ข้อความแชต โซเชียลมีเดีย</li>
+            </ul>
+          </li>
+          <li><strong>คุณลักษณะ 5V ของ Big Data:</strong> Volume (ปริมาณมหาศาลระดับ Terabyte/Petabyte), Velocity (อัตราความเร็วในการสร้างและส่งผ่านข้อมูล), Variety (ความหลากหลายของฟอร์แมต), Veracity (ความน่าเชื่อถือและความถูกต้องของข้อมูล), และ Value (คุณค่าในการนำไปวิเคราะห์ต่อยอดทางธุรกิจ)</li>
+          <li><strong>ลำดับชั้นข้อมูล (Data Hierarchy):</strong> Bit (0/1) &rarr; Byte/Character &rarr; Field (เขตข้อมูล เช่น StdID) &rarr; Record (ระเบียนข้อมูล เช่น แถวนักศึกษา 1 คน) &rarr; File/Table (แฟ้มข้อมูล/ตาราง) &rarr; Database (ฐานข้อมูล)</li>
+          <li><strong>โหมดการประมวลผล:</strong> Batch Processing (ประมวลผลข้อมูลเป็นชุดตามรอบเวลา เช่น การคำนวณเกรดเฉลี่ยประจำเทอม) vs Real-Time Processing (ประมวลผลแบบทันทีทันใด เช่น ระบบตัดเงิน Mobile Banking)</li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>Core Pipeline:</strong> Raw Data &rarr; Compute Processing &rarr; Contextual Information.</li>
+          <li><strong>Structural Topologies:</strong> Structured (RDBMS tables, spreadsheets), Semi-Structured (hierarchical JSON and XML payloads used across REST APIs and microservices), Unstructured (rich media, streaming audio/video, unstructured text).</li>
+          <li><strong>Big Data 5Vs:</strong> Volume (scale), Velocity (real-time streaming speed), Variety (heterogeneous data formats), Veracity (data hygiene and trustworthiness), and Value (actionable business utility).</li>
+          <li><strong>Storage Hierarchy:</strong> Bit &rarr; Byte/Char &rarr; Field &rarr; Record/Tuple &rarr; Table/File &rarr; Database.</li>
+          <li><strong>Processing Paradigms:</strong> Batch queues (deferred bulk execution) versus Stream/Real-Time pipelines (low-latency synchronous transactions).</li>
+        </ul>
+      </div>
+
+      <div class="subtopic-grid">
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #3b82f6;">Structure</span>
+          <div class="subtopic-title">Semi-Structured &amp; JSON</div>
+          <p class="subtopic-desc lang-th">
+            JSON (JavaScript Object Notation) กลายเป็นฟอร์แมตมาตรฐานของ Web Application และ API ทั่วโลก มีลักษณะเป็น Key-Value pairs กึ่งโครงสร้างที่ยืดหยุ่นสูงและอ่านเข้าใจง่ายทั้งมนุษย์และโปรแกรม
+          </p>
+          <p class="subtopic-desc lang-en">
+            JSON operates as the ubiquitous lingua franca for modern Web APIs and mobile clients, enabling human-readable semi-structured key-value dictionaries.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #3b82f6;">Analytics</span>
+          <div class="subtopic-title">The 5Vs of Big Data</div>
+          <p class="subtopic-desc lang-th">
+            แพลตฟอร์มอย่าง TikTok และ Shopee อาศัยการวิเคราะห์ข้อมูลมหาศาลแบบเรียลไทม์ (Volume + Velocity) เพื่อสร้างระบบแนะนำอัลกอริทึม (Recommendation Engine) ที่แม่นยำ
+          </p>
+          <p class="subtopic-desc lang-en">
+            High-velocity streaming data processed through distributed architectures powers machine-learned personalization and recommendation engines.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #3b82f6;">Storage</span>
+          <div class="subtopic-title">Data Hierarchy Architecture</div>
+          <p class="subtopic-desc lang-th">
+            ความเข้าใจการจัดกลุ่มจากบิต (Bit) และไบต์ (Byte) ไปสู่เขตข้อมูล (Field) และระเบียน (Record) ถือเป็นบันไดขั้นแรกสู่การออกแบบตารางฐานข้อมูลเชิงสัมพันธ์ในบทเรียนถัดไป
+          </p>
+          <p class="subtopic-desc lang-en">
+            Hierarchical grouping from raw bits and bytes to fields and records forms the theoretical foundation for relational database design.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- CHAPTER 2: Number Systems -->
+    <!-- ============================================== -->
+    <section class="topic-section" id="ch2">
+      <div class="topic-header">
+        <div class="topic-number-badge" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">02</div>
+        <div>
+          <h2>
+            <span class="lang-th">บทที่ 2 : ระบบจำนวนและการแทนข้อมูล (Number Systems)</span>
+            <span class="lang-en">Chapter 2: Positional Number Systems &amp; Data Representation</span>
+          </h2>
+          <span class="lang-th">ระบบเลขฐาน การแปลงค่าระหว่างฐาน และการแทนค่าจำนวนเต็มเครื่องหมายในคอมพิวเตอร์</span>
+          <span class="lang-en">Radix bases, positional notation, cross-base conversion, and two's complement arithmetic</span>
+        </div>
+      </div>
+
+      <p class="topic-intro-p lang-th">
+        เนื่องจากวงจรอิเล็กทรอนิกส์ในคอมพิวเตอร์ทำงานด้วยสัญญาณไฟฟ้า 2 สภาวะ (เปิด/ปิด หรือ แรงดันสูง/ต่ำ) คอมพิวเตอร์จึงแทนข้อมูลทั้งหมดด้วย <strong>เลขฐานสอง (Binary System)</strong> ในบทเรียนนี้จึงศึกษาหลักการทางคณิตศาสตร์ของระบบเลขฐาน (ฐาน 2, 8, 10, 16) วิธีการแปลงค่า และการแทนจำนวนติดลบด้วยระบบ <strong>2's Complement</strong> ที่วงจร ALU ในชิปประมวลผลใช้งานจริง
+      </p>
+      <p class="topic-intro-p lang-en">
+        Because digital transistors function as bistable on/off electronic switches, computers natively compute in <strong>Binary (Base-2)</strong>. This chapter examines positional number systems (Base 2, 8, 10, 16), base-conversion algorithms, and <strong>2's Complement</strong> arithmetic utilized by CPU Arithmetic and Logic Units.
+      </p>
+
+      <div class="summary-key-points" style="border-left: 3px solid #10b981;">
+        <strong class="lang-th">สาระสำคัญและหลักการในบทที่ 2:</strong>
+        <strong class="lang-en">Core Principles &amp; Takeaways in Chapter 2:</strong>
+        <ul class="lang-th">
+          <li><strong>มาตรฐาน 4 ระบบเลขฐาน:</strong>
+            <ul>
+              <li><em>ฐานสอง (Binary - Base 2):</em> ตัวเลข {0, 1} ภาษาโดยตรงของฮาร์ดแวร์</li>
+              <li><em>ฐานแปด (Octal - Base 8):</em> ตัวเลข {0, 1, 2, 3, 4, 5, 6, 7} ใช้จัดกลุ่มบิตคำสั่งระบบไฟล์ Unix (เช่น chmod 755)</li>
+              <li><em>ฐานสิบ (Decimal - Base 10):</em> ตัวเลข {0, 1, ..., 9} ระบบตัวเลขที่มนุษย์ใช้ในชีวิตประจำวัน</li>
+              <li><em>ฐานสิบหก (Hexadecimal - Base 16):</em> ตัวเลข {0–9} และสัญลักษณ์ {A=10, B=11, C=12, D=13, E=14, F=15} ใช้ระบุ Memory Address, สีในเว็บ (#FFFFFF) และ IPv6</li>
+            </ul>
+          </li>
+          <li><strong>การแปลงเลขฐาน:</strong>
+            <ul>
+              <li><em>ฐานสิบเป็นฐานอื่น:</em> หารสั้นด้วยเลขฐานปลายทาง จดบันทึกเศษ แล้วอ่านเศษย้อนกลับจากล่างขึ้นบน</li>
+              <li><em>ฐานใดๆ เป็นฐานสิบ:</em> กระจายผลคูณตามค่าน้ำหนักประจำหลัก &sum; (digit &times; base<sup>position</sup>)</li>
+              <li><em>ฐานสอง &harr; ฐานแปด:</em> จัดกลุ่มบิตละ 3 หลัก (2<sup>3</sup> = 8)</li>
+              <li><em>ฐานสอง &harr; ฐานสิบหก:</em> จัดกลุ่มบิตละ 4 หลัก (2<sup>4</sup> = 16) เช่น <code>1101_2</code> = <code>D_16</code></li>
+            </ul>
+          </li>
+          <li><strong>การแทนจำนวนเต็มมีเครื่องหมาย (Signed Integers):</strong>
+            <ul>
+              <li><em>Sign-Magnitude:</em> ใช้บิตซ้ายสุด (MSB) บอกเครื่องหมาย (0 = บวก, 1 = ลบ) แต่มีข้อเสียคือเกิดศูนย์ 2 แบบ (+0 และ -0)</li>
+              <li><em>1's Complement:</em> กลับค่าบิตทั้งหมดจาก 0 เป็น 1 และ 1 เป็น 0</li>
+              <li><em>2's Complement:</em> หา 1's Complement แล้วบวก 1 เพิ่มเข้าไป ข้อดีคือมีค่าศูนย์เพียงหนึ่งเดียว และ ALU สามารถทำการลบได้ด้วยวงจรบวกปกติ (A - B = A + (-B))</li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>Standard Positional Bases:</strong> Binary (Base 2), Octal (Base 8, used in Unix file permissions like <code>chmod 755</code>), Decimal (Base 10), and Hexadecimal (Base 16, used for memory addresses, HTML color codes, and IPv6).</li>
+          <li><strong>Algorithmic Conversions:</strong> Repeated integer division for decimal-to-radix mapping; polynomial weighting for radix-to-decimal; 3-bit grouping for octal; and 4-bit nibble grouping for hexadecimal.</li>
+          <li><strong>Signed Integer Arithmetic:</strong> 2's Complement arithmetic eliminates ambiguous dual zeroes (+0 and -0) and allows the CPU ALU to compute subtraction using addition pipelines.</li>
+        </ul>
+      </div>
+
+      <div class="subtopic-grid">
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #10b981;">Conversion</span>
+          <div class="subtopic-title">Nibble Grouping Method</div>
+          <p class="subtopic-desc lang-th">
+            การแปลงระหว่างเลขฐานสองและฐานสิบหกสามารถทำได้รวดเร็วมากโดยแบ่งบิตออกเป็นชุดละ 4 บิต (Nibble) เริ่มจากฝั่งขวาสุด ช่วยให้โปรแกรมเมอร์อ่านรหัสไบนารีขนาดยาวได้สะดวกขึ้น
+          </p>
+          <p class="subtopic-desc lang-en">
+            Grouping binary strings into 4-bit nibbles translates directly to single hexadecimal digits, dramatically simplifying binary inspection.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #10b981;">Hardware Logic</span>
+          <div class="subtopic-title">Two's Complement Math</div>
+          <p class="subtopic-desc lang-th">
+            ระบบคอมพิวเตอร์แทนค่าจำนวนลบด้วย 2's Complement เพื่อให้วงจรบวก (Adder Circuit) ใน CPU สามารถคำนวณการลบเลขได้โดยไม่ต้องสร้างวงจรแยกสำหรับการลบ
+          </p>
+          <p class="subtopic-desc lang-en">
+            2's Complement representation allows processor ALUs to handle both addition and subtraction using identical adder hardware logic.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #10b981;">Application</span>
+          <div class="subtopic-title">Hex in Modern Computing</div>
+          <p class="subtopic-desc lang-th">
+            เลขฐานสิบหกถูกใช้แพร่หลายในโลกซอฟต์แวร์ เช่น รหัสสี CSS (<code>#3b82f6</code>), หมายเลข MAC Address, ตำแหน่ง Memory Pointers, และรหัสข้อผิดพลาดของระบบ
+          </p>
+          <p class="subtopic-desc lang-en">
+            Hexadecimal shorthand represents 24-bit RGB values in CSS, network MAC identifiers, memory heap pointers, and debugging registers.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- CHAPTER 3: Computer Hardware & Architecture -->
+    <!-- ============================================== -->
+    <section class="topic-section" id="ch3">
+      <div class="topic-header">
+        <div class="topic-number-badge" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">03</div>
+        <div>
+          <h2>
+            <span class="lang-th">บทที่ 3 : องค์ประกอบพื้นฐานของคอมพิวเตอร์ (Computer Hardware &amp; Architecture)</span>
+            <span class="lang-en">Chapter 3: Basic Computer Components &amp; Hardware Architecture</span>
+          </h2>
+          <span class="lang-th">สถาปัตยกรรมฟอนนอยมันน์ หน่วยประมวลผลกลาง วงรอบการทำงาน และลำดับชั้นหน่วยความจำ</span>
+          <span class="lang-en">Von Neumann model, central processing unit, instruction cycle, and memory hierarchy</span>
+        </div>
+      </div>
+
+      <p class="topic-intro-p lang-th">
+        คอมพิวเตอร์สมัยใหม่สร้างขึ้นบนรากฐานของ <strong>สถาปัตยกรรมฟอนนอยมันน์ (Von Neumann Architecture)</strong> ซึ่งนำเสนอแนวคิดปฏิวัติวงการในการจัดเก็บชุดคำสั่งและข้อมูลไว้ในหน่วยความจำเดียวกัน (Stored-Program Concept) บทเรียนนี้เจาะลึกการทำงานภายในของ <strong>CPU</strong>, หน่วยคำนวณและตรรกะ (ALU), รีจิสเตอร์พิเศษ, วงรอบคำสั่ง (Machine Cycle) และลำดับชั้นความเร็วของหน่วยความจำ
+      </p>
+      <p class="topic-intro-p lang-en">
+        Modern computing systems derive from the seminal <strong>Von Neumann Architecture</strong>, characterized by the stored-program concept where instructions and program data share unified memory space. This chapter inspects the CPU datapath, arithmetic logic pipelines, machine cycle phases, and latency-optimized memory hierarchies.
+      </p>
+
+      <div class="summary-key-points" style="border-left: 3px solid #f59e0b;">
+        <strong class="lang-th">สาระสำคัญและหลักการในบทที่ 3:</strong>
+        <strong class="lang-en">Core Principles &amp; Takeaways in Chapter 3:</strong>
+        <ul class="lang-th">
+          <li><strong>แบบจำลอง Von Neumann:</strong> ประกอบด้วย 3 องค์ประกอบหลัก: CPU, Main Memory (หน่วยความจำหลัก), และ I/O Interface ที่เชื่อมต่อกันด้วย System Bus</li>
+          <li><strong>ส่วนประกอบหลักของ CPU:</strong>
+            <ul>
+              <li><em>Control Unit (CU - หน่วยควบคุม):</em> ทำหน้าที่เป็นสมองสั่งการ ดึงคำสั่ง แปลความหมาย และส่งสัญญาณควบคุมจังหวะไปยังทุกโมดูล</li>
+              <li><em>Arithmetic &amp; Logic Unit (ALU):</em> ทำการคำนวณบวกลบคูณหาร และการเปรียบเทียบตรรกะ (AND, OR, NOT) พร้อมตัวส่งสัญญาณตรวจจับ Overflow</li>
+              <li><em>Registers:</em> หน่วยความจำความเร็วสูงมากที่ฝังอยู่ใน CPU เพื่อเก็บค่าขณะคำนวณ เช่น PC (Program Counter ชี้คำสั่งถัดไป), IR (Instruction Register เก็บคำสั่งปัจจุบัน), MAR (Memory Address Register), MBR (Memory Buffer Register), AC (Accumulator)</li>
+            </ul>
+          </li>
+          <li><strong>วงรอบคำสั่ง (Machine / Instruction Cycle):</strong>
+            <ol>
+              <li><em>Fetch (ดึงคำสั่ง):</em> นำคำสั่งจากหน่วยความจำ RAM ตามที่อยู่ PC ชี้ มาเก็บใน IR</li>
+              <li><em>Decode (ถอดรหัส):</em> CU ตีความ Opcode ว่าคำสั่งนี้คืออะไรและต้องใช้ข้อมูลใด</li>
+              <li><em>Execute (ประมวลผล):</em> ALU หรือโมดูลที่เกี่ยวข้องทำงานตามคำสั่ง</li>
+              <li><em>Store/Writeback (บันทึกผล):</em> บันทึกผลลัพธ์กลับลงสู่ Register หรือ Main Memory</li>
+            </ol>
+          </li>
+          <li><strong>ระบบบัส (System Bus):</strong> Data Bus (สายส่งข้อมูล - แบบสองทิศทาง Bidirectional), Address Bus (สายระบุตำแหน่งหน่วยความจำ - ทิศทางเดียว Unidirectional), Control Bus (สายสัญญาณควบคุมคำสั่งและ Clock)</li>
+          <li><strong>ลำดับชั้นหน่วยความจำ (Memory Hierarchy):</strong> เรียงจากเร็วสุด/แพงสุด/ความจุน้อย ไปหาช้าสุด/ถูกสุด/ความจุมาก: CPU Registers &rarr; Cache (L1, L2, L3) &rarr; Main Memory (RAM: SRAM/DRAM, ROM) &rarr; Secondary Storage (NVMe SSD, HDD)</li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>Von Neumann Triad:</strong> CPU datapath, main volatile memory, and peripheral I/O linked via system buses.</li>
+          <li><strong>Internal CPU Subsystems:</strong> Control Unit (instruction decoder and timing dispatch), ALU (arithmetic/logic operations), and high-speed dedicated Registers (PC, IR, MAR, MBR, Accumulator).</li>
+          <li><strong>4-Phase Machine Cycle:</strong> Fetch &rarr; Decode &rarr; Execute &rarr; Writeback/Store.</li>
+          <li><strong>System Bus Architecture:</strong> Bidirectional Data Bus, unidirectional Address Bus, and synchronous Control Bus.</li>
+          <li><strong>Memory Latency Pyramid:</strong> CPU Registers (sub-nanosecond) &rarr; L1/L2/L3 Cache &rarr; Dynamic RAM &rarr; Non-volatile secondary storage (NVMe/SSD/HDD).</li>
+        </ul>
+      </div>
+
+      <div class="subtopic-grid">
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #f59e0b;">Architecture</span>
+          <div class="subtopic-title">The Von Neumann Bottleneck</div>
+          <p class="subtopic-desc lang-th">
+            การที่ CPU มีความเร็วในการประมวลผลสูงกว่าอัตราการส่งข้อมูลผ่านบัสของหน่วยความจำหลักมาก ก่อให้เกิดปัญหาคอขวด ซึ่งแก้ไขได้ด้วยการใส่หน่วยความจำแคช (Cache Memory) หลายระดับไว้ในตัว CPU
+          </p>
+          <p class="subtopic-desc lang-en">
+            The throughput disparity between high-frequency processors and slower memory buses forms the classic memory wall, mitigated by tiered CPU cache buffers.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #f59e0b;">Execution</span>
+          <div class="subtopic-title">Instruction Cycle Pipeline</div>
+          <p class="subtopic-desc lang-th">
+            วงรอบ Fetch-Decode-Execute-Store เกิดขึ้นนับพันล้านรอบต่อวินาที (ตามสัญญาณนาฬิกา GHz) ทำให้คอมพิวเตอร์สามารถรันคำสั่งโปรแกรมที่ซับซ้อนได้อย่างรวดเร็วและต่อเนื่อง
+          </p>
+          <p class="subtopic-desc lang-en">
+            Billions of Fetch-Decode-Execute iterations occur synchronously per second, driven by processor crystal oscillators rated in gigahertz (GHz).
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #f59e0b;">Semiconductor</span>
+          <div class="subtopic-title">SRAM vs. DRAM Architecture</div>
+          <p class="subtopic-desc lang-th">
+            SRAM (ใช้ทรานซิสเตอร์ 6 ตัว ไม่ต้องรีเฟรชข้อมูล เร็วมากแต่แพง ใช้ทำ Cache) แตกต่างจาก DRAM (ใช้ตัวเก็บประจุ ต้องรีเฟรชตลอดเวลา จุได้มาก ราคาถูก ใช้ทำ RAM หลัก)
+          </p>
+          <p class="subtopic-desc lang-en">
+            Static RAM (fast, expensive flip-flops utilized in CPU cache) versus Dynamic RAM (dense, capacitor-based memory cells requiring periodic charge refresh).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- CHAPTER 4: Computer Networks -->
+    <!-- ============================================== -->
+    <section class="topic-section" id="ch4">
+      <div class="topic-header">
+        <div class="topic-number-badge" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">04</div>
+        <div>
+          <h2>
+            <span class="lang-th">บทที่ 4 : ระบบเครือข่ายคอมพิวเตอร์ (Computer Networks)</span>
+            <span class="lang-en">Chapter 4: Data Communication &amp; Computer Networks</span>
+          </h2>
+          <span class="lang-th">การสื่อสารข้อมูล แบบจำลอง OSI 7 เลเยอร์ สื่อกลางส่งสัญญาณ และโทโพโลยีเครือข่าย</span>
+          <span class="lang-en">Telecommunication fundamentals, OSI 7-layer stack, physical transmission media, and topologies</span>
+        </div>
+      </div>
+
+      <p class="topic-intro-p lang-th">
+        <strong>เครือข่ายคอมพิวเตอร์ (Computer Network)</strong> เกิดจากการนำอุปกรณ์คอมพิวเตอร์ตั้งแต่สองเครื่องขึ้นไปมาเชื่อมต่อกันเพื่อแลกเปลี่ยนข้อมูลและใช้ทรัพยากรร่วมกัน บทเรียนนี้ครอบคลุมองค์ประกอบพื้นฐานของการสื่อสาร สื่อกลางแบบมีสาย (UTP/STP, Fiber-Optic) และไร้สาย (Wi-Fi, Cellular, Satellite), โทโพโลยีเครือข่าย และแบบจำลองอ้างอิง <strong>OSI 7-Layer Model</strong> พร้อมบทบาทของอุปกรณ์ เช่น Switch และ Router
+      </p>
+      <p class="topic-intro-p lang-en">
+        <strong>Computer Networks</strong> interconnect compute nodes to exchange packets and share distributed resources. This module analyzes fundamental communication pipelines, guided media (Twisted-pair, Optical fiber), unguided wireless spectrums, topological structures, the conceptual <strong>OSI 7-Layer Reference Model</strong>, and packet routing devices.
+      </p>
+
+      <div class="summary-key-points" style="border-left: 3px solid #06b6d4;">
+        <strong class="lang-th">สาระสำคัญและหลักการในบทที่ 4:</strong>
+        <strong class="lang-en">Core Principles &amp; Takeaways in Chapter 4:</strong>
+        <ul class="lang-th">
+          <li><strong>5 องค์ประกอบของการสื่อสาร:</strong> ผู้ส่ง (Sender), ผู้รับ (Receiver), สื่อกลาง (Medium), ข้อมูลข่าวสาร (Message), และข้อตกลงร่วมกัน (Protocol)</li>
+          <li><strong>ทิศทางการส่งสัญญาณ:</strong> Simplex (ทิศทางเดียว เช่น สัญญาณวิทยุกระจายเสียง), Half-Duplex (สลับกันส่งคนละครั้ง เช่น วิทยุสื่อสาร Walkie-Talkie), Full-Duplex (ส่งรับได้พร้อมกันสองทิศทาง เช่น การคุยโทรศัพท์ หรือสาย LAN แบบ Full-duplex)</li>
+          <li><strong>แบบจำลอง OSI Model 7 เลเยอร์:</strong>
+            <ol>
+              <li><em>Layer 1 - Physical:</em> ส่งบิตข้อมูลดิบทางกายภาพ (สายสัญญาณ, แรงดันไฟฟ้า)</li>
+              <li><em>Layer 2 - Data Link:</em> จัดการเฟรมข้อมูล (Frames), ตรวจจับความผิดพลาด, ระบุที่อยู่ฮาร์ดแวร์ด้วย <strong>MAC Address</strong></li>
+              <li><em>Layer 3 - Network:</em> กำหนดเส้นทางการส่งข้อมูล (Routing) ด้วย <strong>IP Address</strong> และ Packet</li>
+              <li><em>Layer 4 - Transport:</em> ควบคุมการส่งข้อมูลแบบ End-to-End (TCP เชื่อถือได้ vs UDP เน้นความเร็ว)</li>
+              <li><em>Layer 5 - Session:</em> ควบคุมและรักษาเซสชันการเชื่อมต่อระหว่างแอปพลิเคชัน</li>
+              <li><em>Layer 6 - Presentation:</em> การแปลงฟอร์แมตข้อมูล การบีบอัด และการเข้ารหัส (Encryption / Decryption)</li>
+              <li><em>Layer 7 - Application:</em> ส่วนที่ติดต่อกับผู้ใช้และแอปพลิเคชันโดยตรง เช่น HTTP, DNS, FTP, SMTP</li>
+            </ol>
+          </li>
+          <li><strong>สื่อกลางส่งข้อมูล:</strong> สายคู่ตีเกลียว UTP/STP (ราคาประหยัด ใช้ทั่วไปใน LAN), สายโคแอกเชียล (Coaxial), สายใยแก้วนำแสง (Fiber-Optic ส่งด้วยสัญญาณแสง เร็วสูง ไม่โดนกวนด้วยคลื่นแม่เหล็ก), และสื่อไร้สาย (Radio Wave, Microwave, Satellite, Cellular 4G/5G)</li>
+          <li><strong>โทโพโลยีเครือข่าย:</strong> Star (ต่อเข้า Switch กลาง - ยอดนิยมที่สุด หากสายใดหลุดเครื่องอื่นยังใช้งานได้), Mesh (ต่อถึงกันทุกเครื่อง - ปลอดภัยทนทานสูงสุด), Ring (ต่อวนเป็นวงกลม), Bus (ใช้สายหลักร่วมกัน มี Terminator ที่ปลายสาย)</li>
+          <li><strong>การเปรียบเทียบอุปกรณ์เครือข่าย:</strong> Hub (L1 ไม่กรองข้อมูล ส่งหาทุกพอร์ต), Switch (L2 อ่าน MAC Address ส่งเฉพาะพอร์ตปลายทาง), Router (L3 อ่าน IP Address หาเส้นทางเชื่อมต่อข้ามเครือข่าย)</li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>Communication Quintet:</strong> Sender, Receiver, Medium, Message payload, and Protocol specification.</li>
+          <li><strong>Transmission Duplexity:</strong> Simplex (unidirectional), Half-Duplex (alternating), Full-Duplex (simultaneous bidirectional).</li>
+          <li><strong>OSI 7-Layer Hierarchy:</strong> Physical (bits) &rarr; Data Link (MAC frames) &rarr; Network (IP packets) &rarr; Transport (TCP/UDP segments) &rarr; Session &rarr; Presentation (encoding) &rarr; Application (user protocols).</li>
+          <li><strong>Physical Media:</strong> Copper twisted-pair (UTP/STP), Coaxial, Total-internal-reflection Fiber Optic, and RF unguided spectrums.</li>
+          <li><strong>Network Topologies:</strong> Star (dominant centralized switch topology), Full Mesh (maximum fault tolerance), Ring, and Bus.</li>
+          <li><strong>Hardware Separation:</strong> Layer 1 Hubs broadcast to all ports; Layer 2 Switches direct frames by MAC address; Layer 3 Routers forward packets across subnets via IP routing tables.</li>
+        </ul>
+      </div>
+
+      <div class="subtopic-grid">
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #06b6d4;">Stack</span>
+          <div class="subtopic-title">OSI 7-Layer Encapsulation</div>
+          <p class="subtopic-desc lang-th">
+            การส่งข้อมูลลงมาตามเลเยอร์จะมีการห่อหุ้มข้อมูล (Encapsulation) โดยเติม Header และ Trailer ในแต่ละชั้น เพื่อให้อุปกรณ์ปลายทางสามารถถอดรหัส (Decapsulation) ได้อย่างถูกต้อง
+          </p>
+          <p class="subtopic-desc lang-en">
+            Data travels down protocol stacks via encapsulation, appending specific headers (L4 TCP port, L3 IP address, L2 MAC address) before physical transmission.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #06b6d4;">Media</span>
+          <div class="subtopic-title">Fiber-Optic Mechanics</div>
+          <p class="subtopic-desc lang-th">
+            สายไฟเบอร์ออปติกใช้หลักการสะท้อนกลับหมดของแสง (Total Internal Reflection) ภายในแกนแก้ว (Core) ทำให้ส่งข้อมูลได้เร็วระดับกิกะบิตและปลอดภัยจากการถูกดักฟังสัญญาณคลื่นแม่เหล็ก
+          </p>
+          <p class="subtopic-desc lang-en">
+            Optical fibers propagate photons via total internal reflection through silica glass cores, providing immune resistance to electromagnetic interference (EMI).
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #06b6d4;">Hardware</span>
+          <div class="subtopic-title">Switch (L2) vs. Router (L3)</div>
+          <p class="subtopic-desc lang-th">
+            Switch ทำงานในระดับเครือข่ายท้องถิ่น (LAN) โดยอาศัยตาราง MAC Address Table ขณะที่ Router ทำหน้าที่เลือกเส้นทางเชื่อมต่อหลายเครือข่าย (WAN/Internet) เข้าด้วยกันด้วย IP Address
+          </p>
+          <p class="subtopic-desc lang-en">
+            Switches manage local collision domains using Layer 2 MAC learning tables, while Routers establish internetwork boundaries using Layer 3 IP routing algorithms.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- CHAPTER 5: The Internet, Web Architecture & Cloud -->
+    <!-- ============================================== -->
+    <section class="topic-section" id="ch5">
+      <div class="topic-header">
+        <div class="topic-number-badge" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">05</div>
+        <div>
+          <h2>
+            <span class="lang-th">บทที่ 5 : ระบบอินเทอร์เน็ต เวิลด์ไวด์เว็บ และเทคโนโลยีคลาวด์ (Internet, Web &amp; Cloud Technologies)</span>
+            <span class="lang-en">Chapter 5: The Internet, Web Architecture &amp; Cloud Computing</span>
+          </h2>
+          <span class="lang-th">วิวัฒนาการอินเทอร์เน็ต ชุดโพรโทคอล TCP/IP เลขไอพี สถาปัตยกรรมเว็บ และบริการคลาวด์</span>
+          <span class="lang-en">ARPANET to modern web, TCP/IP suite, IPv4/IPv6 addressing, DNS, HTTP/S, and cloud service models</span>
+        </div>
+      </div>
+
+      <p class="topic-intro-p lang-th">
+        ต่อยอดจากระบบเครือข่ายสู่ <strong>เครือข่ายอินเทอร์เน็ต (The Internet)</strong> ซึ่งเป็นเครือข่ายของเครือข่าย (Network of Networks) ที่ครอบคลุมทั่วโลก บทเรียนนี้เจาะลึกวิวัฒนาการจากโครงการวิจัย ARPANET สู่มาตรฐานชุดโพรโทคอล <strong>TCP/IP</strong>, ระบบกำหนดหมายเลขที่อยู่ (IPv4 และ IPv6), การแปลงชื่อโดเมน (DNS), สถาปัตยกรรมเว็บ <strong>Client-Server (HTTP/HTTPS)</strong> และการประยุกต์ใช้บริการคลาวด์คอมพิวติง (Cloud Computing) ในการพัฒนาซอฟต์แวร์
+      </p>
+      <p class="topic-intro-p lang-en">
+        Expanding network fundamentals into the global <strong>Internet</strong>, this chapter details the technological leap from military ARPANET research to the globally unified <strong>TCP/IP protocol suite</strong>. It explores IPv4 and IPv6 address allocation, Domain Name Resolution (DNS), stateless <strong>Client-Server (HTTP/HTTPS)</strong> web lifecycles, and modern Cloud Computing paradigms.
+      </p>
+
+      <div class="summary-key-points" style="border-left: 3px solid #8b5cf6;">
+        <strong class="lang-th">สาระสำคัญและหลักการในบทที่ 5:</strong>
+        <strong class="lang-en">Core Principles &amp; Takeaways in Chapter 5:</strong>
+        <ul class="lang-th">
+          <li><strong>กำเนิดและสถาปัตยกรรม TCP/IP:</strong> วิวัฒนาการจาก ARPANET สู่โมเดล 4 ชั้นของ TCP/IP (Network Interface, Internet, Transport, Application) ซึ่งเป็นกระดูกสันหลังของอินเทอร์เน็ตสากล</li>
+          <li><strong>ระบบหมายเลขที่อยู่ (IP Addressing):</strong>
+            <ul>
+              <li><em>IPv4 (32 บิต):</em> แสดงในรูปแบบทศนิยม 4 ชุดคั่นด้วยจุด (Dotted-Decimal เช่น <code>202.44.40.199</code> เซิร์ฟเวอร์ของภาควิชา) มีพื้นที่จำกัดประมาณ 4.3 พันล้านหมายเลข</li>
+              <li><em>IPv6 (128 บิต):</em> แสดงในรูปแบบเลขฐานสิบหก 8 กลุ่มคั่นด้วยโคลอน (Hexadecimal เช่น <code>2001:0db8::1</code>) รองรับอุปกรณ์ IoT มหาศาล</li>
+              <li><em>Private IP &amp; NAT:</em> ไอพีภายในองค์กร (เช่น <code>192.168.x.x</code>, <code>10.x.x.x</code>) โดยมีเราเตอร์ทำ NAT (Network Address Translation) แปลงเป็น Public IP เพื่อออกสู่อินเทอร์เน็ต</li>
+            </ul>
+          </li>
+          <li><strong>ระบบชื่อโดเมน (DNS) และโครงสร้าง URL:</strong>
+            <ul>
+              <li>DNS ทำหน้าที่แปลงชื่อที่มนุษย์จำง่าย เช่น <code>cs.kmutnb.ac.th</code> เป็นหมายเลข IP ของโฮสต์</li>
+              <li>โครงสร้าง URL: <code>https://</code> (Protocol) + <code>project.cs.kmutnb.ac.th</code> (Domain/Host) + <code>:443</code> (Port) + <code>/~std/index.php</code> (Path/Resource)</li>
+            </ul>
+          </li>
+          <li><strong>สถาปัตยกรรมเว็บและการสื่อสาร Client-Server:</strong> Web Browser (Client) ส่ง <code>HTTP Request</code> ไปยัง Apache/Nginx (Server) และรับ <code>HTTP Response</code> (HTML, CSS, JS, JSON) พร้อมรหัสสถานะ: 200 OK (สำเร็จ), 301/302 (Redirect), 404 (Not Found), 500 (Internal Server Error)</li>
+          <li><strong>โมเดลบริการ Cloud Computing:</strong>
+            <ul>
+              <li><em>IaaS (Infrastructure as a Service):</em> เช่าทรัพยากรฮาร์ดแวร์เสมือน เช่น CPU, RAM, Storage (AWS EC2, Google Compute Engine)</li>
+              <li><em>PaaS (Platform as a Service):</em> เช่าแพลตฟอร์มพร้อมสภาพแวดล้อมสำหรับ Deploy โค้ดและจัดการฐานข้อมูล (Firebase, Vercel, Heroku)</li>
+              <li><em>SaaS (Software as a Service):</em> ซอฟต์แวร์พร้อมใช้งานผ่านเบราว์เซอร์โดยตรง (Google Workspace, Microsoft 365, Canva)</li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>Internet Backbone:</strong> The 4-layer TCP/IP architectural model (Network Interface, Internet IP, Transport TCP/UDP, Application) orchestrating packet routing.</li>
+          <li><strong>IP Addressing Systems:</strong> IPv4 (32-bit dotted notation with 4.3 billion exhaustion limits) vs IPv6 (128-bit hexadecimal addressing space for IoT ubiquity), combined with NAT private subnet routing.</li>
+          <li><strong>Domain Name System (DNS):</strong> Distributed hierarchical name servers resolving fully qualified domain names (FQDN) to numeric host destinations.</li>
+          <li><strong>Stateless Client-Server Web:</strong> HTTP/HTTPS request-response cycles, request verbs (GET, POST), and standard status families (2xx success, 3xx redirect, 4xx client errors, 5xx server exceptions).</li>
+          <li><strong>Cloud Computing Taxonomy:</strong> IaaS (compute/storage infrastructure), PaaS (managed application runtimes and databases), and SaaS (turnkey end-user web applications).</li>
+        </ul>
+      </div>
+
+      <div class="subtopic-grid">
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #8b5cf6;">Protocol</span>
+          <div class="subtopic-title">IPv4 Exhaustion &amp; IPv6</div>
+          <p class="subtopic-desc lang-th">
+            การเติบโตอย่างรวดเร็วของสมาร์ตโฟนและอุปกรณ์ IoT ทำให้อินเทอร์เน็ตต้องเปลี่ยนผ่านสู่ IPv6 ที่มีพื้นที่ระบุที่อยู่มากถึง 2<sup>128</sup> หมายเลข ซึ่งเพียงพอต่อความต้องการอย่างถาวร
+          </p>
+          <p class="subtopic-desc lang-en">
+            Global IPv4 address pool depletion necessitated IPv6 adoption, providing 340 undecillion unique IP addresses to accommodate billions of connected IoT devices.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #8b5cf6;">Web Engine</span>
+          <div class="subtopic-title">HTTP/HTTPS &amp; SSL/TLS</div>
+          <p class="subtopic-desc lang-th">
+            HTTPS เพิ่มชั้นความปลอดภัยด้วยการเข้ารหัสข้อมูลผ่าน TLS/SSL ป้องกันการดักจับรหัสผ่านหรือข้อมูลส่วนบุคคลระหว่างทางระหว่างเบราว์เซอร์กับเว็บเซิร์ฟเวอร์
+          </p>
+          <p class="subtopic-desc lang-en">
+            HTTPS encrypts HTTP plaintext payloads using TLS certificates, shielding sensitive passwords and session cookies from intermediate network sniffing.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #8b5cf6;">Cloud</span>
+          <div class="subtopic-title">Cloud Service Tiers</div>
+          <p class="subtopic-desc lang-th">
+            การประมวลผลบนคลาวด์ช่วยให้องค์กรไม่ต้องลงทุนสร้าง Data Center เอง โดยสามารถเลือกใช้ตามระดับความรับผิดชอบตั้งแต่โครงสร้างพื้นฐาน (IaaS), แพลตฟอร์มรันโค้ด (PaaS), ไปจนถึงซอฟต์แวร์สำเร็จ (SaaS)
+          </p>
+          <p class="subtopic-desc lang-en">
+            Cloud computing replaces on-premise physical infrastructure with on-demand elasticity, structured across IaaS, PaaS, and SaaS shared-responsibility tiers.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- CHAPTER 6: Operating System -->
+    <!-- ============================================== -->
+    <section class="topic-section" id="ch6">
+      <div class="topic-header">
+        <div class="topic-number-badge" style="background: rgba(236, 72, 153, 0.1); color: #ec4899;">06</div>
+        <div>
+          <h2>
+            <span class="lang-th">บทที่ 6 : ระบบปฏิบัติการคอมพิวเตอร์ (Operating System)</span>
+            <span class="lang-en">Chapter 6: Computer Operating Systems &amp; Linux CLI</span>
+          </h2>
+          <span class="lang-th">ซอฟต์แวร์ระบบ การจัดการโปรเซส หน่วยความจำเสมือน และคำสั่งยูนิกซ์/ลินุกซ์</span>
+          <span class="lang-en">System software kernel, process scheduling, virtual memory paging, and Unix/Linux CLI environments</span>
+        </div>
+      </div>
+
+      <p class="topic-intro-p lang-th">
+        <strong>ระบบปฏิบัติการ (Operating System: OS)</strong> ทำหน้าที่เป็นซอฟต์แวร์ระบบตัวกลาง (Intermediary) จัดสรรและควบคุมทรัพยากรฮาร์ดแวร์เพื่อให้บริการแก่โปรแกรมประยุกต์และผู้ใช้ บทเรียนนี้ครอบคลุมวิวัฒนาการของระบบปฏิบัติการ, วงจรชีวิต 5 สถานะของโปรเซส, อัลกอริทึมจัดตารางเวลา CPU, การจัดการหน่วยความจำแบบ Paging และ Virtual Memory ตลอดจนการสั่งการระบบ <strong>Linux CentOS Stream 9</strong> ผ่าน Bash Shell
+      </p>
+      <p class="topic-intro-p lang-en">
+        The <strong>Operating System (OS)</strong> serves as the intermediary supervisor managing CPU, memory, and storage resources for concurrent user processes. This chapter details OS architectural evolution, 5-state process lifecycles, CPU scheduling heuristics, virtual memory paging mechanics, and POSIX Bash shell commands executed on departmental <strong>CentOS Stream 9</strong> servers.
+      </p>
+
+      <div class="summary-key-points" style="border-left: 3px solid #ec4899;">
+        <strong class="lang-th">สาระสำคัญและหลักการในบทที่ 6:</strong>
+        <strong class="lang-en">Core Principles &amp; Takeaways in Chapter 6:</strong>
+        <ul class="lang-th">
+          <li><strong>บทบาทของซอฟต์แวร์:</strong> แบ่งเป็น <em>System Software</em> (ซอฟต์แวร์ระบบ เช่น OS, Device Drivers, Utilities) และ <em>Application Software</em> (ซอฟต์แวร์ประยุกต์ เช่น Web Browser, Text Editor, DBMS)</li>
+          <li><strong>วิวัฒนาการของระบบปฏิบัติการ:</strong> Batch Systems (ส่งคำสั่งประมวลผลเป็นชุด) &rarr; Buffering (บัฟเฟอร์พักข้อมูล) &rarr; Spooling (คิวงานเข้าดิสก์ เช่น Print spooler) &rarr; Multiprogramming (รันหลายโปรแกรมพร้อมกันใน RAM) &rarr; Time-Sharing (แบ่งเวลา CPU ให้ผู้ใช้หลายคน) &rarr; Distributed/Parallel Systems</li>
+          <li><strong>การจัดการโปรเซส (Process Management):</strong>
+            <ul>
+              <li><em>วงจรชีวิต 5 สถานะ:</em> New (สร้างขึ้น) &rarr; Ready (พร้อมรันรอ CPU) &rarr; Running (กำลังประมวลผลบน CPU) &rarr; Waiting/Blocked (รอ I/O หรือเหตุการณ์) &rarr; Terminated (สิ้นสุดการทำงาน)</li>
+              <li><em>อัลกอริทึมจัดเวลา CPU (Scheduling):</em> FCFS/FIFO (มาก่อนได้ก่อน), Round Robin (สลับเวลาตาม Quantum Time), SJF (Shortest Job First ทำงานสั้นก่อน)</li>
+              <li><em>สภาวะติดหล่ม (Deadlock):</em> สถานการณ์ที่โปรเซสสองตัวต่างรอคอยทรัพยากรซึ่งกันและกันจนไม่มีโปรเซสใดทำงานต่อไปได้</li>
+            </ul>
+          </li>
+          <li><strong>การจัดการหน่วยความจำ (Memory Management):</strong> Fixed/Dynamic Partitioning, การแบ่งหน้า (Paging), และหน่วยความจำเสมือน (Virtual Memory) ซึ่งใช้พื้นที่ดิสก์ (Swap) มาช่วยขยายขีดความสามารถของ RAM เมื่อเกิด Page Fault</li>
+          <li><strong>ระบบปฏิบัติการ Unix / Linux และคำสั่งพื้นฐาน:</strong>
+            <ul>
+              <li><code>ls -la</code> : แสดงรายชื่อไฟล์พร้อมสิทธิ์และไฟล์ซ่อน</li>
+              <li><code>cd [dir]</code> : เปลี่ยนไดเรกทอรีการทำงาน</li>
+              <li><code>mkdir [name]</code> : สร้างไดเรกทอรีใหม่ เช่น <code>public_html</code></li>
+              <li><code>chmod [mode] [file]</code> : กำหนดสิทธิ์การเข้าถึงไฟล์ (เช่น <code>chmod 755 index.php</code> อนุญาตให้อ่านและรันได้)</li>
+              <li><code>cat [file]</code> : แสดงเนื้อหาไฟล์ในเทอร์มินัล</li>
+              <li><code>ps -ef</code> : ตรวจสอบโปรเซสที่กำลังทำงานในระบบ</li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>Software Duality:</strong> System Software (low-level OS mediation and device drivers) vs Application Software (user-facing applications).</li>
+          <li><strong>OS Generational Progression:</strong> Batch processing &rarr; Spooling queues &rarr; Multiprogramming &rarr; Time-sharing slices &rarr; Distributed parallel computing.</li>
+          <li><strong>Process Lifecycle &amp; Scheduling:</strong> New &rarr; Ready &rarr; Running &rarr; Waiting/Blocked &rarr; Terminated state transitions managed by PCB data structures; FCFS, Round Robin, and SJF scheduling; Deadlock conditions.</li>
+          <li><strong>Memory Architectures:</strong> Memory partitioning, virtual memory address translation, page tables, and disk swap backing stores.</li>
+          <li><strong>POSIX Shell Environment:</strong> Core CLI tooling commands: <code>ls</code>, <code>cd</code>, <code>mkdir</code>, <code>chmod</code> (permission flags: read/write/execute), <code>cat</code>, and <code>ps</code>.</li>
+        </ul>
+      </div>
+
+      <div class="subtopic-grid">
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #ec4899;">Kernel</span>
+          <div class="subtopic-title">5-State Process Machine</div>
+          <p class="subtopic-desc lang-th">
+            ระบบปฏิบัติการสลับการทำงานระหว่างโปรเซสด้วยการทำ Context Switching โดยบันทึกสถานะลงใน Process Control Block (PCB) เพื่อให้ผู้ใช้รู้สึกเหมือนโปรแกรมทำงานพร้อมกัน
+          </p>
+          <p class="subtopic-desc lang-en">
+            Rapid context switching mediated by Process Control Blocks (PCBs) gives users the seamless illusion of parallel multi-tasking on single processor cores.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #ec4899;">Paging</span>
+          <div class="subtopic-title">Virtual Memory Paging</div>
+          <p class="subtopic-desc lang-th">
+            ระบบแบ่งหน่วยความจำเป็นหน้าขนาดเท่ากัน (Pages) และจับคู่กับพื้นที่จริง (Frames) ใน RAM หากหน้าที่ต้องการไม่อยู่ใน RAM จะเกิด Page Fault และดึงข้อมูลจากดิสก์ Swap เข้ามาแทน
+          </p>
+          <p class="subtopic-desc lang-en">
+            Virtual memory maps contiguous logical address pages into non-contiguous physical RAM frames, loading missing pages from disk storage upon page faults.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #ec4899;">CLI</span>
+          <div class="subtopic-title">Linux Permissions (chmod)</div>
+          <p class="subtopic-desc lang-th">
+            การกำหนดสิทธิ์ใน Linux แบ่งเป็น User, Group, Others ด้วยสิทธิ์ r (อ่าน=4), w (เขียน=2), x (รัน=1) โดยคำสั่ง <code>chmod 755</code> ทำให้เว็บเซิร์ฟเวอร์อ่านและรันไฟล์ PHP ได้อย่างถูกต้อง
+          </p>
+          <p class="subtopic-desc lang-en">
+            POSIX octal permission triplets (r=4, w=2, x=1) regulate filesystem isolation, ensuring web daemon engines like Apache can execute <code>755</code> scripts securely.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- CHAPTER 7: Database Systems & SQL -->
+    <!-- ============================================== -->
+    <section class="topic-section" id="ch7">
+      <div class="topic-header">
+        <div class="topic-number-badge" style="background: rgba(20, 184, 166, 0.1); color: #14b8a6;">07</div>
+        <div>
+          <h2>
+            <span class="lang-th">บทที่ 7 : ระบบฐานข้อมูลและการจัดการข้อมูล (Database Systems &amp; SQL)</span>
+            <span class="lang-en">Chapter 7: Database Management Systems &amp; Relational SQL</span>
+          </h2>
+          <span class="lang-th">จากระบบแฟ้มข้อมูลสู่ฐานข้อมูลเชิงสัมพันธ์ สถาปัตยกรรม ANSI/SPARC และคำสั่ง SQL</span>
+          <span class="lang-en">File-system bottlenecks, RDBMS principles, ANSI/SPARC 3-tier model, and relational SQL</span>
+        </div>
+      </div>
+
+      <p class="topic-intro-p lang-th">
+        การจัดเก็บข้อมูลด้วยระบบแฟ้มข้อมูลแบบดั้งเดิม (File-based System) มักประสบปัญหาข้อมูลซ้ำซ้อนและไม่สอดคล้องกัน จึงเกิดการพัฒนาระบบ <strong>ระบบจัดการฐานข้อมูล (Database Management System: DBMS)</strong> ขึ้น บทเรียนนี้ครอบคลุมสถาปัตยกรรม 3 ระดับของฐานข้อมูล, แบบจำลองเชิงสัมพันธ์ (Relational Model), การกำหนดคีย์ (Primary Key, Foreign Key, Composite Key) และภาษา <strong>SQL</strong> ที่เชื่อมโยงสู่ระบบฐานข้อมูล MariaDB และแบบฝึกหัด Lab 1–5 ของวิชานี้
+      </p>
+      <p class="topic-intro-p lang-en">
+        Legacy file-based storage suffered severe data anomalies and redundancy, catalyzing the engineering of <strong>Database Management Systems (DBMS)</strong>. This module details the ANSI/SPARC 3-tier data abstraction architecture, relational database theory (Tables, Tuples, Keys), and standard declarative <strong>SQL</strong> applied directly within the course's MariaDB database laboratories.
+      </p>
+
+      <div class="summary-key-points" style="border-left: 3px solid #14b8a6;">
+        <strong class="lang-th">สาระสำคัญและหลักการในบทที่ 7:</strong>
+        <strong class="lang-en">Core Principles &amp; Takeaways in Chapter 7:</strong>
+        <ul class="lang-th">
+          <li><strong>ข้อจำกัดของระบบแฟ้มข้อมูลดั้งเดิม:</strong> ข้อมูลซ้ำซ้อน (Data Redundancy), ข้อมูลไม่สอดคล้องกันเมื่ออัปเดต (Data Inconsistency), ความยากในการเข้าถึงข้อมูลจากหลายโปรแกรม (Data Isolation), และขาดระบบรักษาความปลอดภัยระดับแถวข้อมูล</li>
+          <li><strong>สถาปัตยกรรมฐานข้อมูล 3 ระดับ (ANSI/SPARC):</strong>
+            <ul>
+              <li><em>External Level (มุมมองภายนอก):</em> วิวหรือหน้าจอข้อมูลที่นำเสนอแก่ผู้ใช้งานแต่ละกลุ่ม</li>
+              <li><em>Conceptual Level (มุมมองตรรกะ):</em> โครงสร้างตาราง เอนทิตี ความสัมพันธ์ (ERD) และข้อกำหนดความถูกต้องทั้งหมดของฐานข้อมูล</li>
+              <li><em>Internal Level (มุมมองกายภาพ):</em> โครงสร้างการจัดเก็บบิตข้อมูล ไฟล์ดิสก์ ดัชนี (Index) ภายในฮาร์ดแวร์จริง</li>
+              <li><em>ประโยชน์:</em> ก่อให้เกิดความเป็นอิสระของข้อมูล (Data Independence) ทั้งทางกายภาพและเชิงตรรกะ</li>
+            </ul>
+          </li>
+          <li><strong>คำศัพท์และโครงสร้างฐานข้อมูลเชิงสัมพันธ์ (Relational Model):</strong>
+            <ul>
+              <li><em>Relation (ตาราง):</em> โครงสร้าง 2 มิติที่เก็บข้อมูล</li>
+              <li><em>Tuple / Row:</em> แถวข้อมูลระเบียน 1 รายการ</li>
+              <li><em>Attribute / Column:</em> คุณลักษณะหรือคอลัมน์ของข้อมูล</li>
+              <li><em>Domain:</em> ขอบเขตของค่าข้อมูลที่ถูกต้องในคอลัมน์นั้น</li>
+            </ul>
+          </li>
+          <li><strong>ประเภทของคีย์ (Keys):</strong>
+            <ul>
+              <li><em>Primary Key (PK - คีย์หลัก):</em> คอลัมน์ที่ระบุแถวข้อมูลได้ไม่ซ้ำกัน ห้ามมีค่าว่าง (NOT NULL) เช่น <code>StdID</code> ในตาราง Student</li>
+              <li><em>Foreign Key (FK - คีย์นอก):</em> คอลัมน์ที่ชี้ไปยังคีย์หลักของตารางอื่นเพื่อสร้างความสัมพันธ์ (Referential Integrity) เช่น <code>FacID</code> ในตาราง Student ชี้ไปยังตาราง Faculty</li>
+              <li><em>Composite Primary Key:</em> คีย์หลักที่เกิดจากหลายคอลัมน์รวมกัน เช่น <code>FacID + DepID</code> ในตาราง Department (ประยุกต์ใช้ใน Lab 5)</li>
+            </ul>
+          </li>
+          <li><strong>ภาษา SQL ที่ใช้ในระบบ MariaDB Lab:</strong>
+            <ul>
+              <li><code>Lab 1:</code> คำสั่ง <code>SELECT ... FROM Student;</code> ดึงข้อมูลพื้นฐาน</li>
+              <li><code>Lab 2:</code> คำสั่ง <code>SELECT ... WHERE DepID = '406';</code> กรองข้อมูลตามเงื่อนไข</li>
+              <li><code>Lab 3:</code> คำสั่ง <code>INNER JOIN</code> เชื่อมโยง 2 ตาราง (Student และ Faculty)</li>
+              <li><code>Lab 4:</code> คำสั่ง <code>INNER JOIN</code> เชื่อมโยง 3 ตาราง (Student + GradeStd + Course) เพื่อสร้าง Transcript</li>
+              <li><code>Lab 5:</code> คำสั่ง <code>INNER JOIN</code> ข้ามตารางด้วย Composite Primary Key สองเงื่อนไข (<code>c.FacID = d.FacID AND c.DepID = d.DepID</code>)</li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>File Storage Failure Modes:</strong> Data redundancy duplication, synchronization inconsistency, structural lock-in, and concurrency hazards.</li>
+          <li><strong>ANSI/SPARC 3-Schema Architecture:</strong> External Views &rarr; Conceptual Schema &rarr; Internal Physical Storage, establishing programmatic Data Independence.</li>
+          <li><strong>Relational Algebra Entities:</strong> Relations (tables), Tuples (records), Attributes (fields), and bounded Value Domains.</li>
+          <li><strong>Integrity Keys:</strong> Primary Keys (unique non-null row identification), Foreign Keys (referential linkage constraints), and Composite Keys (compound primary identification demonstrated in Lab 5).</li>
+          <li><strong>Applied SQL in Course Labs:</strong> Relational queries mapping directly to project labs: Basic projection (Lab 1), Predicate filtering (Lab 2), 2-table equi-join (Lab 3), 3-table relational transcript joins (Lab 4), and Composite compound joins (Lab 5).</li>
+        </ul>
+      </div>
+
+      <div class="subtopic-grid">
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #14b8a6;">Architecture</span>
+          <div class="subtopic-title">ANSI/SPARC Data Independence</div>
+          <p class="subtopic-desc lang-th">
+            การแยกสถาปัตยกรรมออกเป็น 3 ระดับ ช่วยให้ผู้ดูแลระบบสามารถปรับปรุงโครงสร้างดิสก์หรือตารางได้โดยไม่ต้องเขียนโค้ดแอปพลิเคชันฝั่งผู้ใช้ใหม่ทั้งหมด
+          </p>
+          <p class="subtopic-desc lang-en">
+            Tiered ANSI/SPARC abstraction decouples physical disk indexing improvements from conceptual application logic, preventing cascading software rewrites.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #14b8a6;">Integrity</span>
+          <div class="subtopic-title">Relational Foreign Keys</div>
+          <p class="subtopic-desc lang-th">
+            Foreign Key บังคับใช้กฎความสมบูรณ์ในการอ้างอิง (Referential Integrity) ป้องกันไม่ให้มีข้อมูลนักศึกษาที่สังกัดคณะที่ไม่มีอยู่จริงในฐานข้อมูล
+          </p>
+          <p class="subtopic-desc lang-en">
+            Foreign key constraints enforce referential integrity, making it syntactically impossible to record orphaned records referencing non-existent parent rows.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #14b8a6;">Applied SQL</span>
+          <div class="subtopic-title">Multi-Table Relational JOINs</div>
+          <p class="subtopic-desc lang-th">
+            คำสั่ง <code>INNER JOIN</code> ช่วยประกอบข้อมูลที่กระจัดกระจายอยู่ในตารางต่างๆ กลับมาแสดงผลเป็นรายงานชิ้นเดียวได้อย่างมีประสิทธิภาพ ดังที่ทำใน Lab 4 และ Lab 5
+          </p>
+          <p class="subtopic-desc lang-en">
+            Relational <code>INNER JOIN</code> operations dynamically assemble normalized tables into consolidated views, as demonstrated across Labs 3, 4, and 5.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- CHAPTER 8: Cyber Security -->
+    <!-- ============================================== -->
+    <section class="topic-section" id="ch8">
+      <div class="topic-header">
+        <div class="topic-number-badge" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">08</div>
+        <div>
+          <h2>
+            <span class="lang-th">บทที่ 8 : ความมั่นคงปลอดภัยทางไซเบอร์ (Cyber Security)</span>
+            <span class="lang-en">Chapter 8: Information Assurance &amp; Cyber Security</span>
+          </h2>
+          <span class="lang-th">เสาหลัก CIA Triad ภัยคุกคาม มัลแวร์ การประเมินความเสี่ยง และการโจมตีเว็บแอปพลิเคชัน</span>
+          <span class="lang-en">CIA Triad security triad, attack vectors, malware taxonomies, and web application defenses</span>
+        </div>
+      </div>
+
+      <p class="topic-intro-p lang-th">
+        ในยุคที่ระบบสารสนเทศกลายเป็นโครงสร้างพื้นฐานสำคัญของทุกองค์กร <strong>ความมั่นคงปลอดภัยทางไซเบอร์ (Cyber Security)</strong> ถือเป็นองค์ความรู้ที่นักพัฒนาซอฟต์แวร์ทุกคนต้องคำนึงถึงเป็นอันดับแรก บทเรียนนี้ครอบคลุมวัตถุประสงค์หลักตามสามเหลี่ยม <strong>CIA Triad</strong>, การประเมินความเสี่ยงทางไซเบอร์, ภัยคุกคามประเภทต่างๆ เช่น Phishing, Ransomware, DDoS, และการโจมตีเว็บแอปพลิเคชันอย่าง SQL Injection พร้อมแนวทางรับมือเชิงลึก
+      </p>
+      <p class="topic-intro-p lang-en">
+        In modern interconnected computing environments, <strong>Cyber Security</strong> represents an essential imperative. This module analyzes security governance anchored by the <strong>CIA Triad</strong>, risk modeling frameworks, social engineering exploits, weaponized malware families (Ransomware, Trojans), distributed network attacks, and web-tier vulnerabilities like SQL Injection.
+      </p>
+
+      <div class="summary-key-points" style="border-left: 3px solid #ef4444;">
+        <strong class="lang-th">สาระสำคัญและหลักการในบทที่ 8:</strong>
+        <strong class="lang-en">Core Principles &amp; Takeaways in Chapter 8:</strong>
+        <ul class="lang-th">
+          <li><strong>3 วัตถุประสงค์หลักตาม CIA Triad:</strong>
+            <ul>
+              <li><em>Confidentiality (การรักษาความลับ):</em> ข้อมูลต้องถูกเข้าถึงได้เฉพาะผู้มีสิทธิ์เท่านั้น ป้องกันด้วย Data Encryption (การเข้ารหัส), การกำหนดสิทธิ์ Access Control และการยืนยันตัวตน</li>
+              <li><em>Integrity (ความถูกต้องครบถ้วน):</em> ข้อมูลต้องไม่ถูกแก้ไข ปลอมแปลง หรือทำลายโดยไม่ได้รับอนุญาต ตรวจสอบด้วย Cryptographic Hashing และ Checksum</li>
+              <li><em>Availability (ความพร้อมใช้งาน):</em> ระบบและบริการต้องพร้อมทำงานตลอดเวลาเมื่อผู้มีสิทธิ์ต้องการใช้งาน ป้องกันด้วย Redundant Hardware, Data Backup และระบบรับมือ DDoS</li>
+              <li><em>Non-Repudiation (การไม่สามารถปฏิเสธความรับผิดชอบได้):</em> กลไกยืนยันว่าผู้กระทำการเป็นผู้ส่งหรือลงมือจริง เช่น ลายมือชื่อดิจิทัล (Digital Signature) หรือ Audit Log</li>
+            </ul>
+          </li>
+          <li><strong>การประเมินความเสี่ยง (Cybersecurity Risk):</strong>
+            <ul>
+              <li>สูตรความเสี่ยง: <code>ความเสี่ยง (Risk) = โอกาสที่จะเกิดขึ้น (Likelihood) &times; ระดับผลกระทบ (Impact)</code></li>
+              <li>ความเสี่ยงเกิดขึ้นเมื่อ <strong>ภัยคุกคาม (Threat)</strong> กระทำต่อ <strong>ช่องโหว่ (Vulnerability)</strong> ของทรัพย์สินสารสนเทศ (Asset)</li>
+            </ul>
+          </li>
+          <li><strong>รูปแบบการโจมตีทางไซเบอร์ยอดนิยม (Cyber Attacks):</strong>
+            <ul>
+              <li><em>Social Engineering &amp; Phishing:</em> การหลอกลวงเหยื่อด้วยจิตวิทยา เช่น อีเมลปลอมหน้าธนาคาร เพื่อหลอกเอา Username/Password หรือ OTP</li>
+              <li><em>Credential Attack:</em> Brute Force (สุ่มรหัสผ่าน) และ Credential Stuffing (นำรหัสผ่านที่รั่วไหลจากเว็บอื่นมาลองล็อกอินซ้ำ)</li>
+              <li><em>Malware (ซอฟต์แวร์มุ่งร้าย):</em> ไวรัส (Virus), หนอนคอมพิวเตอร์ (Worm กระจายตัวข้ามเครือข่ายเองได้), ม้าโทรจัน (Trojan แฝงตัวมากับไฟล์ดี), และ Ransomware (ล็อกเข้ารหัสไฟล์เพื่อเรียกค่าไถ่)</li>
+              <li><em>DoS &amp; DDoS (Denial of Service):</em> ยิงคำขอล้นหลามจากเครื่องคอมพิวเตอร์ผี (Botnet) จำนวนมากจนเครื่องแม่ข่ายล่มและไม่สามารถให้บริการได้</li>
+              <li><em>Man-in-the-Middle (MitM):</em> การดักจับและดัดแปลงข้อมูลขณะกำลังเดินทางบนเครือข่าย Wi-Fi สาธารณะ</li>
+            </ul>
+          </li>
+          <li><strong>การโจมตีเว็บแอปพลิเคชันและมาตรการป้องกัน:</strong>
+            <ul>
+              <li><em>SQL Injection (SQLi):</em> การแทรกคำสั่ง SQL อันตรายผ่านฟอร์มหน้าเว็บเพื่อแอบดูหรือลบฐานข้อมูล ป้องกันด้วยการใช้ <strong>Prepared Statements / Parameterized Queries</strong> ใน PHP</li>
+              <li><em>Cross-Site Scripting (XSS):</em> การฝังโค้ด JavaScript อันตรายลงในหน้าเว็บ ป้องกันด้วยการกรองข้อมูล (Sanitization) และ Escape HTML</li>
+              <li><em>มาตรการป้องกันสากล:</em> การเปิดใช้งาน Multi-Factor Authentication (MFA), ติดตั้ง Web Application Firewall (WAF), และหมั่นอัปเดต Security Patch ของระบบปฏิบัติการ</li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>The CIA Triad Paradigm:</strong> Confidentiality (encryption and role-based access control), Integrity (cryptographic hash digest validation), and Availability (resilient disaster recovery and uptime SLAs). Augmented by Non-Repudiation audit logging.</li>
+          <li><strong>Risk Modeling:</strong> Quantified as <code>Risk = Probability (Likelihood) &times; Magnitude of Damage (Impact)</code> targeting system assets via exposed software vulnerabilities.</li>
+          <li><strong>Exploit Vectors:</strong> Social engineering spear phishing, brute-force credential stuffing, zero-day malware families (Ransomware cryptolockers, self-propagating worms, trojans), and distributed Botnet-driven DDoS amplification.</li>
+          <li><strong>Web-Tier Defenses:</strong> Mitigating SQL Injection through parameterized Prepared Statements; neutralizing Cross-Site Scripting (XSS) via strict context-aware output escaping; and enforcing Multi-Factor Authentication (MFA).</li>
+        </ul>
+      </div>
+
+      <div class="subtopic-grid">
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #ef4444;">Triad</span>
+          <div class="subtopic-title">The CIA Security Triad</div>
+          <p class="subtopic-desc lang-th">
+            เสาหลัก 3 ประการเป็นเข็มทิศในการออกแบบระบบความปลอดภัย โดยระบบต้องรักษาสมดุลระหว่างการรักษาความลับ ความถูกต้อง และความสะดวกในการเรียกใช้งานของผู้ใช้จริง
+          </p>
+          <p class="subtopic-desc lang-en">
+            Information security governance balances Confidentiality, Integrity, and Availability tradeoffs to protect organizational digital assets effectively.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #ef4444;">Web Defense</span>
+          <div class="subtopic-title">SQL Injection Prevention</div>
+          <p class="subtopic-desc lang-th">
+            การไม่นำค่า Input จากผู้ใช้มาต่อสตริง SQL โดยตรง แต่ส่งผ่าน Parameterized Query ถือเป็นแนวทางปฏิบัติที่ดีที่สุดในการปิดช่องโหว่ SQL Injection บน PHP และ MariaDB
+          </p>
+          <p class="subtopic-desc lang-en">
+            Binding query parameters via prepared statements neutralizes SQL injection vulnerabilities by separating executable SQL code from untrusted user inputs.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #ef4444;">Authentication</span>
+          <div class="subtopic-title">Multi-Factor Auth (MFA)</div>
+          <p class="subtopic-desc lang-th">
+            การยืนยันตัวตนหลายปัจจัยโดยรวมสิ่งที่รู้ (รหัสผ่าน) เข้ากับสิ่งที่มี (แอป Authenticator / กุญแจความปลอดภัย) ช่วยป้องกันการเข้าถึงระบบได้แม้รหัสผ่านจะถูกขโมยไปก็ตาม
+          </p>
+          <p class="subtopic-desc lang-en">
+            Multi-factor authentication (MFA) combines multiple authentication factors (knowledge, possession, inherence) to prevent unauthorized account compromise.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- CHAPTER 9: SDLC & Agile Development -->
+    <!-- ============================================== -->
+    <section class="topic-section" id="ch9">
+      <div class="topic-header">
+        <div class="topic-number-badge" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;">09</div>
+        <div>
+          <h2>
+            <span class="lang-th">บทที่ 9 : วงจรชีวิตการพัฒนาระบบและกระบวนการพัฒนาแบบ Agile (SDLC &amp; Agile)</span>
+            <span class="lang-en">Chapter 9: Systems Development Life Cycle &amp; Agile Scrum</span>
+          </h2>
+          <span class="lang-th">กระบวนการพัฒนาระบบสารสนเทศ โมเดล Waterfall และกรอบการทำงาน Agile Scrum ยุคใหม่</span>
+          <span class="lang-en">Information system lifecycles, structured Waterfall phases, and modern Agile Scrum workflows</span>
+        </div>
+      </div>
+
+      <p class="topic-intro-p lang-th">
+        การพัฒนาซอฟต์แวร์ให้ประสบความสำเร็จและมีคุณภาพสูงจำเป็นต้องอาศัยกระบวนการทางวิศวกรรมซอฟต์แวร์ที่รัดกุม บทเรียนนี้ครอบคลุมองค์ประกอบของระบบสารสนเทศ, วงจรชีวิตการพัฒนาระบบ <strong>Systems Development Life Cycle (SDLC)</strong> ทั้ง 7 ขั้นตอน, การศึกษาความเป็นไปได้ (Feasibility Study), การเปรียบเทียบโมเดลแบบเดิม (Waterfall) กับแนวคิดสมัยใหม่อย่าง <strong>Agile Manifesto</strong> และกรอบการทำงาน <strong>Scrum</strong>
+      </p>
+      <p class="topic-intro-p lang-en">
+        Engineering resilient software requires disciplined delivery lifecycles. This module inspects the 5 building blocks of information systems, the formal 7-phase <strong>Systems Development Life Cycle (SDLC)</strong>, feasibility trade-off evaluations, traditional predictive Waterfall limitations, and modern iterative <strong>Agile Manifesto</strong> and <strong>Scrum</strong> team frameworks.
+      </p>
+
+      <div class="summary-key-points" style="border-left: 3px solid #6366f1;">
+        <strong class="lang-th">สาระสำคัญและหลักการในบทที่ 9:</strong>
+        <strong class="lang-en">Core Principles &amp; Takeaways in Chapter 9:</strong>
+        <ul class="lang-th">
+          <li><strong>5 องค์ประกอบของระบบสารสนเทศ (Information System):</strong> ฮาร์ดแวร์ (Hardware), ซอฟต์แวร์ (Software), ข้อมูล (Data), ขั้นตอนการปฏิบัติงาน (Procedures), และบุคลากร (People)</li>
+          <li><strong>วงจรชีวิตพัฒนาระบบ SDLC (7 Phases):</strong>
+            <ol>
+              <li><em>Phase 1 - Planning (การวางแผน):</em> ระบุปัญหา กำหนดวัตถุประสงค์ ขอบเขตโครงการ (Scope) และศึกษาความเป็นไปได้ (Feasibility Study) ด้านเทคนิค เศรษฐศาสตร์ และการปฏิบัติงาน</li>
+              <li><em>Phase 2 - Analysis (การวิเคราะห์ความต้องการ):</em> รวบรวมความต้องการจากผู้ใช้ (Requirements Gathering) และจำแนกเป็น Functional Requirements (ระบบต้องทำอะไรได้) vs Non-Functional Requirements (ประสิทธิภาพ ความปลอดภัย ความเร็ว)</li>
+              <li><em>Phase 3 - Design (การออกแบบ):</em> ออกแบบเชิงสถาปัตยกรรม ออกแบบฐานข้อมูล (ER-Diagram), สถาปัตยกรรมเครือข่าย, และส่วนต่อประสานกับผู้ใช้ (UI/UX Mockups)</li>
+              <li><em>Phase 4 - Development / Implementation (การพัฒนา):</em> เขียนโปรแกรมโค้ด (Coding) ประกอบระบบ และสร้างฐานข้อมูลจริง</li>
+              <li><em>Phase 5 - Testing (การทดสอบระบบ):</em> ทดสอบ Unit Test, Integration Test, System Test, และ Acceptance Test เพื่อหาข้อผิดพลาดก่อนส่งมอบ</li>
+              <li><em>Phase 6 - Deployment (การติดตั้งและเผยแพร่):</em> นำระบบขึ้นสู่สภาพแวดล้อม Production (เช่น อัปโหลดไฟล์ขึ้นเว็บเซิร์ฟเวอร์ CentOS 9 ผ่าน SFTP)</li>
+              <li><em>Phase 7 - Maintenance (การบำรุงรักษา):</em> เฝ้าระวังระบบ แก้ไขข้อบกพร่อง (Bug Fixes) และปรับปรุงฟีเจอร์ตามความต้องการใหม่</li>
+            </ol>
+          </li>
+          <li><strong>การเปรียบเทียบ Waterfall vs. Agile:</strong>
+            <ul>
+              <li><em>Waterfall Model:</em> ทำงานเป็นลำดับขั้นเหมือนน้ำตก ไม่ย้อนกลับ เหมาะกับโครงการที่ข้อกำหนดนิ่งและชัดเจนตั้งแต่แรก แต่มีความเสี่ยงสูงหากผู้ใช้เปลี่ยนความต้องการกลางคัน</li>
+              <li><em>Agile Methodology:</em> เน้นการทำงานเป็นรอบสั้นๆ (Iterative &amp; Incremental) ส่งมอบซอฟต์แวร์ที่ทำงานได้จริงอย่างรวดเร็ว พร้อมเปิดรับความเปลี่ยนแปลงได้ตลอดเวลา</li>
+            </ul>
+          </li>
+          <li><strong>กรอบการทำงาน Scrum:</strong>
+            <ul>
+              <li><em>รอบเวลาการทำงาน (Sprint):</em> วงรอบการพัฒนาสั้นๆ ที่มีกำหนดเวลาแน่นอน (Timebox ปกติ 1–4 สัปดาห์)</li>
+              <li><em>บทบาทหลัก (Roles):</em> Product Owner (ผู้แทนธุรกิจ ดูแล Product Backlog), Scrum Master (ผู้อำนวยความสะดวก ขจัดอุปสรรคให้ทีม), Developers (ทีมผู้พัฒนา)</li>
+              <li><em>เหตุการณ์สำคัญ (Events):</em> Sprint Planning (วางแผนงาน), Daily Scrum (ประชุมสั้น 15 นาทีทุกวัน), Sprint Review (ส่งมอบชิ้นงานให้ผู้เกี่ยวข้องดู), Sprint Retrospective (ทบทวนและปรับปรุงการทำงานของทีม)</li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>Information System Quintet:</strong> Hardware infrastructure, application software, structured data stores, standardized operational procedures, and human stakeholders.</li>
+          <li><strong>7 Phased SDLC Milestones:</strong> Feasibility Planning &rarr; Requirements Elicitation (Functional vs Non-Functional) &rarr; Architectural Design &rarr; Software Implementation &rarr; Defect Testing &rarr; Production Deployment &rarr; Operational Maintenance.</li>
+          <li><strong>Waterfall vs Agile Paradigms:</strong> Rigorous sequential gatekeeper milestones (Waterfall) contrasted against adaptive, rapid-feedback loop sprints (Agile).</li>
+          <li><strong>Scrum Cadence:</strong> Fixed-duration Sprints (1-4 weeks), segregated governance roles (Product Owner, Scrum Master, Cross-functional Devs), and iterative inspect-and-adapt ceremonies (Sprint Planning, Daily Standup, Sprint Review, Retrospective).</li>
+        </ul>
+      </div>
+
+      <div class="subtopic-grid">
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #6366f1;">Lifecycle</span>
+          <div class="subtopic-title">Functional vs. Non-Functional</div>
+          <p class="subtopic-desc lang-th">
+            Functional Requirement ระบุสิ่งที่ระบบต้องทำได้ (เช่น ผู้ใช้สามารถค้นหาเกรดได้) ขณะที่ Non-Functional Requirement กำหนดคุณภาพระบบ (เช่น หน้าเว็บต้องโหลดเสร็จใน 1 วินาที รองรับ Responsive)
+          </p>
+          <p class="subtopic-desc lang-en">
+            Functional requirements specify behavioral capabilities; non-functional requirements enforce architectural attributes such as latency thresholds and security compliance.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #6366f1;">Manifesto</span>
+          <div class="subtopic-title">The 4 Agile Values</div>
+          <p class="subtopic-desc lang-th">
+            หัวใจของ Agile คือการให้ความสำคัญกับ "ผู้คนและการมีปฏิสัมพันธ์" และ "ซอฟต์แวร์ที่ใช้งานได้จริง" มากกว่ากระบวนการและเอกสาร เพื่อให้ทีมสามารถส่งมอบงานได้อย่างคล่องตัว
+          </p>
+          <p class="subtopic-desc lang-en">
+            Agile emphasizes human interactions and working software over rigid procedures and exhaustive documentation, fostering team adaptability.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #6366f1;">Scrum</span>
+          <div class="subtopic-title">Sprint Retrospective</div>
+          <p class="subtopic-desc lang-th">
+            การประชุม Retrospective หลังจบแต่ละ Sprint เป็นหัวใจของการพัฒนาตนเองอย่างต่อเนื่อง (Continuous Improvement) โดยทีมจะร่วมกันค้นหาว่าอะไรทำได้ดีและอะไรควรปรับปรุงในการทำงานรอบต่อไป
+          </p>
+          <p class="subtopic-desc lang-en">
+            Sprint Retrospectives serve as continuous feedback loops where engineering teams introspect on workflow blockers and implement iterative operational refinements.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- CHAPTER 10: Artificial Intelligence & Generative AI -->
+    <!-- ============================================== -->
+    <section class="topic-section" id="ch10">
+      <div class="topic-header">
+        <div class="topic-number-badge" style="background: rgba(244, 63, 94, 0.1); color: #f43f5e;">10</div>
+        <div>
+          <h2>
+            <span class="lang-th">บทที่ 10 : ปัญญาประดิษฐ์และปัญญาประดิษฐ์เชิงสร้างสรรค์ (AI &amp; Generative AI)</span>
+            <span class="lang-en">Chapter 10: Artificial Intelligence &amp; Generative AI</span>
+          </h2>
+          <span class="lang-th">วิวัฒนาการ AI การทดสอบทัวริง Machine Learning จนถึงโมเดล Generative AI และ LLM</span>
+          <span class="lang-en">AI historical timeline, Turing Test, machine learning paradigms, Large Language Models, and ethics</span>
+        </div>
+      </div>
+
+      <p class="topic-intro-p lang-th">
+        <strong>ปัญญาประดิษฐ์ (Artificial Intelligence: AI)</strong> กำลังสร้างการเปลี่ยนแปลงครั้งยิ่งใหญ่ (Paradigm Shift) ในวงการเทคโนโลยี บทเรียนนี้เริ่มต้นตั้งแต่ประวัติศาสตร์และการทดสอบของทัวริง (Turing Test) การเปรียบเทียบระบบแบบกฎเกณฑ์ (Rule-based) กับระบบเรียนรู้จากข้อมูล (Learning-based), การจำแนกประเภทของ <strong>Machine Learning (Supervised, Unsupervised, Reinforcement)</strong> ตลอดจนการปฏิวัติวงการด้วย <strong>Generative AI</strong> และโมเดลภาษาขนาดใหญ่ (LLM) พร้อมการตระหนักรู้เรื่องจริยธรรม
+      </p>
+      <p class="topic-intro-p lang-en">
+        <strong>Artificial Intelligence (AI)</strong> is driving a profound paradigm shift across digital computing. This module surveys the genesis of artificial cognition from Alan Turing's Imitation Game to empirical <strong>Machine Learning paradigms (Supervised, Unsupervised, Reinforcement Learning)</strong>, foundation Transformer models, <strong>Generative AI (LLMs)</strong>, and ethical guardrails against algorithmic bias and hallucination.
+      </p>
+
+      <div class="summary-key-points" style="border-left: 3px solid #f43f5e;">
+        <strong class="lang-th">สาระสำคัญและหลักการในบทที่ 10:</strong>
+        <strong class="lang-en">Core Principles &amp; Takeaways in Chapter 10:</strong>
+        <ul class="lang-th">
+          <li><strong>ประวัติศาสตร์และการทดสอบทัวริง (The Imitation Game):</strong> ในปี 1950 Alan Turing ได้เสนอแนวคิดการทดสอบ Turing Test โดยมีคำถามหลักว่า <em>"เครื่องจักรสามารถคิดและสื่อสารได้แนบเนียนจนมนุษย์แยกไม่ออกหรือไม่"</em></li>
+          <li><strong>ระดับความสามารถของ AI (Types of AI):</strong>
+            <ul>
+              <li><em>ANI (Artificial Narrow Intelligence):</em> AI เชี่ยวชาญเฉพาะด้าน ทำงานตามโจทย์ที่กำหนด เช่น Siri, Face Recognition, ChatGPT, AlphaGo (AI ในปัจจุบันทั้งหมดจัดอยู่ในกลุ่มนี้)</li>
+              <li><em>AGI (Artificial General Intelligence):</em> AI ที่มีความคิด ความเข้าใจ และเรียนรู้ได้รอบด้านเทียบเท่ามนุษย์ในทุกมิติ (เป้าหมายการวิจัย)</li>
+              <li><em>ASI (Artificial Superintelligence):</em> AI ที่มีสติปัญญาและขีดความสามารถเหนือกว่ามนุษย์ในทุกด้าน</li>
+            </ul>
+          </li>
+          <li><strong>Rule-based vs. Learning-based:</strong>
+            <ul>
+              <li><em>Rule-based System:</em> มนุษย์เขียนกฎตรรกะแบบตายตัว (IF-THEN) เหมาะกับปัญหาที่มีกฎเกณฑ์แน่นอน ไม่สามารถเรียนรู้สิ่งใหม่นอกเหนือกฎได้</li>
+              <li><em>Learning-based System (Machine Learning):</em> โมเดลเรียนรู้และค้นหารูปแบบ (Patterns) จากข้อมูลตัวอย่างขนาดใหญ่ด้วยอัลกอริทึมทางสถิติ</li>
+            </ul>
+          </li>
+          <li><strong>3 หมวดหลักของ Machine Learning:</strong>
+            <ul>
+              <li><em>Supervised Learning (การเรียนรู้แบบมีผู้สอน):</em> เรียนรู้จากข้อมูลที่มีป้ายกำกับเฉลย (Labeled Data) เช่น การจำแนกภาพหมา/แมว (Classification), การพยากรณ์ราคาบ้าน (Regression)</li>
+              <li><em>Unsupervised Learning (การเรียนรู้แบบไม่มีผู้สอน):</em> ค้นหารูปแบบความสัมพันธ์ที่ซ่อนอยู่ในข้อมูลที่ไม่มีเฉลย เช่น การจัดกลุ่มลูกค้าตามพฤติกรรม (Clustering)</li>
+              <li><em>Reinforcement Learning (การเรียนรู้แบบเสริมกำลัง):</em> Agent เรียนรู้ผ่านการกระทำในสภาพแวดล้อม โดยมีระบบรางวัล (Reward) และบทลงโทษ (Penalty) เช่น การฝึก AI เล่นหมากรุกหรือขับรถอัตโนมัติ</li>
+            </ul>
+          </li>
+          <li><strong>ปัญญาประดิษฐ์เชิงสร้างสรรค์ (Generative AI) &amp; LLM:</strong>
+            <ul>
+              <li>โมเดลที่สามารถสร้างสรรค์ผลงานใหม่ได้เอง ไม่ใช่เพียงแค่การวิเคราะห์ เช่น ข้อความ โค้ด รูปภาพ (ผ่าน Transformer Architecture)</li>
+              <li><em>Prompt Engineering:</em> ทักษะการออกแบบและป้อนคำสั่งให้ AI แสดงผลลัพธ์ได้อย่างแม่นยำและตรงจุด</li>
+              <li><em>ข้อควรระวังและจริยธรรม (AI Ethics):</em> อาการภาพหลอน (Hallucination - กุเรื่องขึ้นมาอย่างมั่นใจ), ปัญหาอคติในชุดข้อมูล (Bias), และลิขสิทธิ์ทางปัญญา</li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>Foundational Milestone:</strong> Alan Turing's 1950 Imitation Game test evaluating indistinguishable conversational machine intelligence.</li>
+          <li><strong>Capability Tiers:</strong> Artificial Narrow Intelligence (ANI - domain specific like ChatGPT and AlphaGo), Artificial General Intelligence (AGI - general human cognitive parity), and Artificial Superintelligence (ASI).</li>
+          <li><strong>Heuristics vs Empirical Learning:</strong> Deterministic human-written IF-THEN rules versus statistical learning discovering latent patterns across high-dimensional training corpora.</li>
+          <li><strong>Machine Learning Triad:</strong> Supervised learning (labeled classification/regression), Unsupervised learning (latent clustering and anomaly discovery), and Reinforcement learning (policy optimization guided by feedback rewards).</li>
+          <li><strong>Generative AI &amp; LLMs:</strong> Deep Transformer architectures generating novel text and multimodal media; Prompt Engineering precision; and critical ethical mitigation of hallucinations, dataset bias, and intellectual property.</li>
+        </ul>
+      </div>
+
+      <div class="subtopic-grid">
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #f43f5e;">Evolution</span>
+          <div class="subtopic-title">The Turing Test Legacy</div>
+          <p class="subtopic-desc lang-th">
+            การทดสอบ Turing Test เป็นหมุดหมายสำคัญที่ท้าทายวงการคอมพิวเตอร์มานานกว่า 70 ปี นำไปสู่การพัฒนาการประมวลผลภาษาธรรมชาติ (Natural Language Processing: NLP) ยุคใหม่
+          </p>
+          <p class="subtopic-desc lang-en">
+            Alan Turing's thought experiment catalyzed seven decades of artificial cognition research, evolving into modern conversational Natural Language Processing.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #f43f5e;">Machine Learning</span>
+          <div class="subtopic-title">Supervised vs. Unsupervised</div>
+          <p class="subtopic-desc lang-th">
+            Supervised Learning ต้องใช้คนช่วยตรวจป้ายกำกับ (Label) เพื่อให้โมเดลแยกแยะได้ถูกต้อง ส่วน Unsupervised Learning ปล่อยให้ AI จัดกลุ่มข้อมูลตามความคล้ายคลึงทางคณิตศาสตร์
+          </p>
+          <p class="subtopic-desc lang-en">
+            Supervised models optimize weight parameters against ground-truth labels; unsupervised clustering extracts organic structures directly from unlabeled distributions.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #f43f5e;">Safety</span>
+          <div class="subtopic-title">AI Ethics &amp; Hallucination</div>
+          <p class="subtopic-desc lang-th">
+            แม้ Generative AI จะมีความสามารถสูง แต่ผู้ใช้งานต้องมีทักษะการตรวจสอบความถูกต้อง (Fact-checking) เนื่องจากโมเดลภาษาอาจสร้างข้อมูลเท็จที่ดูน่าเชื่อถือ (Hallucination) ได้
+          </p>
+          <p class="subtopic-desc lang-en">
+            Responsible AI deployment necessitates rigorous verification pipelines to mitigate probabilistic hallucinations, training bias, and copyright violations.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- CHAPTER 11: Computational Thinking & Problem Solving -->
+    <!-- ============================================== -->
+    <section class="topic-section" id="ch11">
+      <div class="topic-header">
+        <div class="topic-number-badge" style="background: rgba(132, 204, 22, 0.1); color: #84cc16;">11</div>
+        <div>
+          <h2>
+            <span class="lang-th">บทที่ 11 : การคิดเชิงคำนวณและการแก้ปัญหา (Computational Thinking &amp; Problem Solving)</span>
+            <span class="lang-en">Chapter 11: Computational Thinking &amp; Algorithmic Problem Solving</span>
+          </h2>
+          <span class="lang-th">4 เสาหลักการคิดเชิงคำนวณ แบบจำลอง IPO ผังงาน (Flowchart) และการออกแบบขั้นตอนวิธี</span>
+          <span class="lang-en">4 pillars of computational thinking, IPO problem decomposition, flowcharts, and control structures</span>
+        </div>
+      </div>
+
+      <p class="topic-intro-p lang-th">
+        <strong>การคิดเชิงคำนวณ (Computational Thinking: CT)</strong> เป็นทักษะรากฐานที่สำคัญที่สุดของนักวิทยาการคอมพิวเตอร์และนักพัฒนาซอฟต์แวร์ ซึ่งไม่ใช่เพียงแค่การเขียนโปรแกรม แต่เป็นกระบวนการวิเคราะห์และแก้ไขปัญหาอย่างเป็นระบบ เพื่อให้สามารถนำคอมพิวเตอร์มาช่วยแก้ปัญหาได้อย่างมีประสิทธิภาพ บทเรียนนี้เจาะลึก <strong>4 องค์ประกอบหลักของ CT</strong>, การวิเคราะห์ระบบด้วย <strong>แบบจำลอง IPO (Input-Process-Output)</strong>, และการถ่ายทอดตรรกะด้วย <strong>ผังงาน (Flowchart)</strong>
+      </p>
+      <p class="topic-intro-p lang-en">
+        <strong>Computational Thinking (CT)</strong> constitutes the fundamental intellectual bedrock of computer science. It provides structured cognitive problem-solving patterns enabling engineers to formulate problems so computers can execute them. This module details the <strong>4 Pillars of CT</strong>, the <strong>Input-Process-Output (IPO)</strong> analytical model, and formal <strong>Flowchart control structures</strong>.
+      </p>
+
+      <div class="summary-key-points" style="border-left: 3px solid #84cc16;">
+        <strong class="lang-th">สาระสำคัญและหลักการในบทที่ 11:</strong>
+        <strong class="lang-en">Core Principles &amp; Takeaways in Chapter 11:</strong>
+        <ul class="lang-th">
+          <li><strong>4 องค์ประกอบหลักของการคิดเชิงคำนวณ (4 Pillars of CT):</strong>
+            <ol>
+              <li><em>Decomposition (การย่อยปัญหา):</em> การแตกปัญหาใหญ่ที่ซับซ้อนออกเป็นปัญหาย่อยๆ ที่มีขนาดเล็กลง เพื่อให้ง่ายต่อการวิเคราะห์และจัดการทีละส่วน</li>
+              <li><em>Pattern Recognition (การจดจำรูปแบบ):</em> การมองหาความเหมือน ความต่าง ความเชื่อมโยง หรือแนวโน้มที่เกิดขึ้นซ้ำๆ ในกลุ่มของปัญหา เพื่อนำวิธีแก้ปัญหาที่เคยใช้ได้ผลมาปรับใช้</li>
+              <li><em>Abstraction (การคิดเชิงนามธรรม):</em> การคัดเลือกและมุ่งเน้นเฉพาะข้อมูลสำคัญที่จำเป็นในการแก้ปัญหา โดยละทิ้งรายละเอียดปลีกย่อยที่ไม่เกี่ยวข้องออกไป</li>
+              <li><em>Algorithm Design (การออกแบบขั้นตอนวิธี):</em> การกำหนดลำดับขั้นตอน คำสั่ง หรือเงื่อนไขที่ชัดเจน แม่นยำ และเป็นขั้นเป็นตอนในการแก้ปัญหาอย่างเป็นระบบ</li>
+            </ol>
+          </li>
+          <li><strong>การวิเคราะห์ปัญหาด้วยแบบจำลอง IPO (Input-Process-Output):</strong>
+            <ul>
+              <li><em>Input (ข้อมูลนำเข้า):</em> สิ่งที่ป้อนเข้าสู่ระบบ เช่น รหัสนักศึกษา, รหัสวิชาที่ต้องการลงทะเบียน</li>
+              <li><em>Process (การประมวลผล):</em> การคำนวณ ตรวจสอบเงื่อนไข เช่น เช็กที่นั่งว่าง เช็กวิชาบังคับก่อน (Prerequisite) เช็กเวลาเรียนซ้อนทับ</li>
+              <li><em>Output (ผลลัพธ์):</em> ข้อมูลที่ระบบส่งออกมา เช่น ผลการลงทะเบียนสำเร็จ ใบแจ้งชำระเงิน</li>
+              <li><em>กรณีศึกษาในห้องเรียน:</em> การวิเคราะห์ระบบบริการการศึกษาและทะเบียนนักศึกษา <strong>REG KMUTNB</strong></li>
+            </ul>
+          </li>
+          <li><strong>การถ่ายทอดขั้นตอนวิธีด้วยผังงาน (Flowchart):</strong>
+            <ul>
+              <li><em>สัญลักษณ์มาตรฐาน:</em>
+                <ul>
+                  <li>วงรีมน (Terminal): จุดเริ่มต้นและจุดสิ้นสุดของผังงาน (Start / Stop)</li>
+                  <li>สี่เหลี่ยมผืนผ้า (Process): การปฏิบัติงาน หรือการคำนวณทางคณิตศาสตร์</li>
+                  <li>สี่เหลี่ยมข้าวหลามตัด (Decision): การตัดสินใจหรือตรวจสอบเงื่อนไข (มีเส้นทางออกเป็น จริง/เท็จ หรือ ใช่/ไม่ใช่)</li>
+                  <li>สี่เหลี่ยมด้านขนาน (Input / Output): การรับเข้าหรือแสดงผลข้อมูลแบบทั่วไป</li>
+                  <li>วงกลม (Connector): จุดเชื่อมต่อเส้นทางในหน้าเดียวกัน</li>
+                </ul>
+              </li>
+              <li><em>3 โครงสร้างควบคุมหลัก:</em>
+                <ul>
+                  <li><em>Sequence (โครงสร้างแบบเรียงลำดับ):</em> ดำเนินการตามขั้นตอนจากบนลงล่างตามลำดับ</li>
+                  <li><em>Selection (โครงสร้างแบบมีทางเลือก):</em> มีการตรวจสอบเงื่อนไขเพื่อเลือกเส้นทางทำงาน (IF-THEN, IF-THEN-ELSE)</li>
+                  <li><em>Iteration / Repetition (โครงสร้างแบบทำซ้ำ):</em> การวนลูปทำงานซ้ำจนกว่าเงื่อนไขจะบรรลุ (WHILE, FOR)</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="lang-en">
+          <li><strong>4 Pillars of Computational Thinking:</strong>
+            Decomposition (partitioning problems into bite-sized submodules),
+            Pattern Recognition (discovering structural regularities),
+            Abstraction (filtering relevant signals from incidental noise), and
+            Algorithm Design (formulating deterministic step-by-step procedures).
+          </li>
+          <li><strong>IPO Modeling Paradigm:</strong> Systematic partitioning into Inputs, Computational Processes, and Outputs (exemplified through the KMUTNB student registration registry system).</li>
+          <li><strong>Flowchart Visual Semantics:</strong> ANSI standard geometric conventions: Terminals (Start/End ovals), Process rectangles, Conditional decision diamonds (branching True/False), Input/Output parallelograms, and in-page connectors.</li>
+          <li><strong>3 Algorithmic Control Structures:</strong> Sequential execution, Conditional selection (branching if/else), and Iterative repetition loops.</li>
+        </ul>
+      </div>
+
+      <div class="subtopic-grid">
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #84cc16;">Problem Solving</span>
+          <div class="subtopic-title">Decomposition in Action</div>
+          <p class="subtopic-desc lang-th">
+            การสร้างเว็บไซต์และระบบฐานข้อมูลในวิชานี้เกิดจากการย่อยงานใหญ่ออกเป็นส่วนๆ ทั้งการออกแบบหน้าเว็บ, การเขียน CSS, และการเขียนคิวรี SQL แยกตามข้อ ซึ่งตรงตามหลัก Decomposition อย่างแท้จริง
+          </p>
+          <p class="subtopic-desc lang-en">
+            Decomposition breaks monolithic systems into modular components: front-end semantic HTML, responsive CSS rules, and distinct PHP SQL queries.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #84cc16;">Case Study</span>
+          <div class="subtopic-title">IPO Model &amp; REG KMUTNB</div>
+          <p class="subtopic-desc lang-th">
+            แบบจำลอง Input-Process-Output ช่วยให้ออกแบบตรรกะระบบทะเบียนได้ชัดเจน: รับรหัสวิชา (Input) &rarr; ตรวจสอบเวลาซ้ำและที่นั่งว่าง (Process) &rarr; บันทึกลงฐานข้อมูลและออกใบเสร็จ (Output)
+          </p>
+          <p class="subtopic-desc lang-en">
+            IPO modeling clarifies transaction lifecycles: user course payload inputs &rarr; validation against prerequisites and seating &rarr; finalized database commits.
+          </p>
+        </div>
+
+        <div class="subtopic-card">
+          <span class="subtopic-tag" style="color: #84cc16;">Logic</span>
+          <div class="subtopic-title">Structured Control Flow</div>
+          <p class="subtopic-desc lang-th">
+            ผังงานและการเขียนโปรแกรมทุกภาษารวมถึง PHP ล้วนสร้างขึ้นบน 3 โครงสร้างควบคุม: การทำงานตามลำดับ (Sequence), การตัดสินใจเลือกทำ (Selection), และการทำซ้ำ (Iteration)
+          </p>
+          <p class="subtopic-desc lang-en">
+            Universal programming architectures rely upon triad primitives: sequential progression, conditional branching, and iterative loop constructs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="app-footer">
+    <div class="app-footer-container">
+      <div>
+        <span class="lang-th"><strong>นายปฏิภาณ อินมูล</strong> &bull; ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ มจพ.</span>
+        <span class="lang-en"><strong>Patipan Inmool</strong> &bull; Dept. of Computer &amp; Information Science, KMUTNB</span>
+      </div>
+      <div>
+        <span class="lang-th">ไฟล์:</span><span class="lang-en">File:</span> <code>learning.html</code> | <span class="lang-th">ไดเรกทอรี:</span><span class="lang-en">Directory:</span> <code>public_html</code>
+      </div>
+    </div>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script>
+    // Theme toggle
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    let currentTheme = localStorage.getItem('cs_theme') || 'dark';
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('cs_theme', theme);
+      if (theme === 'light') {
+        themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>';
+      } else {
+        themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>';
+      }
+    }
+    setTheme(currentTheme);
+
+    themeBtn.addEventListener('click', () => {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      setTheme(currentTheme);
+    });
+
+    function toggleMenu() {
+      const menu = document.getElementById('navMenu');
+      menu.classList.toggle('show');
+    }
+  </script>
+</body>
+</html>

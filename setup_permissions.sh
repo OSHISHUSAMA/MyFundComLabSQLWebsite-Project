@@ -30,6 +30,14 @@ echo "✓ ตั้งสิทธิ์ไฟล์ทั้งหมด -> 644
 chmod 755 "$TARGET_DIR/setup_permissions.sh" 2>/dev/null
 chmod 755 "setup_permissions.sh" 2>/dev/null
 
+# 4. ตรวจสอบการมีอยู่ของ db_config.php (สำหรับเชื่อมต่อ MariaDB)
+if [ ! -f "$TARGET_DIR/db_config.php" ]; then
+    echo "⚠️ คำเตือน: ไม่พบไฟล์ $TARGET_DIR/db_config.php"
+    echo "   กรุณาอัปโหลด db_config.php ขึ้นมาด้วยเพื่อให้ระบบ Lab SQL เชื่อมต่อฐานข้อมูลได้"
+else
+    echo "✓ พบไฟล์ db_config.php สำหรับเชื่อมต่อฐานข้อมูลเรียบร้อย"
+fi
+
 echo "----------------------------------------------------------"
 echo "✅ ปรับสิทธิ์ทุกไฟล์บนเซิร์ฟเวอร์เสร็จสมบูรณ์ 100%!"
 echo "   ป้องกันปัญหา HTTP Error 403 Forbidden เรียบร้อยแล้ว"

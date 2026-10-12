@@ -69,7 +69,9 @@
    - index.html, profile.html, learning.html, tools.html
    - style.css, lang.js, README.txt
    - index.php, ExLab.php, Lab1.php - Lab5.php, db.php, common.php
+   - db_config.php (สำคัญมาก สำหรับรหัสผ่าน MariaDB), health_check.php, setup_permissions.sh
    - โฟลเดอร์ images/ ทั้งโฟลเดอร์
+   (คำเตือน: ห้ามอัปโหลด course_materials/ และ .git/ ขึ้น public_html เพื่อไม่ให้เกินโควตา 300 MB)
 5. ตั้งค่าสิทธิ์ไฟล์บน Linux (Permission):
    - วิธีที่ 1 (สะดวกที่สุด): รันสคริปต์อัตโนมัติผ่าน PuTTY / SSH:
      cd ~/public_html && bash setup_permissions.sh

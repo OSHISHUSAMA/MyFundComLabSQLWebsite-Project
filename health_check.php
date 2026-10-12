@@ -39,7 +39,7 @@ page_start('ตรวจสอบความพร้อมระบบ (System
       <div style="background: var(--bg-surface, #ffffff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 10px; padding: 1rem;">
         <div style="font-size: 0.75rem; color: var(--text-dim, #64748b); font-weight: 700;">PHP VERSION</div>
         <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-main, #0f172a); margin-top: 0.25rem;">
-          <?php echo phpversion(); ?>
+          <?php echo htmlspecialchars(phpversion()); ?>
         </div>
         <div style="font-size: 0.75rem; color: var(--accent-emerald, #10b981); margin-top: 0.2rem;">
           ✓ รองรับ PHP 8.x ตาม TOR
@@ -190,7 +190,7 @@ page_start('ตรวจสอบความพร้อมระบบ (System
     <div class="macos-title" style="font-size: 0.72rem;">
       <span>file-integrity-check@public_html: 16 Core Assets</span>
     </div>
-    <span class="summary" style="margin: 0; font-size: 0.72rem; padding: 2px 8px;">sha256 &bull; fs-stat</span>
+    <span class="summary" style="margin: 0; font-size: 0.72rem; padding: 2px 8px;">fs-stat</span>
   </div>
   <div style="padding: 1.25rem; position: relative; z-index: 2;">
     <div style="margin-bottom: 0.85rem;">

@@ -18,6 +18,7 @@ function page_start(string $title): void {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?php echo $safe; ?> | KMUTNB CS</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="images/logo_cs.png">
   <script>
     (function() {
       var mode = localStorage.getItem('cs_theme_mode') || 'system';

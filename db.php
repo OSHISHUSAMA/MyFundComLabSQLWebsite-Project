@@ -8,7 +8,12 @@
 // ข้อมูลการเชื่อมต่อฐานข้อมูลบนเซิร์ฟเวอร์ project.cs.kmutnb.ac.th
 $db_host = 'localhost';
 $student_id = '6902060068';
-$student_pass = 'REMOVED';
+$student_pass = '';
+
+// รหัสผ่านจริงอยู่ใน db_config.php (ไม่ขึ้น GitHub) ดูตัวอย่างที่ db_config.example.php
+if (file_exists(__DIR__ . '/db_config.php')) {
+    require __DIR__ . '/db_config.php';
+}
 
 $db_name = 'db_' . $student_id;
 $db_user = $student_id;

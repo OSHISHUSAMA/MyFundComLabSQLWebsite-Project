@@ -53,7 +53,7 @@
   - Database Host : localhost
   - Database Name : db_6902060068
   - Username      : 6902060068
-  - Password      : REMOVED
+  - Password      : (เก็บในไฟล์ db_config.php ซึ่งไม่ขึ้น GitHub - ดูตัวอย่างที่ db_config.example.php)
 
 3. ขั้นตอนการอัปโหลดไฟล์ขึ้นเซิร์ฟเวอร์ (Deployment via SFTP)
 --------------------------------------------------------------------------------

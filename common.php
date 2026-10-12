@@ -130,11 +130,6 @@ function page_start(string $title): void {
           <span class="lang-option" id="opt-en">EN</span>
         </div>
 
-        <span class="badge-pill">
-          <span class="lang-th">Lab SQL</span>
-          <span class="lang-en">Lab SQL</span>
-        </span>
-
         <!-- Reflex Glass Opacity Controller -->
         <div class="glass-control-wrapper">
           <button class="icon-btn" id="glassControlBtn" type="button" title="ปรับความโปร่งแสง Reflex Glass (Reflex Glass Control)" aria-label="Reflex Glass Controller" aria-expanded="false">

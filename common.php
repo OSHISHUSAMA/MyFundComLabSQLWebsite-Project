@@ -283,7 +283,7 @@ function show_table(?PDO $pdo, string $sql): void {
         echo '<div class="summary" style="background:#fef3c7; color:#92400e;">⚠️ จำลองการทำงานออฟไลน์ (พร้อมเชื่อมต่อ MariaDB เมื่ออัปโหลดขึ้นเซิร์ฟเวอร์จริง)</div>';
         echo '<div class="intro" style="border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.08);">';
         echo '<h3>สถานะฐานข้อมูล: Offline Mock Mode</h3>';
-        echo '<p>ไฟล์นี้ได้รับการกำหนดค่าบัญชีนักศึกษา <code>6902060068</code> เรียบร้อยแล้ว เมื่อนำขึ้นเซิร์ฟเวอร์ <strong>project.cs.kmutnb.ac.th</strong> คำสั่ง SQL ด้านบนจะดึงข้อมูลจริงจากตาราง MariaDB มาแสดงในตารางทันที</p>';
+        echo '<p>ไฟล์นี้ได้รับการกำหนดค่าบัญชีนักศึกษา <code>6904062660068</code> เรียบร้อยแล้ว เมื่อนำขึ้นเซิร์ฟเวอร์ <strong>project.cs.kmutnb.ac.th</strong> คำสั่ง SQL ด้านบนจะดึงข้อมูลจริงจากตาราง MariaDB มาแสดงในตารางทันที</p>';
         echo '</div>';
         return;
     }
@@ -329,7 +329,7 @@ function show_table(?PDO $pdo, string $sql): void {
 function page_end(): void {
 ?>
     </main>
-    <footer>จัดทำโดย: นายปฏิภาณ อินมูล / 6902060068 (69-020600-68)</footer>
+    <footer>จัดทำโดย: นายปฏิภาณ อินมูล / 6904062660068 (69-040626-6006-8)</footer>
   </div>
 
   <!-- ปุ่มกลับขึ้นบนสุด (Floating Back to Top Button) -->

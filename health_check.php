@@ -69,7 +69,7 @@ page_start('ตรวจสอบความพร้อมระบบ (System
       <div style="background: var(--bg-surface, #ffffff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 10px; padding: 1rem;">
         <div style="font-size: 0.75rem; color: var(--text-dim, #64748b); font-weight: 700;">STUDENT CREDENTIALS</div>
         <div style="font-size: 1.1rem; font-weight: 700; color: var(--accent-primary, #2563eb); margin-top: 0.25rem;">
-          6902060068
+          6904062660068
         </div>
         <div style="font-size: 0.75rem; color: var(--text-muted, #64748b); margin-top: 0.2rem;">
           นายปฏิภาณ อินมูล

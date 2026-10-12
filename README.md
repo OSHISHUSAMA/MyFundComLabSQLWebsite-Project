@@ -10,7 +10,7 @@
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/Vanilla_JS-F7DF1E?logo=javascript&logoColor=black)
 
-*จัดทำโดย* **นายปฏิภาณ อินมูล** · *รหัสนักศึกษา* `6902060068`
+*จัดทำโดย* **นายปฏิภาณ อินมูล** · *รหัสนักศึกษา* `6904062660068`
 
 </div>
 

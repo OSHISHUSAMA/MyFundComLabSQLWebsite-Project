@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>ประวัติส่วนตัว (Profile) | KMUTNB CS Student Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2.3">
   <link rel="icon" type="image/png" href="images/logo_cs.png">
   <style>
     .profile-layout {
@@ -236,6 +239,107 @@
       position: absolute;
       left: 0;
       color: var(--accent-primary);
+    }
+
+    /* Page Bottom Navigation Bar */
+    .page-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      margin-top: 3.5rem;
+      margin-bottom: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-subtle);
+      position: relative;
+      padding-right: 4.75rem;
+    }
+    .page-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.75rem 1.15rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      max-width: 360px;
+      flex: 1 1 auto;
+    }
+    .page-nav-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-highlight);
+      background: var(--bg-surface-elevated);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      color: var(--accent-primary);
+    }
+    .page-nav-prev { justify-content: flex-start; }
+    .page-nav-next { justify-content: flex-end; margin-left: auto; }
+    .page-nav-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .page-nav-prev:hover .page-nav-arrow {
+      transform: translateX(-3px);
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+    .page-nav-next:hover .page-nav-arrow {
+      transform: translateX(3px);
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+    .page-nav-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .page-nav-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      font-weight: 600;
+      font-family: var(--font-mono);
+    }
+    .page-nav-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 768px) {
+      .page-bottom-nav {
+        flex-direction: column;
+        align-items: stretch;
+        padding-right: 0;
+        margin-bottom: 5.5rem;
+      }
+      .page-nav-btn {
+        max-width: 100%;
+        width: 100%;
+      }
+      .page-nav-next {
+        margin-left: 0;
+      }
     }
   </style>
   <script>
@@ -498,16 +602,26 @@
   <!-- Main Container -->
   <main class="main-container">
 
-    <!-- Header Title -->
-    <div>
-      <h1 style="font-size: 1.75rem;">
-        <span class="lang-th">ประวัติส่วนตัว (Personal Profile)</span>
-        <span class="lang-en">Personal Profile</span>
-      </h1>
-      <p style="color: var(--text-muted); font-size: 0.9rem;">
-        <span class="lang-th">ข้อมูลประวัตินักศึกษา ข้อมูลการศึกษา ความสนใจ ทักษะ และเป้าหมายทางวิชาชีพ</span>
-        <span class="lang-en">Student background, academic info, technical interests, skills, and career goals</span>
-      </p>
+    <!-- Header Title with Quick Navigation -->
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+      <div>
+        <h1 style="font-size: 1.75rem;">
+          <span class="lang-th">ประวัติส่วนตัว (Personal Profile)</span>
+          <span class="lang-en">Personal Profile</span>
+        </h1>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          <span class="lang-th">ข้อมูลประวัตินักศึกษา ข้อมูลการศึกษา ความสนใจ ทักษะ และเป้าหมายทางวิชาชีพ</span>
+          <span class="lang-en">Student background, academic info, technical interests, skills, and career goals</span>
+        </p>
+      </div>
+      <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+        <a href="index.html" class="btn btn-secondary btn-sm" title="ก่อนหน้า: หน้าแรก (Home)">
+          ← <span class="lang-th">หน้าแรก</span><span class="lang-en">Home</span>
+        </a>
+        <a href="learning.html" class="btn btn-primary btn-sm" title="ถัดไป: สรุป 11 บทเรียน (Learning)">
+          <span class="lang-th">สรุป 11 บทเรียน</span><span class="lang-en">Learning</span> →
+        </a>
+      </div>
     </div>
 
     <div class="profile-layout">
@@ -775,19 +889,41 @@
 
     </div>
 
+    <!-- Bottom Navigation Bar (ก่อนหน้า / ถัดไป) -->
+    <nav class="page-bottom-nav" aria-label="Page navigation">
+      <a href="index.html" class="page-nav-btn page-nav-prev" title="ก่อนหน้า: หน้าแรก">
+        <span class="page-nav-arrow">←</span>
+        <div class="page-nav-text-group">
+          <span class="page-nav-label"><span class="lang-th">ก่อนหน้า</span><span class="lang-en">Previous</span></span>
+          <span class="page-nav-title"><span class="lang-th">หน้าแรก</span><span class="lang-en">Home</span></span>
+        </div>
+      </a>
+
+      <a href="learning.html" class="page-nav-btn page-nav-next" title="ถัดไป: สรุป 11 บทเรียน">
+        <div class="page-nav-text-group" style="text-align: right;">
+          <span class="page-nav-label"><span class="lang-th">ถัดไป</span><span class="lang-en">Next</span></span>
+          <span class="page-nav-title"><span class="lang-th">สรุป 11 บทเรียน</span><span class="lang-en">Learning</span></span>
+        </div>
+        <span class="page-nav-arrow">→</span>
+      </a>
+    </nav>
+
   </main>
 
   <!-- Global Footer -->
-  <footer class="app-footer">
-    <div class="app-footer-container" style="justify-content: center; text-align: center;">
+  <footer class="app-footer" id="contact">
+    <div class="app-footer-container">
       <div>
-        <span class="lang-th"><strong>นายปฏิภาณ อินมูล</strong> • ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ คณะวิทยาศาสตร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</span>
-        <span class="lang-en"><strong>Patipan Inmool</strong> • Dept. of Computer and Information Science, Faculty of Applied Science, King Mongkut's University of Technology North Bangkok</span>
+        <span class="lang-th"><strong>นายปฏิภาณ อินมูล</strong> • รหัสนักศึกษา 6904062660068 • ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ คณะวิทยาศาสตร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</span>
+        <span class="lang-en"><strong>Patipan Inmool</strong> • Student ID: 6904062660068 • Dept. of Computer and Information Science, Faculty of Applied Science, King Mongkut's University of Technology North Bangkok</span>
+      </div>
+      <div>
+        Server: <code>project.cs.kmutnb.ac.th</code> | <span class="lang-th">ไดเรกทอรี:</span><span class="lang-en">Directory:</span> <code>public_html</code>
       </div>
     </div>
   </footer>
 
-  <script src="lang.js"></script>
+  <script src="lang.js?v=2.3"></script>
   <script>
     function toggleMenu() {
       const menu = document.getElementById('navMenu');

@@ -16,8 +16,11 @@ function page_start(string $title): void {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title><?php echo $safe; ?> | KMUTNB CS</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2.3">
   <link rel="icon" type="image/png" href="images/logo_cs.png">
   <script>
     (function() {
@@ -329,20 +332,100 @@ function show_table(?PDO $pdo, string $sql): void {
 }
 
 /**
+ * ฟังก์ชันแสดงผลแถบปุ่มนำทางด้านล่าง (ก่อนหน้า / ถัดไป)
+ * วางไว้ด้านล่างก่อน Footer พร้อมเว้นระยะเผื่อปุ่มขึ้นบน (Back to Top)
+ */
+function render_page_bottom_nav(): void {
+    $script = basename($_SERVER['PHP_SELF'] ?? '');
+    
+    $nav_map = [
+        'index.php' => [
+            'prev' => ['url' => 'tools.html', 'th' => 'เครื่องมือพัฒนา', 'en' => 'Tools'],
+            'next' => ['url' => 'index.html', 'th' => 'หน้าแรก', 'en' => 'Home']
+        ],
+        'Lab1.php' => [
+            'prev' => ['url' => 'index.php', 'th' => 'หน้าหลัก Lab SQL', 'en' => 'Lab SQL Menu'],
+            'next' => ['url' => 'Lab2.php', 'th' => 'Lab 2: Predicate Filtering', 'en' => 'Lab 2: Filtering']
+        ],
+        'Lab2.php' => [
+            'prev' => ['url' => 'Lab1.php', 'th' => 'Lab 1: Projection', 'en' => 'Lab 1: Projection'],
+            'next' => ['url' => 'Lab3.php', 'th' => 'Lab 3: 2-Table JOIN', 'en' => 'Lab 3: 2-Table JOIN']
+        ],
+        'Lab3.php' => [
+            'prev' => ['url' => 'Lab2.php', 'th' => 'Lab 2: Predicate Filtering', 'en' => 'Lab 2: Filtering'],
+            'next' => ['url' => 'Lab4.php', 'th' => 'Lab 4: 3-Table Transcript', 'en' => 'Lab 4: Transcript']
+        ],
+        'Lab4.php' => [
+            'prev' => ['url' => 'Lab3.php', 'th' => 'Lab 3: 2-Table JOIN', 'en' => 'Lab 3: 2-Table JOIN'],
+            'next' => ['url' => 'Lab5.php', 'th' => 'Lab 5: Compound JOIN', 'en' => 'Lab 5: Compound JOIN']
+        ],
+        'Lab5.php' => [
+            'prev' => ['url' => 'Lab4.php', 'th' => 'Lab 4: 3-Table Transcript', 'en' => 'Lab 4: Transcript'],
+            'next' => ['url' => 'index.php', 'th' => 'หน้าหลัก Lab SQL', 'en' => 'Lab SQL Menu']
+        ],
+        'ExLab.php' => [
+            'prev' => ['url' => 'index.php', 'th' => 'หน้าหลัก Lab SQL', 'en' => 'Lab SQL Menu'],
+            'next' => ['url' => 'Lab1.php', 'th' => 'Lab 1: Projection', 'en' => 'Lab 1: Projection']
+        ],
+        'health_check.php' => [
+            'prev' => ['url' => 'index.php', 'th' => 'หน้าหลัก Lab SQL', 'en' => 'Lab SQL Menu'],
+            'next' => ['url' => 'index.html', 'th' => 'หน้าแรก', 'en' => 'Home']
+        ],
+        'db_error.php' => [
+            'prev' => ['url' => 'index.php', 'th' => 'หน้าหลัก Lab SQL', 'en' => 'Lab SQL Menu'],
+            'next' => ['url' => 'health_check.php', 'th' => 'Health Check', 'en' => 'Health Check']
+        ],
+    ];
+
+    if (!isset($nav_map[$script])) {
+        return;
+    }
+
+    $prev = $nav_map[$script]['prev'];
+    $next = $nav_map[$script]['next'];
+?>
+    <!-- Bottom Navigation Bar (ก่อนหน้า / ถัดไป) -->
+    <nav class="page-bottom-nav" aria-label="Page navigation">
+      <a href="<?php echo htmlspecialchars($prev['url']); ?>" class="page-nav-btn page-nav-prev" title="ก่อนหน้า: <?php echo htmlspecialchars($prev['th']); ?>">
+        <span class="page-nav-arrow">&larr;</span>
+        <div class="page-nav-text-group">
+          <span class="page-nav-label"><span class="lang-th">ก่อนหน้า</span><span class="lang-en">Previous</span></span>
+          <span class="page-nav-title"><span class="lang-th"><?php echo htmlspecialchars($prev['th']); ?></span><span class="lang-en"><?php echo htmlspecialchars($prev['en']); ?></span></span>
+        </div>
+      </a>
+
+      <a href="<?php echo htmlspecialchars($next['url']); ?>" class="page-nav-btn page-nav-next" title="ถัดไป: <?php echo htmlspecialchars($next['th']); ?>">
+        <div class="page-nav-text-group" style="text-align: right;">
+          <span class="page-nav-label"><span class="lang-th">ถัดไป</span><span class="lang-en">Next</span></span>
+          <span class="page-nav-title"><span class="lang-th"><?php echo htmlspecialchars($next['th']); ?></span><span class="lang-en"><?php echo htmlspecialchars($next['en']); ?></span></span>
+        </div>
+        <span class="page-nav-arrow">&rarr;</span>
+      </a>
+    </nav>
+<?php
+}
+
+/**
  * ฟังก์ชันปิดท้ายหน้าเว็บ (ตามแม่แบบ AssigementSQL.zip ของอาจารย์)
  */
 function page_end(): void {
+    render_page_bottom_nav();
 ?>
     </main>
-<?php
-    $current_script = basename($_SERVER['PHP_SELF'] ?? '');
-    if ($current_script === 'index.php' || $current_script === 'health_check.php') {
-        echo '    <footer>จัดทำโดย: นายปฏิภาณ อินมูล / 6904062660068 (69-040626-6006-8)</footer>' . "\n";
-    } else {
-        echo '    <footer>นายปฏิภาณ อินมูล • ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ คณะวิทยาศาสตร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</footer>' . "\n";
-    }
-?>
   </div>
+
+  <!-- Global Footer -->
+  <footer class="app-footer" id="contact">
+    <div class="app-footer-container">
+      <div>
+        <span class="lang-th"><strong>นายปฏิภาณ อินมูล</strong> • รหัสนักศึกษา 6904062660068 • ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ คณะวิทยาศาสตร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</span>
+        <span class="lang-en"><strong>Patipan Inmool</strong> • Student ID: 6904062660068 • Dept. of Computer and Information Science, Faculty of Applied Science, King Mongkut's University of Technology North Bangkok</span>
+      </div>
+      <div>
+        Server: <code>project.cs.kmutnb.ac.th</code> | <span class="lang-th">ไดเรกทอรี:</span><span class="lang-en">Directory:</span> <code>public_html</code>
+      </div>
+    </div>
+  </footer>
 
   <!-- ปุ่มกลับขึ้นบนสุด (Floating Back to Top Button) -->
   <button id="backToTop" class="back-to-top" title="กลับขึ้นบนสุด (Back to top)" aria-label="Back to top">
@@ -351,7 +434,7 @@ function page_end(): void {
     </svg>
   </button>
 
-  <script src="lang.js"></script>
+  <script src="lang.js?v=2.3"></script>
 </body>
 </html>
 <?php

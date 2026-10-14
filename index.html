@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>หน้าแรก | พอร์ทัลส่วนตัวและ Lab SQL (KMUTNB CS)</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2.3">
   <link rel="icon" type="image/png" href="images/logo_cs.png">
   <style>
     /* Hero Banner (Linear / Vercel Style) */
@@ -461,130 +464,136 @@
   <!-- Main Content Container -->
   <main class="main-container">
 
-    <!-- macOS Window with Reflex Glass Sheen -->
-    <section class="macos-window reflex-glass liquid-glass hero-window" id="about">
-      <!-- Authentic macOS Titlebar & Traffic Lights -->
-      <div class="macos-titlebar">
-        <div class="macos-traffic-lights" aria-label="macOS Window Controls">
-          <span class="macos-dot macos-dot-close" title="Close (ปิด)"></span>
-          <span class="macos-dot macos-dot-minimize" title="Minimize (ย่อ)"></span>
-          <span class="macos-dot macos-dot-maximize" title="Zoom (ขยาย)"></span>
-        </div>
-        <div class="macos-title">
-          <span>patipan@kmutnb-macbook: ~ / public_html (zsh)</span>
-        </div>
-        <div class="status-indicator" style="font-size: 0.7rem; padding: 0.15rem 0.55rem;">
-          <span class="status-dot"></span>
-          <span class="lang-th">MariaDB ออนไลน์</span>
-          <span class="lang-en">MariaDB Online</span>
-        </div>
-      </div>
+    <!-- Hero Window Container with Floating Side Navigation Buttons -->
+    <div class="hero-window-wrapper">
+      
+      <!-- Side Navigation: Previous (ก่อนหน้า: Lab SQL) -->
+      <a href="index.php" class="side-nav-btn side-nav-prev" title="ก่อนหน้า: Lab SQL (Module 04)" aria-label="Previous: Lab SQL">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span class="side-nav-tooltip">
+          <span class="lang-th">ก่อนหน้า: Lab SQL</span>
+          <span class="lang-en">Prev: Lab SQL</span>
+        </span>
+      </a>
 
-      <div class="macos-window-body hero-body">
-        <div class="hero-window-grid">
-          
-          <!-- Left Column: Personal Intro & Quick Action Links -->
-          <div style="display: flex; flex-direction: column; gap: 0.9rem;">
-            <div class="hero-top-row">
-              <span class="status-indicator">
-                <span class="status-dot"></span>
-                <span class="lang-th">KMUTNB CS &bull; MariaDB ออนไลน์</span>
-                <span class="lang-en">KMUTNB CS &bull; MariaDB Online</span>
-              </span>
-            </div>
+      <!-- macOS Window with Reflex Glass Sheen -->
+      <section class="macos-window reflex-glass liquid-glass hero-window" id="about">
+        <!-- Authentic macOS Titlebar & Traffic Lights -->
+        <div class="macos-titlebar">
+          <div class="macos-traffic-lights" aria-label="macOS Window Controls">
+            <span class="macos-dot macos-dot-close" title="Close (ปิด)"></span>
+            <span class="macos-dot macos-dot-minimize" title="Minimize (ย่อ)"></span>
+            <span class="macos-dot macos-dot-maximize" title="Zoom (ขยาย)"></span>
+          </div>
+          <div class="macos-title">
+            <span>patipan@kmutnb-macbook: ~ / public_html (zsh)</span>
+          </div>
+          <div class="status-indicator" style="font-size: 0.7rem; padding: 0.15rem 0.55rem;">
+            <span class="status-dot"></span>
+            <span class="lang-th">MariaDB ออนไลน์</span>
+            <span class="lang-en">MariaDB Online</span>
+          </div>
+        </div>
+
+        <div class="macos-window-body hero-body">
+          <div class="hero-window-grid">
             
-            <h2 class="hero-title lang-th">สวัสดีครับ!, ผม นายปฏิภาณ อินมูล</h2>
-            <h2 class="hero-title lang-en">Hello!, I'm Mr. Patipan Inmool</h2>
+            <!-- Left Column: Personal Intro & Quick Action Links -->
+            <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+              <div class="hero-top-row">
+                <span class="status-indicator">
+                  <span class="status-dot"></span>
+                  <span class="lang-th">KMUTNB CS &bull; MariaDB ออนไลน์</span>
+                  <span class="lang-en">KMUTNB CS &bull; MariaDB Online</span>
+                </span>
+              </div>
+              
+              <h2 class="hero-title lang-th">สวัสดีครับ!, ผม นายปฏิภาณ อินมูล</h2>
+              <h2 class="hero-title lang-en">Hello!, I'm Mr. Patipan Inmool</h2>
 
-            <div class="hero-subtitle lang-th">
-              นักศึกษาภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ คณะวิทยาศาสตร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ
-            </div>
-            <div class="hero-subtitle lang-en">
-              Undergraduate student in Computer and Information Science at King Mongkut's University of Technology North Bangkok.
+              <div class="hero-subtitle lang-th">
+                นักศึกษาภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ คณะวิทยาศาสตร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ
+              </div>
+              <div class="hero-subtitle lang-en">
+                Undergraduate student in Computer and Information Science at King Mongkut's University of Technology North Bangkok.
+              </div>
+
+              <p class="hero-desc lang-th">
+                เว็บไซต์พอร์ทัลส่วนตัวรวม 4 เมนูตามข้อกำหนด TOR: ประวัติส่วนตัว 7 ด้าน, บันทึก 11 บทเรียน, 
+                เอกสารเครื่องมือพัฒนา และระบบประมวลผลคำสั่ง MariaDB Lab SQL ทั้ง 5 แบบฝึกหัด
+              </p>
+              <p class="hero-desc lang-en">
+                Student developer portfolio featuring personal profile, 11 course chapters, 
+                development toolchain documentation, and a live MariaDB SQL lab system.
+              </p>
+
+              <div class="hero-actions">
+                <a href="profile.html" class="btn btn-primary">
+                  <span class="lang-th">ดูประวัติส่วนตัว</span>
+                  <span class="lang-en">View Profile</span>
+                  <span class="card-link-arrow">→</span>
+                </a>
+                <a href="index.php" class="btn btn-secondary">
+                  <span class="lang-th">ระบบแสดงผล Lab SQL</span>
+                  <span class="lang-en">Open SQL Lab</span>
+                  <span class="card-link-arrow">→</span>
+                </a>
+              </div>
             </div>
 
-            <p class="hero-desc lang-th">
-              เว็บไซต์พอร์ทัลส่วนตัวรวม 4 เมนูตามข้อกำหนด TOR: ประวัติส่วนตัว 7 ด้าน, บันทึก 11 บทเรียน, 
-              เอกสารเครื่องมือพัฒนา และระบบประมวลผลคำสั่ง MariaDB Lab SQL ทั้ง 5 แบบฝึกหัด
-            </p>
-            <p class="hero-desc lang-en">
-              Student developer portfolio featuring personal profile, 11 course chapters, 
-              development toolchain documentation, and a live MariaDB SQL lab system.
-            </p>
-
-            <div class="hero-actions">
-              <a href="profile.html" class="btn btn-primary">
-                <span class="lang-th">ดูประวัติส่วนตัว</span>
-                <span class="lang-en">View Profile</span>
-                <span class="card-link-arrow">→</span>
-              </a>
-              <a href="index.php" class="btn btn-secondary">
-                <span class="lang-th">ระบบแสดงผล Lab SQL</span>
-                <span class="lang-en">Open SQL Lab</span>
-                <span class="card-link-arrow">→</span>
-              </a>
+            <!-- Right Column: Interactive macOS Terminal & Server Diagnostics -->
+            <div class="macos-terminal" aria-label="macOS Terminal Preview">
+              <div class="macos-terminal-bar">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <span style="width: 10px; height: 10px; border-radius: 50%; background: #ff5f56; display: inline-block;"></span>
+                  <span style="width: 10px; height: 10px; border-radius: 50%; background: #ffbd2e; display: inline-block;"></span>
+                  <span style="width: 10px; height: 10px; border-radius: 50%; background: #27c93f; display: inline-block;"></span>
+                </div>
+                <span>bash &bull; 6904062660068@project.cs.kmutnb.ac.th</span>
+                <span style="font-size: 0.68rem; color: var(--accent-emerald);">● LIVE</span>
+              </div>
+              <div class="macos-terminal-body">
+                <div>
+                  <span class="terminal-prompt">patipan@project:~$</span> <span class="terminal-cmd">neofetch --kmutnb</span>
+                </div>
+                <div style="color: #94a3b8; font-size: 0.72rem; margin: 3px 0;">
+                  <div><span class="terminal-dim">Host:</span>   <span style="color: #f1f5f9;">project.cs.kmutnb.ac.th</span></div>
+                  <div><span class="terminal-dim">OS:</span>     <span style="color: #f1f5f9;">CentOS Stream 9 (Linux x86_64)</span></div>
+                  <div><span class="terminal-dim">Stack:</span>  <span style="color: #f1f5f9;">Apache 2.4.57 &bull; PHP 8.0.30</span></div>
+                  <div><span class="terminal-dim">DB:</span>     <span class="terminal-success">MariaDB 10.5.22 (Port 3306)</span></div>
+                  <div><span class="terminal-dim">User:</span>   <span class="terminal-prompt">6904062660068 (Patipan Inmool)</span></div>
+                  <div><span class="terminal-dim">Dept:</span>   <span>Dept. of CS &amp; Info Science</span></div>
+                </div>
+                <div>
+                  <span class="terminal-prompt">patipan@project:~$</span> <span class="terminal-cmd">mariadb -u 6904062660068 -p</span>
+                </div>
+                <div style="color: #10b981; font-size: 0.72rem;">
+                  [✓] Connected to <code>db_6904062660068</code> (5 TOR Tables Ready)
+                </div>
+                <div>
+                  <span class="terminal-prompt">MariaDB [db_6904062660068]&gt;</span> <span style="color: #f8fafc;">SELECT * FROM Student LIMIT 5;</span><span class="terminal-cursor"></span>
+                </div>
+              </div>
             </div>
+
           </div>
-
-          <!-- Right Column: Interactive macOS Terminal & Server Diagnostics -->
-          <div class="macos-terminal" aria-label="macOS Terminal Preview">
-            <div class="macos-terminal-bar">
-              <div style="display: flex; align-items: center; gap: 6px;">
-                <span style="width: 10px; height: 10px; border-radius: 50%; background: #ff5f56; display: inline-block;"></span>
-                <span style="width: 10px; height: 10px; border-radius: 50%; background: #ffbd2e; display: inline-block;"></span>
-                <span style="width: 10px; height: 10px; border-radius: 50%; background: #27c93f; display: inline-block;"></span>
-              </div>
-              <span>bash &bull; 6904062660068@project.cs.kmutnb.ac.th</span>
-              <span style="font-size: 0.68rem; color: var(--accent-emerald);">● LIVE</span>
-            </div>
-            <div class="macos-terminal-body">
-              <div>
-                <span class="terminal-prompt">patipan@project:~$</span> <span class="terminal-cmd">neofetch --kmutnb</span>
-              </div>
-              <div style="color: #94a3b8; font-size: 0.72rem; margin: 3px 0;">
-                <div><span class="terminal-dim">Host:</span>   <span style="color: #f1f5f9;">project.cs.kmutnb.ac.th</span></div>
-                <div><span class="terminal-dim">OS:</span>     <span style="color: #f1f5f9;">CentOS Stream 9 (Linux x86_64)</span></div>
-                <div><span class="terminal-dim">Stack:</span>  <span style="color: #f1f5f9;">Apache 2.4.57 &bull; PHP 8.0.30</span></div>
-                <div><span class="terminal-dim">DB:</span>     <span class="terminal-success">MariaDB 10.5.22 (Port 3306)</span></div>
-                <div><span class="terminal-dim">User:</span>   <span class="terminal-prompt">6904062660068 (Patipan Inmool)</span></div>
-                <div><span class="terminal-dim">Dept:</span>   <span>Dept. of CS &amp; Info Science</span></div>
-              </div>
-              <div>
-                <span class="terminal-prompt">patipan@project:~$</span> <span class="terminal-cmd">mariadb -u 6904062660068 -p</span>
-              </div>
-              <div style="color: #10b981; font-size: 0.72rem;">
-                [✓] Connected to <code>db_6904062660068</code> (5 TOR Tables Ready)
-              </div>
-              <div>
-                <span class="terminal-prompt">MariaDB [db_6904062660068]&gt;</span> <span style="color: #f8fafc;">SELECT * FROM Student LIMIT 5;</span><span class="terminal-cursor"></span>
-              </div>
-            </div>
-          </div>
-
         </div>
-      </div>
+      </section>
 
-      <!-- macOS Window Footer: Navigation Controls (ก่อนหน้า / ถัดไป) -->
-      <div class="macos-window-footer" aria-label="Window Navigation">
-        <a href="index.php" class="btn btn-secondary macos-nav-btn" title="ไปยังเมนูก่อนหน้า (Lab SQL)">
-          <span class="card-link-arrow">←</span>
-          <span class="lang-th">ก่อนหน้า</span>
-          <span class="lang-en">Previous</span>
-        </a>
-        <div class="window-nav-dots" aria-label="Page indicator dots">
-          <span class="nav-step-dot active" title="1. หน้าแรก"></span>
-          <span class="nav-step-dot" title="2. ประวัติส่วนตัว"></span>
-          <span class="nav-step-dot" title="3. บทเรียน"></span>
-          <span class="nav-step-dot" title="4. เครื่องมือพัฒนา"></span>
-          <span class="nav-step-dot" title="5. Lab SQL"></span>
-        </div>
-        <a href="profile.html" class="btn btn-primary macos-nav-btn" title="ไปยังเมนูถัดไป (ประวัติส่วนตัว)">
-          <span class="lang-th">ถัดไป</span>
-          <span class="lang-en">Next</span>
-          <span class="card-link-arrow">→</span>
-        </a>
-      </div>
-    </section>
+      <!-- Side Navigation: Next (ถัดไป: ประวัติส่วนตัว) -->
+      <a href="profile.html" class="side-nav-btn side-nav-next" title="ถัดไป: ประวัติส่วนตัว (Module 01)" aria-label="Next: Profile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+        <span class="side-nav-tooltip">
+          <span class="lang-th">ถัดไป: ประวัติส่วนตัว</span>
+          <span class="lang-en">Next: Profile</span>
+        </span>
+      </a>
+
+    </div>
 
     <!-- Bento Grid Showcase (Inspired by Vercel & Linear) -->
     <section>
@@ -766,7 +775,7 @@
     </div>
   </footer>
 
-  <script src="lang.js"></script>
+  <script src="lang.js?v=2.3"></script>
   <script>
     function toggleMenu() {
       const menu = document.getElementById('navMenu');

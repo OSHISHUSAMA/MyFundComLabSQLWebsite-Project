@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>สรุป 11 บทเรียนวิทยาการคอมพิวเตอร์ (Learning Portfolio) | KMUTNB CS</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2.3">
   <link rel="icon" type="image/png" href="images/logo_cs.png">
   <style>
     .learning-nav-pills {
@@ -415,15 +418,26 @@
   <!-- Main Content -->
   <main class="main-container">
 
-    <div>
-      <h1 style="font-size: 1.75rem;">
-        <span class="lang-th">สรุปบทเรียนวิทยาการคอมพิวเตอร์ (Learning Portfolio)</span>
-        <span class="lang-en">Computer Science Academic Portfolio</span>
-      </h1>
-      <p style="color: var(--text-muted); font-size: 0.9rem;">
-        <span class="lang-th">บันทึกสรุปสาระสำคัญและองค์ความรู้ครอบคลุมทั้ง 11 บทเรียน รายวิชาวิทยาการคอมพิวเตอร์เบื้องต้น (Fundamental of Computer Science) มจพ.</span>
-        <span class="lang-en">Structured study notes across all 11 foundational computer science chapters at KMUTNB</span>
-      </p>
+    <!-- Header Title with Quick Navigation -->
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+      <div>
+        <h1 style="font-size: 1.75rem;">
+          <span class="lang-th">สรุปบทเรียนวิทยาการคอมพิวเตอร์ (Learning Portfolio)</span>
+          <span class="lang-en">Computer Science Academic Portfolio</span>
+        </h1>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          <span class="lang-th">บันทึกสรุปสาระสำคัญและองค์ความรู้ครอบคลุมทั้ง 11 บทเรียน รายวิชาวิทยาการคอมพิวเตอร์เบื้องต้น (Fundamental of Computer Science) มจพ.</span>
+          <span class="lang-en">Structured study notes across all 11 foundational computer science chapters at KMUTNB</span>
+        </p>
+      </div>
+      <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+        <a href="profile.html" class="btn btn-secondary btn-sm" title="ก่อนหน้า: ประวัติส่วนตัว (Profile)">
+          ← <span class="lang-th">ประวัติส่วนตัว</span><span class="lang-en">Profile</span>
+        </a>
+        <a href="tools.html" class="btn btn-primary btn-sm" title="ถัดไป: เครื่องมือพัฒนา (Tools)">
+          <span class="lang-th">เครื่องมือพัฒนา</span><span class="lang-en">Tools</span> →
+        </a>
+      </div>
     </div>
 
     <!-- Quick Navigation Pills -->
@@ -1659,19 +1673,41 @@
       </div>
     </section>
 
+    <!-- Bottom Navigation Bar (ก่อนหน้า / ถัดไป) -->
+    <nav class="page-bottom-nav" aria-label="Page navigation">
+      <a href="profile.html" class="page-nav-btn page-nav-prev" title="ก่อนหน้า: ประวัติส่วนตัว">
+        <span class="page-nav-arrow">←</span>
+        <div class="page-nav-text-group">
+          <span class="page-nav-label"><span class="lang-th">ก่อนหน้า</span><span class="lang-en">Previous</span></span>
+          <span class="page-nav-title"><span class="lang-th">ประวัติส่วนตัว</span><span class="lang-en">Profile</span></span>
+        </div>
+      </a>
+
+      <a href="tools.html" class="page-nav-btn page-nav-next" title="ถัดไป: เครื่องมือพัฒนา">
+        <div class="page-nav-text-group" style="text-align: right;">
+          <span class="page-nav-label"><span class="lang-th">ถัดไป</span><span class="lang-en">Next</span></span>
+          <span class="page-nav-title"><span class="lang-th">เครื่องมือพัฒนา</span><span class="lang-en">Tools</span></span>
+        </div>
+        <span class="page-nav-arrow">→</span>
+      </a>
+    </nav>
+
   </main>
 
   <!-- Global Footer -->
-  <footer class="app-footer">
-    <div class="app-footer-container" style="justify-content: center; text-align: center;">
+  <footer class="app-footer" id="contact">
+    <div class="app-footer-container">
       <div>
-        <span class="lang-th"><strong>นายปฏิภาณ อินมูล</strong> • ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ คณะวิทยาศาสตร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</span>
-        <span class="lang-en"><strong>Patipan Inmool</strong> • Dept. of Computer and Information Science, Faculty of Applied Science, King Mongkut's University of Technology North Bangkok</span>
+        <span class="lang-th"><strong>นายปฏิภาณ อินมูล</strong> • รหัสนักศึกษา 6904062660068 • ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ คณะวิทยาศาสตร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</span>
+        <span class="lang-en"><strong>Patipan Inmool</strong> • Student ID: 6904062660068 • Dept. of Computer and Information Science, Faculty of Applied Science, King Mongkut's University of Technology North Bangkok</span>
+      </div>
+      <div>
+        Server: <code>project.cs.kmutnb.ac.th</code> | <span class="lang-th">ไดเรกทอรี:</span><span class="lang-en">Directory:</span> <code>public_html</code>
       </div>
     </div>
   </footer>
 
-  <script src="lang.js"></script>
+  <script src="lang.js?v=2.3"></script>
   <script>
     function toggleMenu() {
       const menu = document.getElementById('navMenu');

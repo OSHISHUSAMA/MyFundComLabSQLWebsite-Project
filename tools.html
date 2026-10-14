@@ -3,109 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>เครื่องมือพัฒนาเว็บไซต์ (Developer Tools) | KMUTNB CS</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2.3">
   <link rel="icon" type="image/png" href="images/logo_cs.png">
-  <style>
-    .tools-list-layout {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .tool-detail-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      box-shadow: var(--shadow-card);
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 1.75rem;
-      align-items: flex-start;
-      transition: var(--transition);
-    }
-
-    .tool-detail-card:hover {
-      border-color: rgba(255, 255, 255, 0.18);
-      transform: translateY(-2px);
-    }
-
-    [data-theme="light"] .tool-detail-card:hover {
-      border-color: rgba(0, 0, 0, 0.2);
-    }
-
-    @media (max-width: 850px) {
-      .tool-detail-card {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .tool-brand-box {
-      background: var(--bg-surface-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1.25rem 1rem;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .tool-content {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .tool-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 0.6rem;
-    }
-
-    .tool-name {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .tool-role-tag {
-      font-size: 0.725rem;
-      padding: 0.2rem 0.6rem;
-      border-radius: var(--radius-full);
-      background: var(--bg-surface-elevated);
-      color: var(--text-dim);
-      font-weight: 600;
-      border: 1px solid var(--border-subtle);
-      font-family: var(--font-mono);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .how-to-use-box {
-      background: var(--bg-surface-elevated);
-      border-left: 3px solid var(--accent-primary);
-      padding: 0.85rem 1rem;
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      font-size: 0.85rem;
-      color: var(--text-main);
-    }
-
-    .how-to-use-box strong {
-      color: var(--accent-primary);
-      display: block;
-      margin-bottom: 0.25rem;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-  </style>
   <script>
     (function() {
       var mode = localStorage.getItem('cs_theme_mode') || 'system';
@@ -366,15 +269,26 @@
   <!-- Main Container -->
   <main class="main-container">
 
-    <div>
-      <h1 style="font-size: 1.75rem;">
-        <span class="lang-th">เครื่องมือพัฒนาเว็บไซต์ (Developer Tools)</span>
-        <span class="lang-en">Developer Toolchain &amp; Workflow</span>
-      </h1>
-      <p style="color: var(--text-muted); font-size: 0.9rem;">
-        <span class="lang-th">บันทึกเครื่องมือ ซอฟต์แวร์ และสภาพแวดล้อมที่ใช้งานจริงในการพัฒนาและติดตั้งเว็บไซต์</span>
-        <span class="lang-en">Overview of development tools and environments utilized across project development and deployment</span>
-      </p>
+    <!-- Header Title with Quick Navigation -->
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+      <div>
+        <h1 style="font-size: 1.75rem;">
+          <span class="lang-th">เครื่องมือพัฒนาเว็บไซต์ (Developer Tools)</span>
+          <span class="lang-en">Developer Toolchain &amp; Workflow</span>
+        </h1>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          <span class="lang-th">บันทึกเครื่องมือ ซอฟต์แวร์ และสภาพแวดล้อมที่ใช้งานจริงในการพัฒนาและติดตั้งเว็บไซต์</span>
+          <span class="lang-en">Overview of development tools and environments utilized across project development and deployment</span>
+        </p>
+      </div>
+      <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+        <a href="learning.html" class="btn btn-secondary btn-sm" title="ก่อนหน้า: สรุป 11 บทเรียน (Learning)">
+          ← <span class="lang-th">สรุป 11 บทเรียน</span><span class="lang-en">Learning</span>
+        </a>
+        <a href="index.php" class="btn btn-primary btn-sm" title="ถัดไป: แบบฝึกปฏิบัติ SQL (Lab SQL)">
+          <span class="lang-th">Lab SQL</span><span class="lang-en">Lab SQL</span> →
+        </a>
+      </div>
     </div>
 
     <div class="tools-list-layout">
@@ -405,9 +319,18 @@
             <span class="lang-th">ใช้เป็นเครื่องมือหลักในการเขียนโค้ดหน้าเว็บทั้งหมด (<code>index.html</code>, <code>profile.html</code>, <code>learning.html</code>, <code>tools.html</code>), โค้ดเชื่อมต่อฐานข้อมูล PHP และไฟล์สไตล์ชีต <code>style.css</code></span>
             <span class="lang-en">Used as the primary workstation to craft all HTML pages, CSS layouts, client-side scripts, and PHP MariaDB query scripts.</span>
           </div>
-          <div class="code-block" style="margin: 0; padding: 0.65rem 0.85rem; font-size: 0.8rem;">
-            <span class="code-badge">CLI / RUNTIME</span>
-            code . &amp;&amp; php -S localhost:8000
+          <div class="tool-code-snippet">
+            <div class="tool-code-bar">
+              <div class="tool-code-dots" aria-hidden="true">
+                <span class="tool-code-dot red"></span>
+                <span class="tool-code-dot yellow"></span>
+                <span class="tool-code-dot green"></span>
+              </div>
+              <span class="tool-code-badge">CLI / RUNTIME</span>
+            </div>
+            <div class="tool-code-body">
+              <code>code . &amp;&amp; php -S localhost:8000</code>
+            </div>
           </div>
         </div>
       </article>
@@ -438,9 +361,18 @@
             <span class="lang-th">ใช้เชื่อมต่อไปยังเซิร์ฟเวอร์ <code>project.cs.kmutnb.ac.th</code> เพื่ออัปโหลดไฟล์เว็บและรูปภาพจากเครื่องส่วนตัวเข้าไปยังไดเรกทอรี <code>public_html</code> ของบัญชีนักศึกษา</span>
             <span class="lang-en">Used to connect to <code>project.cs.kmutnb.ac.th</code> on port 22 and upload all project files directly into the student account's <code>public_html</code> folder.</span>
           </div>
-          <div class="code-block" style="margin: 0; padding: 0.65rem 0.85rem; font-size: 0.8rem;">
-            <span class="code-badge">SFTP ENDPOINT</span>
-            sftp://6904062660068@project.cs.kmutnb.ac.th:22/home/6904062660068/public_html
+          <div class="tool-code-snippet">
+            <div class="tool-code-bar">
+              <div class="tool-code-dots" aria-hidden="true">
+                <span class="tool-code-dot red"></span>
+                <span class="tool-code-dot yellow"></span>
+                <span class="tool-code-dot green"></span>
+              </div>
+              <span class="tool-code-badge">SFTP ENDPOINT</span>
+            </div>
+            <div class="tool-code-body">
+              <code>sftp://6904062660068@project.cs.kmutnb.ac.th:22/home/6904062660068/public_html</code>
+            </div>
           </div>
         </div>
       </article>
@@ -471,9 +403,18 @@
             <span class="lang-th">ใช้ล็อกอินเข้าสู่ Linux Server เพื่อจัดการสิทธิ์ไฟล์ด้วยคำสั่ง <code>chmod</code> และเข้าใช้งานฐานข้อมูล MariaDB ด้วยคำสั่ง <code>mariadb -u รหัสนักศึกษา -p</code> เพื่อทดสอบคำสั่ง SQL ก่อนนำมาใส่ในไฟล์ PHP</span>
             <span class="lang-en">Used to manage file permissions (<code>chmod</code>), inspect directories, and run interactive MariaDB CLI queries before writing PHP scripts.</span>
           </div>
-          <div class="code-block" style="margin: 0; padding: 0.65rem 0.85rem; font-size: 0.8rem;">
-            <span class="code-badge">SSH COMMAND</span>
-            ssh 6904062660068@project.cs.kmutnb.ac.th -p 22 &amp;&amp; chmod -R 755 public_html/
+          <div class="tool-code-snippet">
+            <div class="tool-code-bar">
+              <div class="tool-code-dots" aria-hidden="true">
+                <span class="tool-code-dot red"></span>
+                <span class="tool-code-dot yellow"></span>
+                <span class="tool-code-dot green"></span>
+              </div>
+              <span class="tool-code-badge">SSH COMMAND</span>
+            </div>
+            <div class="tool-code-body">
+              <code>ssh 6904062660068@project.cs.kmutnb.ac.th -p 22 &amp;&amp; chmod -R 755 public_html/</code>
+            </div>
           </div>
         </div>
       </article>
@@ -504,9 +445,18 @@
             <span class="lang-th">ใช้ในการรันระบบแสดงผล Lab SQL ทั้งหมด (<code>db.php</code>, <code>index.php</code>, <code>Lab1.php</code> – <code>Lab5.php</code>) เพื่อดึงข้อมูลจริงจากตาราง <code>Student</code>, <code>Faculty</code>, <code>Course</code>, <code>GradeStd</code> และ <code>Department</code></span>
             <span class="lang-en">Powers the complete SQL Lab suite (<code>db.php</code>, <code>index.php</code>, <code>Lab1.php</code>–<code>Lab5.php</code>) to fetch real database records from MariaDB into clean tables.</span>
           </div>
-          <div class="code-block" style="margin: 0; padding: 0.65rem 0.85rem; font-size: 0.8rem;">
-            <span class="code-badge">SQL CLIENT</span>
-            mariadb -u 6904062660068 -p --database=db_6904062660068
+          <div class="tool-code-snippet">
+            <div class="tool-code-bar">
+              <div class="tool-code-dots" aria-hidden="true">
+                <span class="tool-code-dot red"></span>
+                <span class="tool-code-dot yellow"></span>
+                <span class="tool-code-dot green"></span>
+              </div>
+              <span class="tool-code-badge">SQL CLIENT</span>
+            </div>
+            <div class="tool-code-body">
+              <code>mariadb -u 6904062660068 -p --database=db_6904062660068</code>
+            </div>
           </div>
         </div>
       </article>
@@ -537,28 +487,59 @@
             <span class="lang-th">ใช้ Antigravity CLI ร่วมกับโมเดล Gemini 3.8 Flash ในการตรวจสอบไวยากรณ์ (PHP Syntax Lint, การปิดแท็ก Semantic HTML5, CSS Responsiveness), ช่วยจัดระเบียบโครงสร้างสรุป 11 บทเรียนใน <code>learning.html</code>, ตรวจสอบความถูกต้องของคำสั่ง SQL Relational JOIN ใน Lab 1–5 และขัดเกลา UI/UX หน้าเว็บให้ได้มาตรฐาน Developer Portfolio</span>
             <span class="lang-en">Utilized Antigravity CLI and Gemini 3.8 Flash to audit source syntax (PHP linting, HTML5 tag validation, CSS responsiveness), structure academic notes across all 11 chapters in <code>learning.html</code>, verify relational SQL join logic across Labs 1–5, and refine UI/UX styling.</span>
           </div>
-          <div class="code-block" style="margin: 0; padding: 0.65rem 0.85rem; font-size: 0.8rem;">
-            <span class="code-badge">AGENTIC CLI</span>
-            agy --model gemini-3.8-flash "audit project --validate-html --lint-php"
+          <div class="tool-code-snippet">
+            <div class="tool-code-bar">
+              <div class="tool-code-dots" aria-hidden="true">
+                <span class="tool-code-dot red"></span>
+                <span class="tool-code-dot yellow"></span>
+                <span class="tool-code-dot green"></span>
+              </div>
+              <span class="tool-code-badge">AGENTIC CLI</span>
+            </div>
+            <div class="tool-code-body">
+              <code>agy --model gemini-3.8-flash "audit project --validate-html --lint-php"</code>
+            </div>
           </div>
         </div>
       </article>
 
     </div>
 
+    <!-- Bottom Navigation Bar (ก่อนหน้า / ถัดไป) -->
+    <nav class="page-bottom-nav" aria-label="Page navigation">
+      <a href="learning.html" class="page-nav-btn page-nav-prev" title="ก่อนหน้า: สรุป 11 บทเรียน">
+        <span class="page-nav-arrow">←</span>
+        <div class="page-nav-text-group">
+          <span class="page-nav-label"><span class="lang-th">ก่อนหน้า</span><span class="lang-en">Previous</span></span>
+          <span class="page-nav-title"><span class="lang-th">สรุป 11 บทเรียน</span><span class="lang-en">Learning</span></span>
+        </div>
+      </a>
+
+      <a href="index.php" class="page-nav-btn page-nav-next" title="ถัดไป: แบบฝึกปฏิบัติ SQL">
+        <div class="page-nav-text-group" style="text-align: right;">
+          <span class="page-nav-label"><span class="lang-th">ถัดไป</span><span class="lang-en">Next</span></span>
+          <span class="page-nav-title"><span class="lang-th">Lab SQL</span><span class="lang-en">Lab SQL</span></span>
+        </div>
+        <span class="page-nav-arrow">→</span>
+      </a>
+    </nav>
+
   </main>
 
   <!-- Global Footer -->
-  <footer class="app-footer">
-    <div class="app-footer-container" style="justify-content: center; text-align: center;">
+  <footer class="app-footer" id="contact">
+    <div class="app-footer-container">
       <div>
-        <span class="lang-th"><strong>นายปฏิภาณ อินมูล</strong> • ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ คณะวิทยาศาสตร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</span>
-        <span class="lang-en"><strong>Patipan Inmool</strong> • Dept. of Computer and Information Science, Faculty of Applied Science, King Mongkut's University of Technology North Bangkok</span>
+        <span class="lang-th"><strong>นายปฏิภาณ อินมูล</strong> • รหัสนักศึกษา 6904062660068 • ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ คณะวิทยาศาสตร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</span>
+        <span class="lang-en"><strong>Patipan Inmool</strong> • Student ID: 6904062660068 • Dept. of Computer and Information Science, Faculty of Applied Science, King Mongkut's University of Technology North Bangkok</span>
+      </div>
+      <div>
+        Server: <code>project.cs.kmutnb.ac.th</code> | <span class="lang-th">ไดเรกทอรี:</span><span class="lang-en">Directory:</span> <code>public_html</code>
       </div>
     </div>
   </footer>
 
-  <script src="lang.js"></script>
+  <script src="lang.js?v=2.3"></script>
   <script>
     function toggleMenu() {
       const menu = document.getElementById('navMenu');

@@ -1,3 +1,16 @@
+# Database Configuration (เก็บรหัสผ่านจริง ไม่ขึ้น GitHub)
 db_config.php
+
+# Course Materials & Lecture Slides (ไฟล์ PDF สไลด์ขนาดใหญ่ รวมเกือบ 30MB ที่ทำให้ AI Import ล้มเหลว)
+course_materials/
+
+# Archives & Temporary Uploads
 public_html_upload/
 *.zip
+*.tar.gz
+*.rar
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+*.log

@@ -403,6 +403,54 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
+    // ==========================================================================
+    // Smooth Scroll Reveal System (Native IntersectionObserver + a11y reduced-motion)
+    // ==========================================================================
+    function initScrollReveal() {
+      var prefersReduced = false;
+      try {
+        prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      } catch (e) {}
+
+      var targets = document.querySelectorAll('.topic-section, .subtopic-card, .section-card, .feature-card, .tool-card, .lab-card, .table-wrap');
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        for (var i = 0; i < targets.length; i++) {
+          targets[i].classList.add('is-revealed');
+        }
+        return;
+      }
+
+      var observer = new IntersectionObserver(function(entries, obs) {
+        for (var i = 0; i < entries.length; i++) {
+          var entry = entries[i];
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            obs.unobserve(entry.target);
+          }
+        }
+      }, {
+        root: null,
+        rootMargin: '0px 0px -40px 0px',
+        threshold: 0.05
+      });
+
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      for (var j = 0; j < targets.length; j++) {
+        var el = targets[j];
+        var rect = el.getBoundingClientRect();
+        // If element is already in the initial viewport, reveal immediately without delaying LCP
+        if (rect.top < vh * 0.88) {
+          el.classList.add('is-revealed');
+        } else {
+          el.classList.add('reveal-on-scroll');
+          observer.observe(el);
+        }
+      }
+    }
+
+    initScrollReveal();
+
     // Dismiss Skeleton Screen smoothly
     function dismissSkeleton() {
       var sk = document.getElementById('skeleton-screen');

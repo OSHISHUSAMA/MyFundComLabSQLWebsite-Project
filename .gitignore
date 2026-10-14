@@ -1,15 +1,3 @@
 db_config.php
-
-# Course materials are kept locally for reference, not in the source repository.
-# Keeping large PDFs out makes GitHub-based AI imports more reliable.
-course_materials/
-
 public_html_upload/
 *.zip
-*.tar.gz
-*.rar
-
-# OS and editor artifacts
-.DS_Store
-Thumbs.db
-*.log

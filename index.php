@@ -45,7 +45,9 @@ page_start('แบบฝึกปฏิบัติ SQL จำนวน 5 ข้
       <?php if ($db_connected): ?>
         <span class="summary" style="margin-bottom: 0;">● เชื่อมต่อ MariaDB สำเร็จ</span>
       <?php else: ?>
-        <span class="summary" style="margin-bottom: 0; background: #fef3c7; color: #92400e;">○ โหมดจำลอง / รออัปโหลดขึ้นเซิร์ฟเวอร์จริง</span>
+        <a href="db_error.php" class="summary" style="margin-bottom: 0; background: #fee2e2; color: #991b1b; border: 1px solid #f87171; text-decoration: none;">
+          ✕ เชื่อมต่อ MariaDB ไม่สำเร็จ (ดูวิธีแก้ไข) &rarr;
+        </a>
       <?php endif; ?>
       
       <a href="health_check.php" class="btn btn-secondary btn-sm" style="padding: 6px 12px; font-size: 0.825rem; text-decoration: none; border-radius: 8px;">

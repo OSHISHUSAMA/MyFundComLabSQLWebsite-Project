@@ -279,11 +279,16 @@ function show_table(?PDO $pdo, string $sql): void {
     echo '</div>';
 
     if ($pdo === null) {
-        // โหมดจำลองผลลัพธ์เมื่อเปิดดูไฟล์ในเครื่องออฟไลน์นอกเซิร์ฟเวอร์
-        echo '<div class="summary" style="background:#fef3c7; color:#92400e;">⚠️ จำลองการทำงานออฟไลน์ (พร้อมเชื่อมต่อ MariaDB เมื่ออัปโหลดขึ้นเซิร์ฟเวอร์จริง)</div>';
+        echo '<div class="error" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">';
+        echo '<div>';
+        echo '<strong>⚠️ ไม่สามารถเชื่อมต่อฐานข้อมูล MariaDB ได้ (Database Connection Failed)</strong><br>';
+        echo '<span style="font-size: 0.85rem;">ไม่สามารถประมวลผลคำสั่ง SQL ได้ เนื่องจากขาดการเชื่อมต่อกับ MariaDB</span>';
+        echo '</div>';
+        echo '<a href="db_error.php" class="btn btn-secondary btn-sm" style="padding: 7px 14px; text-decoration: none; border-radius: 8px;">ดูรายละเอียดหน้า Error (DB Error Page) &rarr;</a>';
+        echo '</div>';
         echo '<div class="intro" style="border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.08);">';
         echo '<h3>สถานะฐานข้อมูล: Offline Mock Mode</h3>';
-        echo '<p>ไฟล์นี้ได้รับการกำหนดค่าบัญชีนักศึกษา <code>6904062660068</code> เรียบร้อยแล้ว เมื่อนำขึ้นเซิร์ฟเวอร์ <strong>project.cs.kmutnb.ac.th</strong> คำสั่ง SQL ด้านบนจะดึงข้อมูลจริงจากตาราง MariaDB มาแสดงในตารางทันที</p>';
+        echo '<p>ไฟล์นี้ได้รับการกำหนดค่าบัญชีนักศึกษา <code>6904062660068</code> เรียบร้อยแล้ว หากกำลังทดสอบในเครื่องออฟไลน์ ระบบจะจำลองผลลัพธ์ไว้ แต่หากอยู่บนเซิร์ฟเวอร์จริง <strong>project.cs.kmutnb.ac.th</strong> กรุณาตรวจสอบไฟล์ <code>db_config.php</code> และการเปิดบริการ MariaDB</p>';
         echo '</div>';
         return;
     }
@@ -329,7 +334,14 @@ function show_table(?PDO $pdo, string $sql): void {
 function page_end(): void {
 ?>
     </main>
-    <footer>จัดทำโดย: นายปฏิภาณ อินมูล / 6904062660068 (69-040626-6006-8)</footer>
+<?php
+    $current_script = basename($_SERVER['PHP_SELF'] ?? '');
+    if ($current_script === 'index.php' || $current_script === 'health_check.php') {
+        echo '    <footer>จัดทำโดย: นายปฏิภาณ อินมูล / 6904062660068 (69-040626-6006-8)</footer>' . "\n";
+    } else {
+        echo '    <footer>นายปฏิภาณ อินมูล • ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ คณะวิทยาศาสตร์ประยุกต์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</footer>' . "\n";
+    }
+?>
   </div>
 
   <!-- ปุ่มกลับขึ้นบนสุด (Floating Back to Top Button) -->

@@ -216,9 +216,10 @@ code {
 }
 
 .navbar-container {
-  max-width: 1240px;
+  max-width: 1540px;
+  width: 100%;
   margin: 0 auto;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 1.75rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -367,10 +368,10 @@ code {
 
 /* Layout Containers */
 .main-container {
-  max-width: 1240px;
+  max-width: 1540px;
   width: 100%;
   margin: 0 auto;
-  padding: 2.25rem 1.5rem 4rem 1.5rem;
+  padding: 2.25rem 1.75rem 4rem 1.75rem;
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -932,13 +933,18 @@ html[lang="en"] .lang-th {
    ========================================================================== */
 
 .container {
-  max-width: 1120px;
-  margin: 28px auto;
+  max-width: 1540px;
+  width: min(1540px, calc(100% - 3.5rem));
+  margin: 24px auto;
   background: var(--bg-surface);
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 14px 42px rgba(20, 43, 73, 0.08);
   border: 1px solid var(--border-subtle);
+}
+
+.container main {
+  padding: 28px 36px;
 }
 
 .lab-official-header {
@@ -1074,12 +1080,14 @@ html[lang="en"] .lang-th {
   border-radius: 10px;
   background: var(--bg-surface);
   margin-top: 10px;
+  width: 100%;
 }
 
 .container table,
 .table-wrap table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: auto;
 }
 
 .container th,
@@ -1087,18 +1095,20 @@ html[lang="en"] .lang-th {
   background: #174e7d;
   color: #fff;
   text-align: left;
-  padding: 12px 15px;
+  padding: 11px 16px;
   font-size: 0.9rem;
-  white-space: nowrap;
+  white-space: normal;
+  word-break: normal;
 }
 
 .container td,
 .table-wrap td {
-  padding: 10px 15px;
+  padding: 10px 16px;
   border-bottom: 1px solid var(--border-subtle);
   font-size: 0.9rem;
   color: var(--text-main);
-  vertical-align: top;
+  vertical-align: middle;
+  white-space: normal;
 }
 
 .container tbody tr:nth-child(even),
@@ -1189,10 +1199,79 @@ html[lang="en"] .lang-th {
   border-top: 1px solid var(--border-subtle);
 }
 
+/* ==========================================================================
+   Database Schema & Data Dictionary Cards (Wide Layout - No Scrollbars)
+   ========================================================================== */
+.schema-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+  gap: 1.25rem;
+}
+
+.schema-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.schema-table-wrap {
+  overflow-x: visible;
+  margin-top: 0.65rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.schema-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.schema-table th {
+  background: #174e7d;
+  color: #fff;
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 0.825rem;
+  white-space: nowrap;
+}
+
+.schema-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.825rem;
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+.schema-table td code {
+  white-space: nowrap;
+}
+
+.schema-table tbody tr:nth-child(even) {
+  background: var(--bg-surface-elevated);
+}
+
+.schema-table tbody tr:hover {
+  background: var(--bg-surface-hover);
+}
+
 @media (max-width: 600px) {
   .container {
     margin: 0;
+    width: 100%;
     border-radius: 0;
+  }
+  .schema-grid {
+    grid-template-columns: 1fr;
+  }
+  .schema-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .lab-official-header, .container main {
     padding: 22px 18px;

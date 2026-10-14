@@ -89,16 +89,16 @@ foreach ($items as [$file, $name, $detail]) {
     </p>
 
     <!-- Grid of 5 Schema Tables -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem;">
+    <div class="schema-grid">
 
       <!-- Table 1: Student -->
-      <div style="background: var(--bg-surface, #ffffff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 10px; padding: 1rem;">
+      <div class="schema-card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
           <strong style="color: var(--accent-primary, #2563eb); font-size: 0.95rem;">Table: Student (นักศึกษา)</strong>
           <span class="badge-pill" style="font-size: 0.7rem;">Lab 1, 2, 3, 4</span>
         </div>
-        <div class="table-wrap" style="margin-top: 0.5rem;">
-          <table style="font-size: 0.8rem;">
+        <div class="schema-table-wrap">
+          <table class="schema-table">
             <thead><tr><th>Field</th><th>Type</th><th>Key</th><th>คำอธิบาย</th></tr></thead>
             <tbody>
               <tr><td><code>StdID</code></td><td>varchar(20)</td><td><span style="color:#d97706; font-weight:700;">PK</span></td><td>เลขประจำตัวนักศึกษา</td></tr>
@@ -112,13 +112,13 @@ foreach ($items as [$file, $name, $detail]) {
       </div>
 
       <!-- Table 2: Faculty -->
-      <div style="background: var(--bg-surface, #ffffff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 10px; padding: 1rem;">
+      <div class="schema-card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
           <strong style="color: var(--accent-primary, #2563eb); font-size: 0.95rem;">Table: Faculty (คณะ)</strong>
           <span class="badge-pill" style="font-size: 0.7rem;">ExLab, Lab 3</span>
         </div>
-        <div class="table-wrap" style="margin-top: 0.5rem;">
-          <table style="font-size: 0.8rem;">
+        <div class="schema-table-wrap">
+          <table class="schema-table">
             <thead><tr><th>Field</th><th>Type</th><th>Key</th><th>คำอธิบาย</th></tr></thead>
             <tbody>
               <tr><td><code>FacID</code></td><td>varchar(10)</td><td><span style="color:#d97706; font-weight:700;">PK</span></td><td>รหัสคณะ</td></tr>
@@ -129,13 +129,13 @@ foreach ($items as [$file, $name, $detail]) {
       </div>
 
       <!-- Table 3: Department -->
-      <div style="background: var(--bg-surface, #ffffff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 10px; padding: 1rem;">
+      <div class="schema-card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
           <strong style="color: var(--accent-primary, #2563eb); font-size: 0.95rem;">Table: Department (ภาควิชา)</strong>
           <span class="badge-pill" style="font-size: 0.7rem;">Lab 5</span>
         </div>
-        <div class="table-wrap" style="margin-top: 0.5rem;">
-          <table style="font-size: 0.8rem;">
+        <div class="schema-table-wrap">
+          <table class="schema-table">
             <thead><tr><th>Field</th><th>Type</th><th>Key</th><th>คำอธิบาย</th></tr></thead>
             <tbody>
               <tr><td><code>FacID</code></td><td>varchar(10)</td><td><span style="color:#d97706; font-weight:700;">Composite PK</span></td><td>รหัสคณะ</td></tr>
@@ -147,13 +147,13 @@ foreach ($items as [$file, $name, $detail]) {
       </div>
 
       <!-- Table 4: Course -->
-      <div style="background: var(--bg-surface, #ffffff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 10px; padding: 1rem;">
+      <div class="schema-card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
           <strong style="color: var(--accent-primary, #2563eb); font-size: 0.95rem;">Table: Course (รายวิชา)</strong>
           <span class="badge-pill" style="font-size: 0.7rem;">Lab 4, Lab 5</span>
         </div>
-        <div class="table-wrap" style="margin-top: 0.5rem;">
-          <table style="font-size: 0.8rem;">
+        <div class="schema-table-wrap">
+          <table class="schema-table">
             <thead><tr><th>Field</th><th>Type</th><th>Key</th><th>คำอธิบาย</th></tr></thead>
             <tbody>
               <tr><td><code>CourseID</code></td><td>varchar(20)</td><td><span style="color:#d97706; font-weight:700;">PK</span></td><td>รหัสวิชา</td></tr>
@@ -166,13 +166,13 @@ foreach ($items as [$file, $name, $detail]) {
       </div>
 
       <!-- Table 5: GradeStd -->
-      <div style="background: var(--bg-surface, #ffffff); border: 1px solid var(--border-subtle, #e2e8f0); border-radius: 10px; padding: 1rem;">
+      <div class="schema-card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
           <strong style="color: var(--accent-primary, #2563eb); font-size: 0.95rem;">Table: GradeStd (เกรดผลการเรียน)</strong>
           <span class="badge-pill" style="font-size: 0.7rem;">Lab 4</span>
         </div>
-        <div class="table-wrap" style="margin-top: 0.5rem;">
-          <table style="font-size: 0.8rem;">
+        <div class="schema-table-wrap">
+          <table class="schema-table">
             <thead><tr><th>Field</th><th>Type</th><th>Key</th><th>คำอธิบาย</th></tr></thead>
             <tbody>
               <tr><td><code>StdID</code></td><td>varchar(20)</td><td><span style="color:#d97706; font-weight:700;">Composite PK</span></td><td>เลขประจำตัวนักศึกษา</td></tr>

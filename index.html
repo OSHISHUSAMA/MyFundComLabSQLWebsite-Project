@@ -188,13 +188,12 @@
       object-fit: cover;
       border: 1px solid var(--border-subtle);
     }
-
     @media (max-width: 900px) {
       .hero-section {
         padding: 1.75rem 1.25rem;
       }
       .hero-title {
-        font-size: 1.85rem;
+        font-size: 1.6rem;
       }
     }
   </style>
@@ -222,7 +221,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="page-home">
 
   <!-- Skeleton Loading Screen -->
   <div id="skeleton-screen" class="skeleton-screen" aria-hidden="true">
@@ -485,7 +484,7 @@
         <div class="hero-window-grid">
           
           <!-- Left Column: Personal Intro & Quick Action Links -->
-          <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="display: flex; flex-direction: column; gap: 0.9rem;">
             <div class="hero-top-row">
               <span class="status-indicator">
                 <span class="status-dot"></span>
@@ -542,7 +541,7 @@
               <div>
                 <span class="terminal-prompt">patipan@project:~$</span> <span class="terminal-cmd">neofetch --kmutnb</span>
               </div>
-              <div style="color: #94a3b8; font-size: 0.74rem; margin: 4px 0;">
+              <div style="color: #94a3b8; font-size: 0.72rem; margin: 3px 0;">
                 <div><span class="terminal-dim">Host:</span>   <span style="color: #f1f5f9;">project.cs.kmutnb.ac.th</span></div>
                 <div><span class="terminal-dim">OS:</span>     <span style="color: #f1f5f9;">CentOS Stream 9 (Linux x86_64)</span></div>
                 <div><span class="terminal-dim">Stack:</span>  <span style="color: #f1f5f9;">Apache 2.4.57 &bull; PHP 8.0.30</span></div>
@@ -553,7 +552,7 @@
               <div>
                 <span class="terminal-prompt">patipan@project:~$</span> <span class="terminal-cmd">mariadb -u 6904062660068 -p</span>
               </div>
-              <div style="color: #10b981; font-size: 0.74rem;">
+              <div style="color: #10b981; font-size: 0.72rem;">
                 [✓] Connected to <code>db_6904062660068</code> (5 TOR Tables Ready)
               </div>
               <div>
@@ -563,6 +562,27 @@
           </div>
 
         </div>
+      </div>
+
+      <!-- macOS Window Footer: Navigation Controls (ก่อนหน้า / ถัดไป) -->
+      <div class="macos-window-footer" aria-label="Window Navigation">
+        <a href="index.php" class="btn btn-secondary macos-nav-btn" title="ไปยังเมนูก่อนหน้า (Lab SQL)">
+          <span class="card-link-arrow">←</span>
+          <span class="lang-th">ก่อนหน้า</span>
+          <span class="lang-en">Previous</span>
+        </a>
+        <div class="window-nav-dots" aria-label="Page indicator dots">
+          <span class="nav-step-dot active" title="1. หน้าแรก"></span>
+          <span class="nav-step-dot" title="2. ประวัติส่วนตัว"></span>
+          <span class="nav-step-dot" title="3. บทเรียน"></span>
+          <span class="nav-step-dot" title="4. เครื่องมือพัฒนา"></span>
+          <span class="nav-step-dot" title="5. Lab SQL"></span>
+        </div>
+        <a href="profile.html" class="btn btn-primary macos-nav-btn" title="ไปยังเมนูถัดไป (ประวัติส่วนตัว)">
+          <span class="lang-th">ถัดไป</span>
+          <span class="lang-en">Next</span>
+          <span class="card-link-arrow">→</span>
+        </a>
       </div>
     </section>
 

@@ -808,88 +808,240 @@
         <div class="topic-number-badge" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">05</div>
         <div>
           <h2>
-            <span class="lang-th">บทที่ 5 : ระบบอินเทอร์เน็ต เวิลด์ไวด์เว็บ และเทคโนโลยีคลาวด์ (Internet, Web &amp; Cloud Technologies)</span>
-            <span class="lang-en">Chapter 5: The Internet, Web Architecture &amp; Cloud Computing</span>
+            <span class="lang-th">บทที่ 5 : อินเทอร์เน็ต โพรโทคอล TCP/IP และการประมวลผลแบบคลาวด์ (Internet, TCP/IP &amp; Cloud Computing)</span>
+            <span class="lang-en">Chapter 5: The Internet, TCP/IP Protocol Suite &amp; Cloud Computing</span>
           </h2>
-          <span class="lang-th">วิวัฒนาการอินเทอร์เน็ต ชุดโพรโทคอล TCP/IP เลขไอพี สถาปัตยกรรมเว็บ และบริการคลาวด์</span>
-          <span class="lang-en">ARPANET to modern web, TCP/IP suite, IPv4/IPv6 addressing, DNS, HTTP/S, and cloud service models</span>
+          <span class="lang-th">วิวัฒนาการอินเทอร์เน็ต ชุดโพรโทคอล TCP/IP เทียบกับ OSI ระบบหมายเลขไอพี และสถาปัตยกรรมคลาวด์ NIST</span>
+          <span class="lang-en">Internet evolution, TCP/IP vs OSI model, IP addressing, DNS/URL, and NIST cloud architectures</span>
         </div>
       </div>
 
       <p class="topic-intro-p lang-th">
-        ต่อยอดจากระบบเครือข่ายสู่ <strong>เครือข่ายอินเทอร์เน็ต (The Internet)</strong> ซึ่งเป็นเครือข่ายของเครือข่าย (Network of Networks) ที่ครอบคลุมทั่วโลก บทเรียนนี้เจาะลึกวิวัฒนาการจากโครงการวิจัย ARPANET สู่มาตรฐานชุดโพรโทคอล <strong>TCP/IP</strong>, ระบบกำหนดหมายเลขที่อยู่ (IPv4 และ IPv6), การแปลงชื่อโดเมน (DNS), สถาปัตยกรรมเว็บ <strong>Client-Server (HTTP/HTTPS)</strong> และการประยุกต์ใช้บริการคลาวด์คอมพิวติง (Cloud Computing) ในการพัฒนาซอฟต์แวร์
+        ต่อยอดจากระบบเครือข่ายสู่ <strong>เครือข่ายอินเทอร์เน็ต (The Internet)</strong> ซึ่งเป็นเครือข่ายของเครือข่าย (Network of Networks) ที่ครอบคลุมทั่วโลก บทเรียนนี้เจาะลึกวิวัฒนาการจากโครงการวิจัย ARPANET สู่สถาปัตยกรรม Packet Switching, ชุดโพรโทคอลมาตรฐาน <strong>TCP/IP (4 Layers)</strong> เทียบกับ <strong>OSI Model (7 Layers)</strong>, ระบบหมายเลข IP (IPv4 และ IPv6), การแปลงชื่อโดเมน (DNS), โครงสร้าง URL และสถาปัตยกรรมการประมวลผลแบบคลาวด์ <strong>(Cloud Computing)</strong> ตามมาตรฐาน NIST ครอบคลุมทั้งคุณลักษณะ 5 ประการ, รูปแบบบริการ 3 ระดับ (IaaS, PaaS, SaaS) และรูปแบบการติดตั้ง 4 ประเภท (Public, Private, Hybrid, Community Cloud)
       </p>
       <p class="topic-intro-p lang-en">
-        Expanding network fundamentals into the global <strong>Internet</strong>, this chapter details the technological leap from military ARPANET research to the globally unified <strong>TCP/IP protocol suite</strong>. It explores IPv4 and IPv6 address allocation, Domain Name Resolution (DNS), stateless <strong>Client-Server (HTTP/HTTPS)</strong> web lifecycles, and modern Cloud Computing paradigms.
+        Expanding networking fundamentals into the global <strong>Internet</strong>, this chapter details the technological leap from military ARPANET research to packet-switching networks and the globally unified <strong>TCP/IP protocol suite (4 Layers)</strong> compared against the <strong>OSI 7 Layers</strong> reference model. It explores IPv4/IPv6 allocation, Domain Name System (DNS), URL syntax decomposition, Client-Server vs P2P architectures, and modern <strong>Cloud Computing</strong> paradigms aligned with NIST standards (5 essential characteristics, 3 service models: IaaS/PaaS/SaaS, and 4 deployment models).
       </p>
 
       <div class="summary-key-points" style="border-left: 3px solid #8b5cf6;">
         <strong class="lang-th">สาระสำคัญและหลักการในบทที่ 5:</strong>
         <strong class="lang-en">Core Principles &amp; Takeaways in Chapter 5:</strong>
         <ul class="lang-th">
-          <li><strong>กำเนิดและสถาปัตยกรรม TCP/IP:</strong> วิวัฒนาการจาก ARPANET สู่โมเดล 4 ชั้นของ TCP/IP (Network Interface, Internet, Transport, Application) ซึ่งเป็นกระดูกสันหลังของอินเทอร์เน็ตสากล</li>
-          <li><strong>ระบบหมายเลขที่อยู่ (IP Addressing):</strong>
+          <li><strong>กำเนิดและสถาปัตยกรรมอินเทอร์เน็ต (Internet Architecture):</strong>
             <ul>
-              <li><em>IPv4 (32 บิต):</em> แสดงในรูปแบบทศนิยม 4 ชุดคั่นด้วยจุด (Dotted-Decimal เช่น <code>202.44.40.199</code> เซิร์ฟเวอร์ของภาควิชา) มีพื้นที่จำกัดประมาณ 4.3 พันล้านหมายเลข</li>
-              <li><em>IPv6 (128 บิต):</em> แสดงในรูปแบบเลขฐานสิบหก 8 กลุ่มคั่นด้วยโคลอน (Hexadecimal เช่น <code>2001:0db8::1</code>) รองรับอุปกรณ์ IoT มหาศาล</li>
-              <li><em>Private IP &amp; NAT:</em> ไอพีภายในองค์กร (เช่น <code>192.168.x.x</code>, <code>10.x.x.x</code>) โดยมีเราเตอร์ทำ NAT (Network Address Translation) แปลงเป็น Public IP เพื่อออกสู่อินเทอร์เน็ต</li>
+              <li><em>ต้นกำเนิดอินเทอร์เน็ต:</em> พัฒนามาจากโครงการ <strong>ARPANET (ค.ศ. 1969)</strong> ของกระทรวงกลาโหมสหรัฐฯ ออกแบบเครือข่ายแบบกระจายศูนย์โดยใช้เทคนิค <strong>Packet Switching</strong> (แบ่งข้อมูลเป็นแพ็กเกตย่อย หาเส้นทางส่งอิสระ แล้วประกอบคืนที่ปลายทาง) โดยมีผู้ให้บริการอินเทอร์เน็ต <strong>(ISP: Internet Service Provider)</strong> เป็นตัวกลางเชื่อมต่อ</li>
+              <li><em>Client–Server Architecture:</em> สถาปัตยกรรมที่แบ่งหน้าที่ชัดเจนระหว่างเครื่องลูกข่าย (Client เช่น Web Browser) ที่ส่งคำร้องขอ <code>Request</code> ไปยังเครื่องแม่ข่าย (Server เช่น Web/DB Server) เพื่อประมวลผลแล้วส่ง <code>Response</code> กลับมา</li>
+              <li><em>Peer-to-Peer (P2P):</em> สถาปัตยกรรมที่ทุกเครื่องในเครือข่ายมีสถานะเท่าเทียมกัน (Nodes/Peers) ทำหน้าที่เป็นทั้งผู้รับและผู้ให้บริการข้อมูลพร้อมกันโดยไม่ต้องพึ่งเซิร์ฟเวอร์กลาง (เช่น เครือข่าย BitTorrent, Blockchain)</li>
             </ul>
           </li>
-          <li><strong>ระบบชื่อโดเมน (DNS) และโครงสร้าง URL:</strong>
+          <li><strong>ชุดโพรโทคอล TCP/IP และการทำงานของ Transport Layer:</strong>
             <ul>
-              <li>DNS ทำหน้าที่แปลงชื่อที่มนุษย์จำง่าย เช่น <code>cs.kmutnb.ac.th</code> เป็นหมายเลข IP ของโฮสต์</li>
-              <li>โครงสร้าง URL: <code>https://</code> (Protocol) + <code>project.cs.kmutnb.ac.th</code> (Domain/Host) + <code>:443</code> (Port) + <code>/~std/index.php</code> (Path/Resource)</li>
+              <li><strong>TCP (Transmission Control Protocol):</strong> แบบ <em>Connection-oriented</em> มีการสร้างการเชื่อมต่อล่วงหน้าด้วยกระบวนการ <strong>3-Way Handshake (SYN &rarr; SYN-ACK &rarr; ACK)</strong>, มีการตรวจสอบความถูกต้องของข้อมูล (Checksum), ควบคุมการไหลของข้อมูล (Flow Control) และส่งซ้ำเมื่อข้อมูลสูญหาย (เหมาะกับ Web, Email, File Transfer)</li>
+              <li><strong>UDP (User Datagram Protocol):</strong> แบบ <em>Connectionless</em> ส่งข้อมูลทันทีโดยไม่สร้างการเชื่อมต่อ ไม่มีการรับประกันการส่งถึงและไม่ส่งซ้ำ แต่มีความเร็วสูงและ Latency ต่ำ (เหมาะกับ Video Streaming, VoIP, เกมออนไลน์, DNS Query)</li>
             </ul>
           </li>
-          <li><strong>สถาปัตยกรรมเว็บและการสื่อสาร Client-Server:</strong> Web Browser (Client) ส่ง <code>HTTP Request</code> ไปยัง Apache/Nginx (Server) และรับ <code>HTTP Response</code> (HTML, CSS, JS, JSON) พร้อมรหัสสถานะ: 200 OK (สำเร็จ), 301/302 (Redirect), 404 (Not Found), 500 (Internal Server Error)</li>
-          <li><strong>โมเดลบริการ Cloud Computing:</strong>
+          <li><strong>ระบบหมายเลขที่อยู่ (IP Addressing), DNS และ URL:</strong>
             <ul>
-              <li><em>IaaS (Infrastructure as a Service):</em> เช่าทรัพยากรฮาร์ดแวร์เสมือน เช่น CPU, RAM, Storage (AWS EC2, Google Compute Engine)</li>
-              <li><em>PaaS (Platform as a Service):</em> เช่าแพลตฟอร์มพร้อมสภาพแวดล้อมสำหรับ Deploy โค้ดและจัดการฐานข้อมูล (Firebase, Vercel, Heroku)</li>
-              <li><em>SaaS (Software as a Service):</em> ซอฟต์แวร์พร้อมใช้งานผ่านเบราว์เซอร์โดยตรง (Google Workspace, Microsoft 365, Canva)</li>
+              <li><em>IPv4 (32 บิต):</em> แบ่งเป็น 4 ชุด ชุดละ 8 บิต (Octet) คั่นด้วยจุด (เช่น <code>192.168.1.1</code> หรือ <code>202.44.40.199</code> เซิร์ฟเวอร์ มจพ.) รองรับได้ประมาณ 4.29 พันล้านหมายเลข</li>
+              <li><em>IPv6 (128 บิต):</em> เขียนในรูปเลขฐานสิบหก 8 กลุ่ม คั่นด้วยโคลอน (เช่น <code>2001:0db8:85a3::7334</code>) รองรับอุปกรณ์ IoT มหาศาล</li>
+              <li><em>Public IP vs Private IP:</em> Public IP ใช้ระบุตัวตนบนอินเทอร์เน็ตสาธารณะ (ไม่ซ้ำกันทั่วโลก) ส่วน Private IP ใช้เฉพาะภายใน LAN (ช่วง <code>10.x.x.x</code>, <code>172.16-31.x.x</code>, <code>192.168.x.x</code>) โดยมี Router ทำ <strong>NAT (Network Address Translation)</strong> แปลง Private IP เป็น Public IP เพื่อออกสู่อินเทอร์เน็ต</li>
+              <li><em>Static IP vs Dynamic IP:</em> Static IP เป็นการกำหนดค่าคงที่ตายตัวสำหรับเซิร์ฟเวอร์หรือเครื่องพิมพ์ ส่วน Dynamic IP คือการรับหมายเลขอัตโนมัติชั่วคราวผ่าน <strong>DHCP Server</strong></li>
+              <li><em>Domain Name System (DNS):</em> เปรียบเสมือน "สมุดโทรศัพท์ของอินเทอร์เน็ต" ทำหน้าที่แปลงชื่อโดเมนที่มนุษย์จำง่าย (เช่น <code>cs.kmutnb.ac.th</code>) ให้เป็นหมายเลข IP Address</li>
+              <li><em>โครงสร้าง URL (Uniform Resource Locator):</em> เช่น <code>https://cs.kmutnb.ac.th/course-list.jsp</code> ประกอบด้วย Protocol (<code>https://</code>) + Hostname/Domain (<code>cs.kmutnb.ac.th</code> โดยมี ccTLD คือ <code>.th</code> และหมวดสถาบันการศึกษา <code>.ac</code>) + Path/File (<code>/course-list.jsp</code>)</li>
+            </ul>
+          </li>
+          <li><strong>5 คุณลักษณะเด่นของ Cloud Computing ตามมาตรฐาน NIST:</strong>
+            <ul>
+              <li><strong>1. On-Demand Self-Service:</strong> ผู้ใช้สามารถขอใช้งานและปรับเพิ่ม-ลดทรัพยากร (CPU, Storage, Network) ได้ด้วยตนเองอัตโนมัติทันทีโดยไม่ต้องรอเจ้าหน้าที่</li>
+              <li><strong>2. Broad Network Access:</strong> สามารถเข้าถึงบริการได้จากทุกที่ผ่านเครือข่ายอินเทอร์เน็ตด้วยอุปกรณ์ที่หลากหลาย (PC, Tablet, Smartphone)</li>
+              <li><strong>3. Resource Pooling:</strong> ผู้ให้บริการรวมฮาร์ดแวร์ขนาดใหญ่ไว้ด้วยกัน แล้วจัดสรรแบ่งปันแก่ผู้ใช้หลายราย (Multi-tenant) ผ่านเทคโนโลยี <strong>Virtualization (VM &amp; Container)</strong></li>
+              <li><strong>4. Rapid Elasticity:</strong> ความยืดหยุ่นสูง สามารถขยายขนาดระบบ (Scale Up / Scale Out) รองรับผู้ใช้มหาศาล และลดขนาดลง (Scale Down) ได้อย่างรวดเร็ว</li>
+              <li><strong>5. Measured Service:</strong> ระบบคิดค่าใช้จ่ายตามปริมาณการใช้งานจริง (Pay-as-you-go) ช่วยเปลี่ยนต้นทุนจัดซื้อก้อนใหญ่ (CapEx) เป็นค่าใช้จ่ายดำเนินการตามจริง (OpEx)</li>
             </ul>
           </li>
         </ul>
         <ul class="lang-en">
-          <li><strong>Internet Backbone:</strong> The 4-layer TCP/IP architectural model (Network Interface, Internet IP, Transport TCP/UDP, Application) orchestrating packet routing.</li>
-          <li><strong>IP Addressing Systems:</strong> IPv4 (32-bit dotted notation with 4.3 billion exhaustion limits) vs IPv6 (128-bit hexadecimal addressing space for IoT ubiquity), combined with NAT private subnet routing.</li>
-          <li><strong>Domain Name System (DNS):</strong> Distributed hierarchical name servers resolving fully qualified domain names (FQDN) to numeric host destinations.</li>
-          <li><strong>Stateless Client-Server Web:</strong> HTTP/HTTPS request-response cycles, request verbs (GET, POST), and standard status families (2xx success, 3xx redirect, 4xx client errors, 5xx server exceptions).</li>
-          <li><strong>Cloud Computing Taxonomy:</strong> IaaS (compute/storage infrastructure), PaaS (managed application runtimes and databases), and SaaS (turnkey end-user web applications).</li>
+          <li><strong>Internet Evolution &amp; Architectural Topologies:</strong> ARPANET (1969) distributed packet-switching genesis; ISP tier interconnection; Client-Server (Request-Response) vs Peer-to-Peer (P2P decentralized node equality e.g. BitTorrent, Blockchain).</li>
+          <li><strong>TCP vs UDP Transport Mechanics:</strong> TCP connection-oriented 3-way handshake (SYN, SYN-ACK, ACK), byte-stream sequencing, checksum acknowledgments, and retransmission; UDP connectionless lightweight datagrams tailored for low-latency streaming and DNS lookups.</li>
+          <li><strong>IP Addressing, DNS &amp; URL Anatomy:</strong> IPv4 32-bit dotted-decimal exhaustion vs IPv6 128-bit hexadecimal addressing space; Public vs Private subnets (RFC 1918) mediated by NAT; Static vs DHCP dynamic allocation; DNS hierarchical name resolution; URL parsing (Scheme, Domain, TLD, Resource Path).</li>
+          <li><strong>NIST 5 Essential Cloud Characteristics:</strong> On-Demand Self-Service, Broad Network Access, Resource Pooling (Multi-tenancy via Virtualization), Rapid Elasticity (Scalability), and Measured Service (Pay-as-you-go shifting CapEx to OpEx).</li>
         </ul>
       </div>
 
-      <div class="subtopic-grid">
+      <!-- Table 1: TCP/IP Model vs OSI 7 Layers -->
+      <div style="margin-top: 1.5rem;">
+        <h3 style="font-size: 1rem; color: var(--text-main); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 6px;">
+          <span>🌐</span>
+          <span class="lang-th">1. ตารางเปรียบเทียบชุดโพรโทคอล TCP/IP (4 ชั้น) กับแบบจำลอง OSI (7 ชั้น)</span>
+          <span class="lang-en">1. Comparison: TCP/IP (4 Layers) vs OSI Model (7 Layers)</span>
+        </h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><span class="lang-th">ชั้นของ TCP/IP (4 ชั้น)</span><span class="lang-en">TCP/IP Layer</span></th>
+                <th><span class="lang-th">เทียบเท่าใน OSI Model</span><span class="lang-en">Equivalent OSI Layer</span></th>
+                <th><span class="lang-th">หน้าที่หลัก (Core Functions)</span><span class="lang-en">Core Responsibilities</span></th>
+                <th><span class="lang-th">โพรโทคอลและเทคโนโลยีสำคัญที่ออกสอบบ่อย</span><span class="lang-en">Key Protocols &amp; Technologies</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>4. Application Layer</strong></td>
+                <td>Application (7), Presentation (6), Session (5)</td>
+                <td><span class="lang-th">ให้บริการแอปพลิเคชันแก่ผู้ใช้ จัดรูปแบบข้อมูล เข้ารหัส และจัดการเซสชัน</span><span class="lang-en">Application services, data formatting, encryption, session management</span></td>
+                <td><code>HTTP/HTTPS</code> (เว็บ), <code>FTP/SFTP</code> (โอนย้ายไฟล์), <code>SMTP/IMAP/POP3</code> (อีเมล), <code>DNS</code>, <code>DHCP</code>, <code>SSH</code></td>
+              </tr>
+              <tr>
+                <td><strong>3. Transport Layer</strong></td>
+                <td>Transport (4)</td>
+                <td><span class="lang-th">รับส่งข้อมูลแบบ End-to-End แบ่งข้อมูลเป็น Segment/Datagram และระบุหมายเลข Port</span><span class="lang-en">End-to-End host delivery, segmentation, flow control, port addressing</span></td>
+                <td><span class="lang-th"><strong>TCP</strong> (Connection-oriented, 3-way handshake, ตรวจสอบและส่งซ้ำ เช่น เว็บ/อีเมล)<br>vs <strong>UDP</strong> (Connectionless, ส่งเร็ว ไม่ตรวจสอบการสูญหาย เช่น Video Streaming, VoIP, เกม, DNS)</span><span class="lang-en"><strong>TCP</strong> (Connection-oriented 3-way handshake, retransmission)<br>vs <strong>UDP</strong> (Connectionless, high-speed streaming, DNS)</span></td>
+              </tr>
+              <tr>
+                <td><strong>2. Internet Layer</strong></td>
+                <td>Network (3)</td>
+                <td><span class="lang-th">กำหนดหมายเลขที่อยู่ตรรกะ (IP Address) และค้นหาเส้นทาง (Routing) ข้ามเครือข่าย</span><span class="lang-en">Logical IP addressing, packet routing across heterogeneous networks</span></td>
+                <td><code>IPv4</code>, <code>IPv6</code>, <code>ICMP</code> (ตรวจสอบสถานะเครือข่าย เช่น คำสั่ง ping), <code>ARP</code> (แปลง IP Address เป็น MAC Address)</td>
+              </tr>
+              <tr>
+                <td><strong>1. Network Access Layer</strong><br><small style="color:var(--text-dim);">(Link Layer)</small></td>
+                <td>Data Link (2), Physical (1)</td>
+                <td><span class="lang-th">จัดการการรับส่งระดับ Frame และ Bit ผ่านสื่อกลางทางกายภาพ และระบุ MAC Address</span><span class="lang-en">Frame encapsulation, physical bit signaling, MAC addressing</span></td>
+                <td><code>Ethernet (IEEE 802.3)</code>, <code>Wi-Fi (IEEE 802.11)</code>, <code>Fiber Optic</code>, <code>DSL</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 2: Cloud Service Models (IaaS vs PaaS vs SaaS) -->
+      <div style="margin-top: 1.5rem;">
+        <h3 style="font-size: 1rem; color: var(--text-main); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 6px;">
+          <span>☁️</span>
+          <span class="lang-th">2. ตารางเปรียบเทียบรูปแบบบริการคลาวด์ 3 ระดับ (IaaS vs PaaS vs SaaS)</span>
+          <span class="lang-en">2. Comparison: Cloud Service Models (IaaS vs PaaS vs SaaS)</span>
+        </h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><span class="lang-th">รูปแบบบริการ</span><span class="lang-en">Service Model</span></th>
+                <th><span class="lang-th">ความหมายและขอบเขต</span><span class="lang-en">Scope &amp; Definition</span></th>
+                <th><span class="lang-th">สิ่งที่ผู้ให้บริการดูแลให้</span><span class="lang-en">Provider Manages</span></th>
+                <th><span class="lang-th">สิ่งที่ผู้ใช้ต้องดูแลเอง</span><span class="lang-en">User Manages</span></th>
+                <th><span class="lang-th">ตัวอย่างบริการจริง</span><span class="lang-en">Examples</span></th>
+                <th><span class="lang-th">กลุ่มผู้ใช้งานหลัก</span><span class="lang-en">Target Users</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>IaaS</strong><br><small style="color:var(--text-dim);">Infrastructure as a Service</small></td>
+                <td><span class="lang-th">ให้เช่าโครงสร้างพื้นฐานฮาร์ดแวร์เสมือน (Server/VM, Storage, Network)</span><span class="lang-en">Virtual hardware, virtualization, compute nodes, storage, networking</span></td>
+                <td>Hardware, Data Center, Virtualization, Physical Network</td>
+                <td><span class="lang-th">ติดตั้งและดูแล OS, Middleware, Database, Runtime และ Application เอง</span><span class="lang-en">OS, Middleware, DB, Runtime, Application stack, Data</span></td>
+                <td>AWS EC2, Google Compute Engine, Microsoft Azure VM</td>
+                <td>System Admin / Network Architect</td>
+              </tr>
+              <tr>
+                <td><strong>PaaS</strong><br><small style="color:var(--text-dim);">Platform as a Service</small></td>
+                <td><span class="lang-th">ให้เช่าแพลตฟอร์มและสภาพแวดล้อมสำหรับพัฒนาและรันแอปพลิเคชัน</span><span class="lang-en">Managed application platform and runtime execution environments</span></td>
+                <td>Hardware, OS, Web Server, Runtime, DB Engine, Auto-scaling</td>
+                <td><span class="lang-th">เขียนและจัดการเฉพาะ Source Code / Application และข้อมูล (Data)</span><span class="lang-en">Source Code / Application logic and User Data</span></td>
+                <td>Google App Engine, Firebase, Heroku, AWS Elastic Beanstalk</td>
+                <td>Software Developer / Programmer</td>
+              </tr>
+              <tr>
+                <td><strong>SaaS</strong><br><small style="color:var(--text-dim);">Software as a Service</small></td>
+                <td><span class="lang-th">ให้บริการซอฟต์แวร์สำเร็จรูปพร้อมใช้งานผ่านเว็บหรือแอปพลิเคชัน</span><span class="lang-en">Turnkey software applications delivered over web browsers or APIs</span></td>
+                <td><span class="lang-th">ผู้ให้บริการดูแลทุกอย่าง 100% ตั้งแต่ฮาร์ดแวร์ถึงซอฟต์แวร์</span><span class="lang-en">Provider manages 100% of underlying infrastructure and software</span></td>
+                <td><span class="lang-th">ใช้งานซอฟต์แวร์และจัดการข้อมูลของตนเองเท่านั้น</span><span class="lang-en">User data and personalized account configuration</span></td>
+                <td>Google Workspace (Docs, Drive, Gmail), Microsoft 365, Canva, Netflix, Zoom</td>
+                <td>End Users / ผู้ใช้งานทั่วไป</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 3: Cloud Deployment Models -->
+      <div style="margin-top: 1.5rem;">
+        <h3 style="font-size: 1rem; color: var(--text-main); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 6px;">
+          <span>🏢</span>
+          <span class="lang-th">3. ตารางเปรียบเทียบรูปแบบการติดตั้งคลาวด์ 4 ประเภท (Cloud Deployment Models)</span>
+          <span class="lang-en">3. Comparison: Cloud Deployment Models (Public, Private, Hybrid, Community)</span>
+        </h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><span class="lang-th">รูปแบบการติดตั้ง</span><span class="lang-en">Deployment Model</span></th>
+                <th><span class="lang-th">ลักษณะการทำงาน (Architecture)</span><span class="lang-en">Architecture &amp; Hosting</span></th>
+                <th><span class="lang-th">ข้อดีหลัก (Key Benefits)</span><span class="lang-en">Key Advantages</span></th>
+                <th><span class="lang-th">ข้อจำกัด / กรณีใช้งานที่เหมาะสม</span><span class="lang-en">Constraints &amp; Best Fit</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Public Cloud</strong></td>
+                <td><span class="lang-th">คลาวด์สาธารณะที่ผู้ให้บริการ (เช่น AWS, GCP, Azure) เปิดให้องค์กรและบุคคลทั่วไปเช่าใช้ร่วมกันบนโครงสร้างเดียวกัน</span><span class="lang-en">Multi-tenant infrastructure managed by public hyperscalers (AWS, GCP, Azure)</span></td>
+                <td><span class="lang-th">ต้นทุนเริ่มต้นต่ำ ไม่ต้องดูแลฮาร์ดแวร์เอง ขยายขนาดได้ทันที</span><span class="lang-en">Low upfront cost, zero hardware maintenance, instant elasticity</span></td>
+                <td><span class="lang-th">องค์กรไม่ได้ควบคุมฮาร์ดแวร์ทางกายภาพโดยตรง เหมาะกับระบบเว็บและบริการทั่วไป</span><span class="lang-en">Shared hardware; ideal for public web applications, startups, and general workloads</span></td>
+              </tr>
+              <tr>
+                <td><strong>Private Cloud</strong></td>
+                <td><span class="lang-th">คลาวด์ส่วนตัวที่สร้างและใช้งานเฉพาะภายในองค์กรเดียว (ใน Data Center องค์กรเองหรือเช่าเหมา)</span><span class="lang-en">Dedicated private infrastructure provisioned exclusively for a single organization</span></td>
+                <td><span class="lang-th">ความปลอดภัยและการควบคุมข้อมูลสูงสุด ปรับแต่งตามกฎระเบียบได้เต็มที่</span><span class="lang-en">Maximum security, custom compliance, and full data sovereignty</span></td>
+                <td><span class="lang-th">ต้นทุนสูงและต้องมีทีมดูแลระบบ เหมาะกับธนาคาร หน่วยงานความมั่นคง หรือข้อมูลความลับสูง</span><span class="lang-en">High CapEx/OpEx; ideal for banking, healthcare, and national defense security</span></td>
+              </tr>
+              <tr>
+                <td><strong>Hybrid Cloud</strong></td>
+                <td><span class="lang-th">ผสมผสานระหว่าง Private Cloud (หรือ On-Premises) กับ Public Cloud ให้ทำงานเชื่อมโยงกัน</span><span class="lang-en">Interconnected integration of Private on-premise infrastructure and Public Cloud</span></td>
+                <td><span class="lang-th">ยืดหยุ่นสูง เก็บข้อมูลสำคัญไว้ใน Private Cloud และใช้ Public Cloud รองรับงานที่ต้องการขยายตัวเร็ว</span><span class="lang-en">High flexibility; keeps core data private while bursting workload spikes to Public Cloud</span></td>
+                <td><span class="lang-th">การออกแบบระบบเครือข่ายและความปลอดภัยซับซ้อนกว่า เหมาะกับองค์กรขนาดใหญ่และมหาวิทยาลัย</span><span class="lang-en">Complex networking and hybrid security; ideal for universities and large enterprises</span></td>
+              </tr>
+              <tr>
+                <td><strong>Community Cloud</strong></td>
+                <td><span class="lang-th">คลาวด์ที่ใช้ร่วมกันเฉพาะกลุ่มองค์กรที่มีภารกิจ เป้าหมาย หรือข้อกำหนดด้านกฎหมายเหมือนกัน</span><span class="lang-en">Shared cloud shared by specific organizations with common regulatory mandates</span></td>
+                <td><span class="lang-th">แบ่งเบาต้นทุนร่วมกันในกลุ่มที่มีมาตรฐานความปลอดภัยระดับเดียวกัน</span><span class="lang-en">Shared cost distribution among members with unified security standards</span></td>
+                <td><span class="lang-th">จำกัดเฉพาะสมาชิกในกลุ่ม เช่น คลาวด์กลางของกลุ่มโรงพยาบาล หรือหน่วยงานภาครัฐ</span><span class="lang-en">Restricted to cohort participants e.g. healthcare hospital exchanges, governmental agencies</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="subtopic-grid" style="margin-top: 1.5rem;">
         <div class="subtopic-card">
-          <span class="subtopic-tag" style="color: #8b5cf6;">Protocol</span>
-          <div class="subtopic-title">IPv4 Exhaustion &amp; IPv6</div>
+          <span class="subtopic-tag" style="color: #8b5cf6;">Architecture</span>
+          <div class="subtopic-title">Client-Server vs P2P</div>
           <p class="subtopic-desc lang-th">
-            การเติบโตอย่างรวดเร็วของสมาร์ตโฟนและอุปกรณ์ IoT ทำให้อินเทอร์เน็ตต้องเปลี่ยนผ่านสู่ IPv6 ที่มีพื้นที่ระบุที่อยู่มากถึง 2<sup>128</sup> หมายเลข ซึ่งเพียงพอต่อความต้องการอย่างถาวร
+            Client-Server รวมศูนย์ที่เซิร์ฟเวอร์แม่ข่ายจัดการข้อมูลและสิทธิ์ ส่วน P2P กระจายศูนย์ให้ทุก Node มีความเท่าเทียม แบ่งเบาภาระทราฟฟิก และไม่มีจุดล่มสลายเดี่ยว (Single Point of Failure)
           </p>
           <p class="subtopic-desc lang-en">
-            Global IPv4 address pool depletion necessitated IPv6 adoption, providing 340 undecillion unique IP addresses to accommodate billions of connected IoT devices.
+            Client-Server relies on centralized authoritative hosts, while P2P decentralizes payloads across peers, eliminating single points of failure.
           </p>
         </div>
 
         <div class="subtopic-card">
-          <span class="subtopic-tag" style="color: #8b5cf6;">Web Engine</span>
-          <div class="subtopic-title">HTTP/HTTPS &amp; SSL/TLS</div>
+          <span class="subtopic-tag" style="color: #8b5cf6;">Transport Layer</span>
+          <div class="subtopic-title">TCP 3-Way Handshake vs UDP</div>
           <p class="subtopic-desc lang-th">
-            HTTPS เพิ่มชั้นความปลอดภัยด้วยการเข้ารหัสข้อมูลผ่าน TLS/SSL ป้องกันการดักจับรหัสผ่านหรือข้อมูลส่วนบุคคลระหว่างทางระหว่างเบราว์เซอร์กับเว็บเซิร์ฟเวอร์
+            TCP สร้างความน่าเชื่อถือด้วย 3-Way Handshake (SYN &rarr; SYN-ACK &rarr; ACK) เพื่อส่งข้อมูลครบถ้วนไร้ข้อผิดพลาด ขณะที่ UDP ข้ามขั้นตอนการเชื่อมต่อเพื่อตอบโจทย์งาน Real-time ที่เน้นความเร็วสูงสุด
           </p>
           <p class="subtopic-desc lang-en">
-            HTTPS encrypts HTTP plaintext payloads using TLS certificates, shielding sensitive passwords and session cookies from intermediate network sniffing.
+            TCP guarantees reliable transmission via 3-way handshakes and retransmissions, whereas UDP optimizes raw low-latency speed for real-time streams.
           </p>
         </div>
 
         <div class="subtopic-card">
-          <span class="subtopic-tag" style="color: #8b5cf6;">Cloud</span>
-          <div class="subtopic-title">Cloud Service Tiers</div>
+          <span class="subtopic-tag" style="color: #8b5cf6;">NIST Framework</span>
+          <div class="subtopic-title">Elasticity &amp; Pay-as-you-go</div>
           <p class="subtopic-desc lang-th">
-            การประมวลผลบนคลาวด์ช่วยให้องค์กรไม่ต้องลงทุนสร้าง Data Center เอง โดยสามารถเลือกใช้ตามระดับความรับผิดชอบตั้งแต่โครงสร้างพื้นฐาน (IaaS), แพลตฟอร์มรันโค้ด (PaaS), ไปจนถึงซอฟต์แวร์สำเร็จ (SaaS)
+            หัวใจของ Cloud Computing คือความยืดหยุ่น (Elasticity) ในการขยายหรือลดทรัพยากรตามโหลดจริง และการคิดค่าบริการตามใช้งานจริง ช่วยเปลี่ยนเงินลงทุนซื้อเซิร์ฟเวอร์ (CapEx) เป็นค่าใช้จ่ายดำเนินการ (OpEx)
           </p>
           <p class="subtopic-desc lang-en">
-            Cloud computing replaces on-premise physical infrastructure with on-demand elasticity, structured across IaaS, PaaS, and SaaS shared-responsibility tiers.
+            Cloud computing elasticity dynamically provisions on-demand compute capacity, fundamentally shifting upfront CapEx investments into optimized pay-as-you-go OpEx.
           </p>
         </div>
       </div>

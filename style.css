@@ -1021,32 +1021,38 @@ html[lang="en"] .lang-th {
   margin-top: 10px;
 }
 
-.container table {
+.container table,
+.table-wrap table {
   width: 100%;
   border-collapse: collapse;
-  white-space: nowrap;
 }
 
-.container th {
+.container th,
+.table-wrap th {
   background: #174e7d;
   color: #fff;
   text-align: left;
   padding: 12px 15px;
   font-size: 0.9rem;
+  white-space: nowrap;
 }
 
-.container td {
+.container td,
+.table-wrap td {
   padding: 10px 15px;
   border-bottom: 1px solid var(--border-subtle);
   font-size: 0.9rem;
   color: var(--text-main);
+  vertical-align: top;
 }
 
-.container tbody tr:nth-child(even) {
+.container tbody tr:nth-child(even),
+.table-wrap tbody tr:nth-child(even) {
   background: var(--bg-surface-elevated);
 }
 
-.container tbody tr:hover {
+.container tbody tr:hover,
+.table-wrap tbody tr:hover {
   background: var(--bg-surface-hover);
 }
 
